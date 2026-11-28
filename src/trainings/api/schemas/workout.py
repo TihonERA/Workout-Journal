@@ -27,3 +27,9 @@ class CreateWorkout(BaseModel):
     name: str = Field(min_length=1, max_length=100)
     description: str | None = None
     public: bool
+
+
+class UpdateWorkout(BaseModel):
+    name: str | None = Field(default=None, min_length=1, max_length=100)
+    description: str | None = None
+    public: bool | None = None

@@ -4,17 +4,23 @@ from fastapi import APIRouter, Body, Depends, Path
 
 from src.trainings.api.dependencies import (
     get_create_workout_use_case,
+    get_update_workout_use_case,
     get_workout_use_case,
 )
 from src.trainings.api.schemas.workout import (
     CreateWorkout,
+    UpdateWorkout,
     WorkoutDetailResponse,
     WorkoutResponse,
 )
-from src.trainings.application.dto.workout import CreateWorkoutCommand
+from src.trainings.application.dto.workout import (
+    CreateWorkoutCommand,
+    UpdateWorkoutCommand,
+)
 from src.trainings.application.ports.workout import (
     ICreateWorkoutUseCase,
     IGetWorkoutUseCase,
+    IUpdateWorkoutUseCase,
 )
 
 router = APIRouter(prefix="/workouts")
@@ -45,3 +51,23 @@ async def create(
     )
 
     return await create_workout_use_case(command)
+
+
+@router.patch("/{workout_id}", response_model=WorkoutResponse)
+async def update(
+    user_id,
+    workout_id: Annotated[int, Path()],
+    data: Annotated[UpdateWorkout, Body()],
+    update_workout_use_case: Annotated[
+        IUpdateWorkoutUseCase, Depends(get_update_workout_use_case)
+    ],
+):
+    command = UpdateWorkoutCommand(
+        user_id=user_id,
+        workout_id=workout_id,
+        name=data.name,
+        description=data.description,
+        public=data.public,
+    )
+
+    return await update_workout_use_case(command)
