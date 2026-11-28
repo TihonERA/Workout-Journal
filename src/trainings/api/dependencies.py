@@ -5,8 +5,14 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.core.cache import redis_client
 from src.shared.api.dependencies import get_db_session, get_uow
+from src.trainings.application.decorators.caches.workout.delete_workout import (
+    CachedDeleteWorkoutUseCase,
+)
 from src.trainings.application.decorators.caches.workout.get_workout import (
     CachedGetWorkoutUseCase,
+)
+from src.trainings.application.decorators.caches.workout.update_workout import (
+    CachedUpdateWorkoutUseCase,
 )
 from src.trainings.application.ports.workout import (
     ICreateWorkoutUseCase,
@@ -47,9 +53,9 @@ def get_workout_use_case(
     workout_reader: Annotated[IWorkoutReader, Depends(get_workout_reader)],
     workout_cache: Annotated[IWorkoutCache, Depends(get_workout_cache)],
 ) -> IGetWorkoutUseCase:
-    base_get_workout_use_case = GetWorkoutUseCase(workout_reader)
+    base_use_case = GetWorkoutUseCase(workout_reader)
 
-    return CachedGetWorkoutUseCase(base_get_workout_use_case, workout_cache)
+    return CachedGetWorkoutUseCase(base_use_case, workout_cache)
 
 
 def get_create_workout_use_case(
@@ -60,11 +66,17 @@ def get_create_workout_use_case(
 
 def get_update_workout_use_case(
     uow: Annotated[IUnitOfWorkWorkoutUpdater, Depends(get_uow)],
+    workout_cache: Annotated[IWorkoutCache, Depends(get_workout_cache)],
 ) -> IUpdateWorkoutUseCase:
-    return UpdateWorkoutUseCase(uow)
+    base_use_case = UpdateWorkoutUseCase(uow)
+
+    return CachedUpdateWorkoutUseCase(base_use_case, workout_cache)
 
 
 def get_delete_workout_use_case(
     uow: Annotated[IUnitOfWorkWorkoutDeleter, Depends(get_uow)],
+    workout_cache: Annotated[IWorkoutCache, Depends(get_workout_cache)],
 ) -> IDeleteWorkoutUseCase:
-    return DeleteWorkoutUseCase(uow)
+    base_use_case = DeleteWorkoutUseCase(uow)
+
+    return CachedDeleteWorkoutUseCase(base_use_case, workout_cache)
