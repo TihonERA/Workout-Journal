@@ -4,6 +4,7 @@ from fastapi import APIRouter, Body, Depends, Path
 
 from src.trainings.api.dependencies import (
     get_create_workout_use_case,
+    get_delete_workout_use_case,
     get_update_workout_use_case,
     get_workout_use_case,
 )
@@ -19,6 +20,7 @@ from src.trainings.application.dto.workout import (
 )
 from src.trainings.application.ports.workout import (
     ICreateWorkoutUseCase,
+    IDeleteWorkoutUseCase,
     IGetWorkoutUseCase,
     IUpdateWorkoutUseCase,
 )
@@ -71,3 +73,14 @@ async def update(
     )
 
     return await update_workout_use_case(command)
+
+
+@router.delete("/{workout_id}")
+async def delete(
+    user_id,
+    workout_id: Annotated[int, Path()],
+    delete_workout_use_case: Annotated[
+        IDeleteWorkoutUseCase, Depends(get_delete_workout_use_case)
+    ],
+):
+    return await delete_workout_use_case(user_id, workout_id)

@@ -10,6 +10,7 @@ from src.trainings.application.decorators.caches.workout.get_workout import (
 )
 from src.trainings.application.ports.workout import (
     ICreateWorkoutUseCase,
+    IDeleteWorkoutUseCase,
     IGetWorkoutUseCase,
     IUpdateWorkoutUseCase,
     IWorkoutCache,
@@ -18,6 +19,10 @@ from src.trainings.application.ports.workout import (
 from src.trainings.application.use_cases.workout.create_workout import (
     CreateWorkoutUseCase,
     IUnitOfWorkWorkoutCreator,
+)
+from src.trainings.application.use_cases.workout.delete_workout import (
+    DeleteWorkoutUseCase,
+    IUnitOfWorkWorkoutDeleter,
 )
 from src.trainings.application.use_cases.workout.get_workout import GetWorkoutUseCase
 from src.trainings.application.use_cases.workout.update_workout import (
@@ -57,3 +62,9 @@ def get_update_workout_use_case(
     uow: Annotated[IUnitOfWorkWorkoutUpdater, Depends(get_uow)],
 ) -> IUpdateWorkoutUseCase:
     return UpdateWorkoutUseCase(uow)
+
+
+def get_delete_workout_use_case(
+    uow: Annotated[IUnitOfWorkWorkoutDeleter, Depends(get_uow)],
+) -> IDeleteWorkoutUseCase:
+    return DeleteWorkoutUseCase(uow)
