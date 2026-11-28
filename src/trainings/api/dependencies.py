@@ -4,14 +4,19 @@ from fastapi import Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.core.cache import redis_client
-from src.shared.api.dependencies import get_db_session
+from src.shared.api.dependencies import get_db_session, get_uow
 from src.trainings.application.decorators.caches.workout.get_workout import (
     CachedGetWorkoutUseCase,
 )
 from src.trainings.application.ports.workout import (
+    ICreateWorkoutUseCase,
     IGetWorkoutUseCase,
     IWorkoutCache,
     IWorkoutReader,
+)
+from src.trainings.application.use_cases.workout.create_workout import (
+    CreateWorkoutUseCase,
+    IUnitOfWorkWorkoutCreator,
 )
 from src.trainings.application.use_cases.workout.get_workout import GetWorkoutUseCase
 from src.trainings.infrastructure.caches.workout_cache import WorkoutCache
@@ -35,3 +40,9 @@ def get_workout_use_case(
     base_get_workout_use_case = GetWorkoutUseCase(workout_reader)
 
     return CachedGetWorkoutUseCase(base_get_workout_use_case, workout_cache)
+
+
+def get_create_workout_use_case(
+    uow: Annotated[IUnitOfWorkWorkoutCreator, Depends(get_uow)],
+) -> ICreateWorkoutUseCase:
+    return CreateWorkoutUseCase(uow)
