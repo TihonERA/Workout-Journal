@@ -3,7 +3,6 @@ import pytest
 from src.tests.unit.fake_objects.fake_training_day_repository import (
     FakeTrainingDayRepository,
 )
-from src.tests.unit.fake_objects.fake_unit_of_work import FakeUnitOfWork
 from src.tests.unit.trainings.factories.training_day_factories import (
     TrainingDayFactory,
 )
@@ -17,15 +16,10 @@ from src.trainings.domain.exceptions.training_day_exceptions import (
 )
 
 
-@pytest.fixture
-def use_case(fake_uow: FakeUnitOfWork) -> DeleteTrainingDayUseCase:
-    return DeleteTrainingDayUseCase(fake_uow)
-
-
 async def test_success(
     workout_factory: WorkoutFactory,
     tr_day_factory: TrainingDayFactory,
-    use_case: DeleteTrainingDayUseCase,
+    delete_training_day_use_case: DeleteTrainingDayUseCase,
     tr_day_repo: FakeTrainingDayRepository,
 ) -> None:
     workout = await workout_factory.create_workout()
@@ -36,7 +30,7 @@ async def test_success(
 
     assert training_day.id is not None
 
-    await use_case(
+    await delete_training_day_use_case(
         user_id=workout.user_id, workout_id=workout.id, day_id=training_day.id
     )
 
@@ -48,7 +42,7 @@ async def test_success(
 async def test_atomicity(
     workout_factory: WorkoutFactory,
     tr_day_factory: TrainingDayFactory,
-    use_case: DeleteTrainingDayUseCase,
+    delete_training_day_use_case: DeleteTrainingDayUseCase,
     tr_day_repo: FakeTrainingDayRepository,
 ) -> None:
     workout = await workout_factory.create_workout()
@@ -62,7 +56,7 @@ async def test_atomicity(
     assert training_day.id is not None
 
     with pytest.raises(TrainingDayAccessDenied):
-        await use_case(
+        await delete_training_day_use_case(
             user_id=different_workout.user_id,
             workout_id=different_workout.id,
             day_id=training_day.id,

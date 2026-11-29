@@ -1,3 +1,5 @@
+import pytest
+
 from src.tests.unit.trainings.factories.training_day_factories import (
     TrainingDayDTOFactory,
 )
@@ -5,8 +7,19 @@ from src.tests.unit.trainings.factories.workout_factories import WorkoutFactory
 from src.tests.unit.trainings.workout.decorators.factories.workout_cache_factories import (
     WorkoutCacheFactory,
 )
+from src.trainings.application.decorators.caches.training_day.create_training_day import (
+    CachedCreateTrainingDay,
+)
 from src.trainings.application.ports.training_day import ICreateTrainingDayUseCase
 from src.trainings.application.ports.workout import IWorkoutCache
+
+
+@pytest.fixture
+def cached_use_case(
+    create_training_day_use_case: ICreateTrainingDayUseCase,
+    workout_cache: IWorkoutCache,
+) -> CachedCreateTrainingDay:
+    return CachedCreateTrainingDay(create_training_day_use_case, workout_cache)
 
 
 async def test_success(

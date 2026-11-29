@@ -5,12 +5,10 @@ import pytest
 from src.tests.unit.fake_objects.fake_training_day_repository import (
     FakeTrainingDayRepository,
 )
-from src.tests.unit.fake_objects.fake_unit_of_work import FakeUnitOfWork
 from src.tests.unit.trainings.factories.training_day_factories import (
     TrainingDayDTOFactory,
 )
 from src.tests.unit.trainings.factories.workout_factories import WorkoutFactory
-from src.tests.unit.trainings.fake_objects.fake_workout_reader import FakeWorkoutReader
 from src.trainings.application.use_cases.training_day.create_training_day import (
     CreateTrainingDayUseCase,
 )
@@ -19,19 +17,10 @@ from src.trainings.domain.exceptions.workout_exceptions import (
 )
 
 
-@pytest.fixture
-def use_case(
-    workout_reader: FakeWorkoutReader, fake_uow: FakeUnitOfWork
-) -> CreateTrainingDayUseCase:
-    return CreateTrainingDayUseCase(
-        workout_reader=workout_reader, unit_of_work=fake_uow
-    )
-
-
 async def test_success(
     workout_factory: WorkoutFactory,
     tr_day_dto_factory: TrainingDayDTOFactory,
-    use_case: CreateTrainingDayUseCase,
+    create_training_day_use_case: CreateTrainingDayUseCase,
     tr_day_repo: FakeTrainingDayRepository,
 ) -> None:
     workout = await workout_factory.create_workout()
@@ -44,7 +33,7 @@ async def test_success(
         workout_id=workout_id,
     )
 
-    training_day = await use_case(command)
+    training_day = await create_training_day_use_case(command)
 
     assert training_day.id is not None
 
@@ -58,11 +47,12 @@ async def test_success(
 
 
 async def test_workout_not_found(
-    tr_day_dto_factory: TrainingDayDTOFactory, use_case: CreateTrainingDayUseCase
+    tr_day_dto_factory: TrainingDayDTOFactory,
+    create_training_day_use_case: CreateTrainingDayUseCase,
 ) -> None:
     command = tr_day_dto_factory.make_create_tr_day_command(
         user_id=uuid4(), workout_id=-1
     )
 
     with pytest.raises(WorkoutNotFound):
-        await use_case(command)
+        await create_training_day_use_case(command)
