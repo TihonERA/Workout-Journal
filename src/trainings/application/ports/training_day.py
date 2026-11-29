@@ -1,6 +1,7 @@
 from typing import Protocol
 
 from src.shared.application.ports import IUnitOfWork
+from src.trainings.application.dto.training_day import CreateTrainingDayCommand
 from src.trainings.domain.training_day_model import TrainingDay
 
 
@@ -12,3 +13,7 @@ class TrainingDayRepositoryPort(Protocol):
 class IUnitOfWorkTrainingDay(IUnitOfWork, Protocol):
     @property
     def tr_day_repo(self) -> TrainingDayRepositoryPort: ...
+
+
+class ICreateTrainingDayUseCase:
+    async def __call__(self, command: CreateTrainingDayCommand) -> TrainingDay: ...
