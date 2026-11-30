@@ -11,6 +11,7 @@ from src.tests.unit.trainings.training_day.helpers import create_day_exercises
 from src.trainings.application.dto.training_day import (
     CreateDayExerciseCommand,
     CreateTrainingDayCommand,
+    UpdateTrainingDayCommand,
 )
 from src.trainings.domain.training_day_model import TrainingDay
 from src.trainings.domain.value_objects.day_order import DayOrder
@@ -31,6 +32,17 @@ class TrainingDayDTOFactory:
             workout_id=workout_id,
             name=name if name is not None else self.faker.name(),
             day_order=day_order if day_order is not None else randint(1, 7),
+        )
+
+    def make_update_tr_day_command(
+        self,
+        day_id: int,
+        workout_id: int,
+        name: str | None = None,
+        day_order: int | None = None,
+    ) -> UpdateTrainingDayCommand:
+        return UpdateTrainingDayCommand(
+            day_id=day_id, workout_id=workout_id, name=name, day_order=day_order
         )
 
 

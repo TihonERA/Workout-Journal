@@ -16,6 +16,9 @@ from src.trainings.application.use_cases.training_day.create_training_day import
 from src.trainings.application.use_cases.training_day.delete_training_day import (
     DeleteTrainingDayUseCase,
 )
+from src.trainings.application.use_cases.training_day.update_training_day import (
+    UpdateTrainingDay,
+)
 
 
 @pytest.fixture
@@ -43,3 +46,8 @@ def create_training_day_use_case(
 @pytest.fixture
 def delete_training_day_use_case(fake_uow: FakeUnitOfWork) -> DeleteTrainingDayUseCase:
     return DeleteTrainingDayUseCase(fake_uow)
+
+
+@pytest.fixture
+def update_training_day_use_case(fake_uow: FakeUnitOfWork) -> UpdateTrainingDay:
+    return UpdateTrainingDay(fake_uow)

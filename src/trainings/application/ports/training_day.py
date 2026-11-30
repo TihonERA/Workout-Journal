@@ -1,7 +1,10 @@
 from typing import Protocol
 
 from src.shared.application.ports import IUnitOfWork
-from src.trainings.application.dto.training_day import CreateTrainingDayCommand
+from src.trainings.application.dto.training_day import (
+    CreateTrainingDayCommand,
+    UpdateTrainingDayCommand,
+)
 from src.trainings.domain.training_day_model import TrainingDay
 
 
@@ -17,3 +20,7 @@ class IUnitOfWorkTrainingDay(IUnitOfWork, Protocol):
 
 class ICreateTrainingDayUseCase:
     async def __call__(self, command: CreateTrainingDayCommand) -> TrainingDay: ...
+
+
+class IUpdateTrainingDayUseCase:
+    async def __call__(self, command: UpdateTrainingDayCommand) -> TrainingDay: ...
