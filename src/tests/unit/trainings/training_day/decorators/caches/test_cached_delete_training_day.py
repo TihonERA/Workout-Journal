@@ -1,3 +1,5 @@
+import pytest
+
 from src.tests.unit.trainings.factories.training_day_factories import TrainingDayFactory
 from src.tests.unit.trainings.factories.workout_factories import WorkoutFactory
 from src.tests.unit.trainings.training_day.decorators.factories.training_day_cache_factory import (
@@ -6,11 +8,25 @@ from src.tests.unit.trainings.training_day.decorators.factories.training_day_cac
 from src.tests.unit.trainings.workout.decorators.factories.workout_cache_factories import (
     WorkoutCacheFactory,
 )
+from src.trainings.application.decorators.caches.training_day.delete_training_day import (
+    CachedDeleteTrainingDay,
+)
 from src.trainings.application.ports.training_day import (
     IDeleteTrainingDayUseCase,
     ITrainingDayCache,
 )
 from src.trainings.application.ports.workout import IWorkoutCache
+
+
+@pytest.fixture
+def cached_use_case(
+    delete_training_day_use_case: IDeleteTrainingDayUseCase,
+    workout_cache: IWorkoutCache,
+    training_day_cache: ITrainingDayCache,
+) -> CachedDeleteTrainingDay:
+    return CachedDeleteTrainingDay(
+        delete_training_day_use_case, workout_cache, training_day_cache
+    )
 
 
 async def test_success(
