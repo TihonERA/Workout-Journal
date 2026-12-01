@@ -1,5 +1,8 @@
 from src.tests.unit.trainings.factories.training_day_factories import TrainingDayFactory
 from src.tests.unit.trainings.factories.workout_factories import WorkoutFactory
+from src.tests.unit.trainings.training_day.decorators.factories.training_day_cache_factory import (
+    TrainingDayCacheFactory,
+)
 from src.tests.unit.trainings.workout.decorators.factories.workout_cache_factories import (
     WorkoutCacheFactory,
 )
@@ -14,7 +17,7 @@ async def test_success(
     workout_factory: WorkoutFactory,
     workout_cache_factory: WorkoutCacheFactory,
     tr_day_factory: TrainingDayFactory,
-    tr_day_cache_factory,
+    tr_day_cache_factory: TrainingDayCacheFactory,
     cached_use_case: IDeleteTrainingDayUseCase,
     workout_cache: IWorkoutCache,
     training_day_cache: ITrainingDayCache,

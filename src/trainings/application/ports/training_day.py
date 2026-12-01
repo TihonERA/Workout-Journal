@@ -19,19 +19,19 @@ class IUnitOfWorkTrainingDay(IUnitOfWork, Protocol):
     def tr_day_repo(self) -> TrainingDayRepositoryPort: ...
 
 
-class ICreateTrainingDayUseCase:
+class ICreateTrainingDayUseCase(Protocol):
     async def __call__(self, command: CreateTrainingDayCommand) -> TrainingDay: ...
 
 
-class IUpdateTrainingDayUseCase:
+class IUpdateTrainingDayUseCase(Protocol):
     async def __call__(self, command: UpdateTrainingDayCommand) -> TrainingDay: ...
 
 
-class IDeleteTrainingDayUseCase:
+class IDeleteTrainingDayUseCase(Protocol):
     async def __call__(self, workout_id: int, day_id: int) -> None: ...
 
 
-class ITrainingDayCache:
+class ITrainingDayCache(Protocol):
     async def get(self, id: int) -> TrainingDayReadDTO | None: ...
     async def set(self, training_day: TrainingDayReadDTO) -> None: ...
     async def delete(self, id: int) -> None: ...
