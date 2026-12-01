@@ -3,6 +3,7 @@ from typing import Protocol
 from src.shared.application.ports import IUnitOfWork
 from src.trainings.application.dto.training_day import (
     CreateTrainingDayCommand,
+    TrainingDayReadDTO,
     UpdateTrainingDayCommand,
 )
 from src.trainings.domain.training_day_model import TrainingDay
@@ -24,3 +25,13 @@ class ICreateTrainingDayUseCase:
 
 class IUpdateTrainingDayUseCase:
     async def __call__(self, command: UpdateTrainingDayCommand) -> TrainingDay: ...
+
+
+class IDeleteTrainingDayUseCase:
+    async def __call__(self, workout_id: int, day_id: int) -> None: ...
+
+
+class ITrainingDayCache:
+    async def get(self, id: int) -> TrainingDayReadDTO | None: ...
+    async def set(self, training_day: TrainingDayReadDTO) -> None: ...
+    async def delete(self, id: int) -> None: ...

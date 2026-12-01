@@ -30,9 +30,7 @@ async def test_success(
 
     assert training_day.id is not None
 
-    await delete_training_day_use_case(
-        user_id=workout.user_id, workout_id=workout.id, day_id=training_day.id
-    )
+    await delete_training_day_use_case(workout_id=workout.id, day_id=training_day.id)
 
     deleted_training_day = await tr_day_repo.get(training_day.id)
 
@@ -57,7 +55,6 @@ async def test_atomicity(
 
     with pytest.raises(TrainingDayAccessDenied):
         await delete_training_day_use_case(
-            user_id=different_workout.user_id,
             workout_id=different_workout.id,
             day_id=training_day.id,
         )

@@ -1,5 +1,4 @@
 from typing import Protocol
-from uuid import UUID
 
 from src.shared.application.ports import IUnitOfWork
 from src.trainings.domain.exceptions.training_day_exceptions import TrainingDayNotFound
@@ -20,7 +19,7 @@ class DeleteTrainingDayUseCase:
     def __init__(self, unit_of_work: IUnitOfWorkTrainingDayDeleter) -> None:
         self._uow = unit_of_work
 
-    async def __call__(self, user_id: UUID, workout_id: int, day_id: int) -> None:
+    async def __call__(self, workout_id: int, day_id: int) -> None:
         async with self._uow:
             training_day = await self._uow.tr_day_repo.get(day_id)
 

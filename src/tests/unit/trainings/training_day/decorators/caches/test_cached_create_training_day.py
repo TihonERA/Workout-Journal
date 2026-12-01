@@ -10,7 +10,9 @@ from src.tests.unit.trainings.workout.decorators.factories.workout_cache_factori
 from src.trainings.application.decorators.caches.training_day.create_training_day import (
     CachedCreateTrainingDay,
 )
-from src.trainings.application.ports.training_day import ICreateTrainingDayUseCase
+from src.trainings.application.ports.training_day import (
+    ICreateTrainingDayUseCase,
+)
 from src.trainings.application.ports.workout import IWorkoutCache
 
 
