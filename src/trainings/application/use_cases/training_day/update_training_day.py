@@ -17,7 +17,7 @@ class UpdateTrainingDay:
             if training_day is None:
                 raise TrainingDayNotFound(command.day_id)
 
-            training_day.ensure_ownership(command.workout_id)
+            training_day.ensure_belongs_to_workout(command.workout_id)
             training_day.update(
                 EntityTitle(command.name) if command.name else None,
                 DayOrder(command.day_order) if command.day_order else None,

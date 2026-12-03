@@ -26,7 +26,7 @@ class DeleteTrainingDayUseCase:
             if training_day is None:
                 raise TrainingDayNotFound(day_id)
 
-            training_day.ensure_ownership(workout_id)
+            training_day.ensure_belongs_to_workout(workout_id)
 
             await self._uow.tr_day_repo.delete(day_id)
 

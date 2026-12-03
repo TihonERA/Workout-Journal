@@ -17,7 +17,7 @@ class CreateDayExerciseUseCase:
             if training_day is None:
                 raise TrainingDayNotFound(command.day_id)
 
-            training_day.ensure_ownership(command.workout_id)
+            training_day.ensure_belongs_to_workout(command.workout_id)
             training_day.add_exercise(command.exercise_id, command.exercise_order)
 
             training_day = await self._uow.tr_day_repo.save(training_day)

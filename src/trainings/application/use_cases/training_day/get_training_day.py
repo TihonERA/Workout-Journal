@@ -1,15 +1,9 @@
 from typing import Protocol
-from uuid import UUID
 
 from src.trainings.application.dto.training_day import TrainingDayReadDTO
-from src.trainings.application.ports.workout import IWorkoutReader
 from src.trainings.domain.exceptions.training_day_exceptions import (
     TrainingDayAccessDenied,
     TrainingDayNotFound,
-)
-from src.trainings.domain.exceptions.workout_exceptions import (
-    WorkoutAccessDenied,
-    WorkoutNotFound,
 )
 
 
@@ -20,23 +14,11 @@ class TrainingDayReaderPort(Protocol):
 class GetTrainingDayUseCase:
     def __init__(
         self,
-        workout_reader: IWorkoutReader,
         tr_day_reader: TrainingDayReaderPort,
     ) -> None:
-        self._workout_reader = workout_reader
         self._tr_day_reader = tr_day_reader
 
-    async def __call__(
-        self, user_id: UUID, workout_id: int, day_id: int
-    ) -> TrainingDayReadDTO:
-        workout = await self._workout_reader.get(workout_id)
-
-        if workout is None:
-            raise WorkoutNotFound(workout_id)
-
-        if not workout.public and workout.user_id != user_id:
-            raise WorkoutAccessDenied()
-
+    async def __call__(self, workout_id: int, day_id: int) -> TrainingDayReadDTO:
         training_day = await self._tr_day_reader.get(day_id)
 
         if training_day is None:

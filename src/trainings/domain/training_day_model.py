@@ -40,7 +40,7 @@ class TrainingDay:
         if day_order:
             self.day_order = day_order
 
-    def ensure_ownership(self, workout_id: int) -> None:
+    def ensure_belongs_to_workout(self, workout_id: int) -> None:
         if self.workout_id != workout_id:
             raise TrainingDayAccessDenied()
 
