@@ -9,7 +9,6 @@ from src.tests.unit.trainings.factories.training_day_factories import (
     TrainingDayDTOFactory,
     TrainingDayFactory,
 )
-from src.tests.unit.trainings.fake_objects.fake_workout_reader import FakeWorkoutReader
 from src.trainings.application.use_cases.training_day.create_training_day import (
     CreateTrainingDayUseCase,
 )
@@ -35,12 +34,8 @@ def tr_day_dto_factory(faker: Faker) -> TrainingDayDTOFactory:
 
 
 @pytest.fixture
-def create_training_day_use_case(
-    workout_reader: FakeWorkoutReader, fake_uow: FakeUnitOfWork
-) -> CreateTrainingDayUseCase:
-    return CreateTrainingDayUseCase(
-        workout_reader=workout_reader, unit_of_work=fake_uow
-    )
+def create_training_day_use_case(fake_uow: FakeUnitOfWork) -> CreateTrainingDayUseCase:
+    return CreateTrainingDayUseCase(unit_of_work=fake_uow)
 
 
 @pytest.fixture

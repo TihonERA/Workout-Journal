@@ -1,4 +1,3 @@
-from uuid import UUID
 
 from src.trainings.application.ports.training_day import (
     IUnitOfWorkTrainingDay,

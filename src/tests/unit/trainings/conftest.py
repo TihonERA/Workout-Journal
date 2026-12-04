@@ -3,20 +3,12 @@ from faker import Faker
 
 from src.tests.unit.fake_objects.fake_workout_repository import FakeWorkoutRepository
 from src.tests.unit.trainings.factories.workout_factories import WorkoutFactory
-from src.tests.unit.trainings.fake_objects.fake_workout_reader import (
-    FakeWorkoutReader,
-)
 from src.tests.unit.trainings.workout.decorators.factories.workout_cache_factories import (
     WorkoutCacheFactory,
 )
 from src.tests.unit.trainings.workout.decorators.fake_objects.fake_workout_cache import (
     FakeWorkoutCache,
 )
-
-
-@pytest.fixture
-def workout_reader(storage) -> FakeWorkoutReader:
-    return FakeWorkoutReader(storage)
 
 
 @pytest.fixture

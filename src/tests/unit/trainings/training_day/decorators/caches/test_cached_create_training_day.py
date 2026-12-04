@@ -1,50 +1,77 @@
+from unittest.mock import AsyncMock
+
 import pytest
 
-from src.tests.unit.trainings.factories.training_day_factories import (
-    TrainingDayDTOFactory,
-)
-from src.tests.unit.trainings.factories.workout_factories import WorkoutFactory
-from src.tests.unit.trainings.workout.decorators.factories.workout_cache_factories import (
-    WorkoutCacheFactory,
-)
+from src.shared.domain.value_objects.entity_title import EntityTitle
 from src.trainings.application.decorators.caches.training_day.create_training_day import (
     CachedCreateTrainingDay,
 )
+from src.trainings.application.dto.training_day import CreateTrainingDayCommand
 from src.trainings.application.ports.training_day import (
     ICreateTrainingDayUseCase,
 )
 from src.trainings.application.ports.workout import IWorkoutCache
+from src.trainings.domain.training_day_model import TrainingDay
+from src.trainings.domain.value_objects.day_order import DayOrder
+
+
+@pytest.fixture
+def mock_use_case() -> AsyncMock:
+    return AsyncMock(spec=ICreateTrainingDayUseCase)
+
+
+@pytest.fixture
+def mock_workout_cache() -> AsyncMock:
+    return AsyncMock(spec=IWorkoutCache)
 
 
 @pytest.fixture
 def cached_use_case(
-    create_training_day_use_case: ICreateTrainingDayUseCase,
-    workout_cache: IWorkoutCache,
+    mock_use_case: ICreateTrainingDayUseCase,
+    mock_workout_cache: IWorkoutCache,
 ) -> CachedCreateTrainingDay:
-    return CachedCreateTrainingDay(create_training_day_use_case, workout_cache)
+    return CachedCreateTrainingDay(mock_use_case, mock_workout_cache)
 
 
 async def test_success(
-    workout_factory: WorkoutFactory,
-    workout_cache_factory: WorkoutCacheFactory,
-    tr_day_dto_factory: TrainingDayDTOFactory,
-    cached_use_case: ICreateTrainingDayUseCase,
-    workout_cache: IWorkoutCache,
+    cached_use_case: CachedCreateTrainingDay,
+    mock_use_case: AsyncMock,
+    mock_workout_cache: AsyncMock,
 ) -> None:
-    workout = await workout_factory.create_workout()
-    assert workout.id is not None
+    workout_id = 1
+    name = "Legs"
+    day_order = 1
 
-    await workout_cache_factory.seed_workout(workout)
-
-    workout_from_cache = await workout_cache.get(workout.id)
-    assert workout_from_cache is not None
-
-    command = tr_day_dto_factory.make_create_tr_day_command(
-        user_id=workout.user_id, workout_id=workout.id
+    command = CreateTrainingDayCommand(
+        workout_id=workout_id, name=name, day_order=day_order
     )
+    expected_training_day = TrainingDay(
+        id=10,
+        workout_id=workout_id,
+        name=EntityTitle(name),
+        day_order=DayOrder(day_order),
+        day_exercises=[],
+    )
+    mock_use_case.return_value = expected_training_day
 
-    training_day = await cached_use_case(command)
-    assert training_day.id is not None
+    result = await cached_use_case(command)
 
-    workout_from_cache = await workout_cache.get(workout.id)
-    assert workout_from_cache is None
+    assert result == expected_training_day
+    mock_use_case.assert_awaited_once_with(command)
+    mock_workout_cache.delete.assert_awaited_once_with(workout_id)
+
+
+async def test_does_not_invalidate_cache_on_error(
+    cached_use_case: CachedCreateTrainingDay,
+    mock_use_case: AsyncMock,
+    mock_workout_cache: AsyncMock,
+) -> None:
+    command = CreateTrainingDayCommand(workout_id=1, name="Legs", day_order=1)
+
+    mock_use_case.side_effect = RuntimeError("Something went wrong")
+
+    with pytest.raises(RuntimeError, match="Something went wrong"):
+        await cached_use_case(command)
+
+    mock_use_case.assert_awaited_once_with(command)
+    mock_workout_cache.delete.assert_not_awaited()
