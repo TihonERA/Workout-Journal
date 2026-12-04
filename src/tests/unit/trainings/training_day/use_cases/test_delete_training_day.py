@@ -6,7 +6,6 @@ from src.tests.unit.fake_objects.fake_training_day_repository import (
 from src.tests.unit.trainings.factories.training_day_factories import (
     TrainingDayFactory,
 )
-from src.tests.unit.trainings.factories.workout_factories import WorkoutFactory
 from src.tests.unit.trainings.training_day.helpers import assert_same_tr_days
 from src.trainings.application.use_cases.training_day.delete_training_day import (
     DeleteTrainingDayUseCase,
@@ -17,45 +16,38 @@ from src.trainings.domain.exceptions.training_day_exceptions import (
 
 
 async def test_success(
-    workout_factory: WorkoutFactory,
     tr_day_factory: TrainingDayFactory,
     delete_training_day_use_case: DeleteTrainingDayUseCase,
     tr_day_repo: FakeTrainingDayRepository,
 ) -> None:
-    workout = await workout_factory.create_workout()
-
-    assert workout.id is not None
-
-    training_day = await tr_day_factory.create_tr_day(workout_id=workout.id)
+    training_day = await tr_day_factory.create_tr_day()
 
     assert training_day.id is not None
 
-    await delete_training_day_use_case(workout_id=workout.id, day_id=training_day.id)
+    await delete_training_day_use_case(
+        workout_id=training_day.workout_id, day_id=training_day.id
+    )
 
     deleted_training_day = await tr_day_repo.get(training_day.id)
 
     assert deleted_training_day is None
 
 
-async def test_atomicity(
-    workout_factory: WorkoutFactory,
+async def test_access_denied(
     tr_day_factory: TrainingDayFactory,
     delete_training_day_use_case: DeleteTrainingDayUseCase,
     tr_day_repo: FakeTrainingDayRepository,
 ) -> None:
-    workout = await workout_factory.create_workout()
-    different_workout = await workout_factory.create_workout()
+    workout_id = 1
+    different_workout_id = -1
 
-    assert workout.id is not None
-    assert different_workout.id is not None
-
-    training_day = await tr_day_factory.create_tr_day(workout_id=workout.id)
+    training_day = await tr_day_factory.create_tr_day(workout_id=workout_id)
 
     assert training_day.id is not None
 
     with pytest.raises(TrainingDayAccessDenied):
         await delete_training_day_use_case(
-            workout_id=different_workout.id,
+            workout_id=different_workout_id,
             day_id=training_day.id,
         )
 

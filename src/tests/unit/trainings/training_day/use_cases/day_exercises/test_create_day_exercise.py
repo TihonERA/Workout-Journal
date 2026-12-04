@@ -8,11 +8,8 @@ from src.tests.unit.trainings.factories.training_day_factories import (
     DayExerciseDTOFactory,
     TrainingDayFactory,
 )
-from src.tests.unit.trainings.factories.workout_factories import (
-    WorkoutFactory,
-)
 from src.tests.unit.trainings.training_day.helpers import assert_same_tr_days
-from src.trainings.application.use_cases.training_day.create_day_exercise import (
+from src.trainings.application.use_cases.training_day.day_exercise.create_day_exercise import (
     CreateDayExerciseUseCase,
 )
 from src.trainings.domain.exceptions.training_day_exceptions import (
@@ -26,17 +23,12 @@ def use_case(fake_uow: FakeUnitOfWork) -> CreateDayExerciseUseCase:
 
 
 async def test_success(
-    workout_factory: WorkoutFactory,
     tr_day_factory: TrainingDayFactory,
     day_exercises_dto_factory: DayExerciseDTOFactory,
     use_case: CreateDayExerciseUseCase,
     tr_day_repo: FakeTrainingDayRepository,
 ) -> None:
-    workout = await workout_factory.create_workout()
-
-    assert workout.id is not None
-
-    training_day = await tr_day_factory.create_tr_day(workout_id=workout.id)
+    training_day = await tr_day_factory.create_tr_day()
 
     assert training_day.day_exercises == []
     assert training_day.id is not None
@@ -62,24 +54,20 @@ async def test_success(
 
 
 async def test_atomicity(
-    workout_factory: WorkoutFactory,
     tr_day_factory: TrainingDayFactory,
     day_exercises_dto_factory: DayExerciseDTOFactory,
     use_case: CreateDayExerciseUseCase,
     tr_day_repo: FakeTrainingDayRepository,
 ) -> None:
-    workout = await workout_factory.create_workout()
-    different_workout = await workout_factory.create_workout()
+    workout_id = 1
+    different_workout_id = -1
 
-    assert workout.id is not None
-    assert different_workout.id is not None
-
-    training_day = await tr_day_factory.create_tr_day(workout_id=workout.id)
+    training_day = await tr_day_factory.create_tr_day(workout_id=workout_id)
 
     assert training_day.id is not None
 
     command = day_exercises_dto_factory.make_create_day_exercise_command(
-        workout_id=different_workout.id,
+        workout_id=different_workout_id,
         day_id=training_day.id,
     )
 

@@ -1,36 +1,21 @@
-from uuid import uuid4
-
-import pytest
-
 from src.tests.unit.fake_objects.fake_training_day_repository import (
     FakeTrainingDayRepository,
 )
 from src.tests.unit.trainings.factories.training_day_factories import (
     TrainingDayDTOFactory,
 )
-from src.tests.unit.trainings.factories.workout_factories import WorkoutFactory
 from src.trainings.application.use_cases.training_day.create_training_day import (
     CreateTrainingDayUseCase,
-)
-from src.trainings.domain.exceptions.workout_exceptions import (
-    WorkoutNotFound,
 )
 
 
 async def test_success(
-    workout_factory: WorkoutFactory,
     tr_day_dto_factory: TrainingDayDTOFactory,
     create_training_day_use_case: CreateTrainingDayUseCase,
     tr_day_repo: FakeTrainingDayRepository,
 ) -> None:
-    workout = await workout_factory.create_workout()
-    workout_id = workout.id
-
-    assert workout_id is not None
-
     command = tr_day_dto_factory.make_create_tr_day_command(
-        user_id=workout.user_id,
-        workout_id=workout_id,
+        workout_id=1, name="cool_name", day_order=1
     )
 
     training_day = await create_training_day_use_case(command)
@@ -44,15 +29,3 @@ async def test_success(
     assert command.workout_id == training_day.workout_id
     assert command.name == training_day.name.value
     assert command.day_order == training_day.day_order.value
-
-
-async def test_workout_not_found(
-    tr_day_dto_factory: TrainingDayDTOFactory,
-    create_training_day_use_case: CreateTrainingDayUseCase,
-) -> None:
-    command = tr_day_dto_factory.make_create_tr_day_command(
-        user_id=uuid4(), workout_id=-1
-    )
-
-    with pytest.raises(WorkoutNotFound):
-        await create_training_day_use_case(command)

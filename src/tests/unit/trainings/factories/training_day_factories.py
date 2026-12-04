@@ -1,5 +1,4 @@
 from random import randint
-from uuid import UUID
 
 from faker import Faker
 
@@ -23,7 +22,6 @@ class TrainingDayDTOFactory:
 
     def make_create_tr_day_command(
         self,
-        user_id: UUID,
         workout_id: int,
         name: str | None = None,
         day_order: int | None = None,
@@ -56,7 +54,10 @@ class TrainingDayFactory:
         self.faker = faker
 
     async def create_tr_day(
-        self, workout_id: int, name: str | None = None, day_order: int | None = None
+        self,
+        workout_id: int = -1,
+        name: str | None = None,
+        day_order: int | None = None,
     ) -> TrainingDay:
         training_day = TrainingDay.create(
             workout_id=workout_id,

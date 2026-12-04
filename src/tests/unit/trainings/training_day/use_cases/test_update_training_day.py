@@ -20,14 +20,12 @@ async def test_success(
     update_training_day_use_case: IUpdateTrainingDayUseCase,
     tr_day_repo: FakeTrainingDayRepository,
 ) -> None:
-    UNBOUNDED_WORKOUT_ID = -1
-
-    training_day = await tr_day_factory.create_tr_day(workout_id=UNBOUNDED_WORKOUT_ID)
+    training_day = await tr_day_factory.create_tr_day()
     assert training_day.id is not None
 
     command = tr_day_dto_factory.make_update_tr_day_command(
         day_id=training_day.id,
-        workout_id=UNBOUNDED_WORKOUT_ID,
+        workout_id=training_day.workout_id,
         name="new_name",
         day_order=5,
     )
@@ -47,13 +45,11 @@ async def test_partial_name(
     update_training_day_use_case: IUpdateTrainingDayUseCase,
     tr_day_repo: FakeTrainingDayRepository,
 ) -> None:
-    UNBOUNDED_WORKOUT_ID = -1
-
-    training_day = await tr_day_factory.create_tr_day(workout_id=UNBOUNDED_WORKOUT_ID)
+    training_day = await tr_day_factory.create_tr_day()
     assert training_day.id is not None
 
     command = tr_day_dto_factory.make_update_tr_day_command(
-        day_id=training_day.id, workout_id=UNBOUNDED_WORKOUT_ID, name="new_name"
+        day_id=training_day.id, workout_id=training_day.workout_id, name="new_name"
     )
 
     await update_training_day_use_case(command)
@@ -72,13 +68,11 @@ async def test_patrial_name(
     update_training_day_use_case: IUpdateTrainingDayUseCase,
     tr_day_repo: FakeTrainingDayRepository,
 ) -> None:
-    UNBOUNDED_WORKOUT_ID = -1
-
-    training_day = await tr_day_factory.create_tr_day(UNBOUNDED_WORKOUT_ID)
+    training_day = await tr_day_factory.create_tr_day()
     assert training_day.id is not None
 
     command = tr_day_dto_factory.make_update_tr_day_command(
-        day_id=training_day.id, workout_id=UNBOUNDED_WORKOUT_ID, day_order=5
+        day_id=training_day.id, workout_id=training_day.workout_id, day_order=5
     )
 
     await update_training_day_use_case(command)
@@ -95,11 +89,11 @@ async def test_not_found(
     tr_day_dto_factory: TrainingDayDTOFactory,
     update_training_day_use_case: IUpdateTrainingDayUseCase,
 ) -> None:
-    UNKNOWN_WORKOUT_ID = -1
-    UNKNOWN_TRAINING_DAY_ID = -1
+    unknown_workout_id = -1
+    unknown_training_day_id = -1
 
     command = tr_day_dto_factory.make_update_tr_day_command(
-        UNKNOWN_TRAINING_DAY_ID, UNKNOWN_WORKOUT_ID
+        unknown_training_day_id, unknown_workout_id
     )
 
     with pytest.raises(TrainingDayNotFound):
@@ -112,15 +106,15 @@ async def test_access_denied(
     update_training_day_use_case: IUpdateTrainingDayUseCase,
     tr_day_repo: FakeTrainingDayRepository,
 ) -> None:
-    UNKNOWN_WORKOUT_ID = -10
-    UNBOUNDED_WORKOUT_ID = -1
+    unknown_workout_id = -10
+    workout_id = -1
 
-    training_day = await tr_day_factory.create_tr_day(UNBOUNDED_WORKOUT_ID)
+    training_day = await tr_day_factory.create_tr_day(workout_id)
     assert training_day.id is not None
 
     command = tr_day_dto_factory.make_update_tr_day_command(
         day_id=training_day.id,
-        workout_id=UNKNOWN_WORKOUT_ID,
+        workout_id=unknown_workout_id,
         name="new_name",
         day_order=3,
     )

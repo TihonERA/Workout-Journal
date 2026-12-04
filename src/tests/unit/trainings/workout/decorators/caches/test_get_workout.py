@@ -32,48 +32,11 @@ async def test_success(
     workout_cache: FakeWorkoutCache,
 ) -> None:
     workout = await workout_factory.create_workout()
-    workout_id = workout.id
+    assert workout.id is not None
 
-    assert workout_id is not None
+    await cached_use_case(workout.user_id, workout.id)
 
-    await cached_use_case(workout.user_id, workout_id)
-
-    workout_from_cache = await workout_cache.get(workout_id)
+    workout_from_cache = await workout_cache.get(workout.id)
 
     assert workout_from_cache is not None
     assert_same_workouts(workout, workout_from_cache)
-
-
-async def test_access_denied_cache_miss(
-    workout_factory: WorkoutFactory,
-    cached_use_case: CachedGetWorkoutUseCase,
-    workout_cache: FakeWorkoutCache,
-) -> None:
-    workout = await workout_factory.create_workout()
-    workout_id = workout.id
-
-    assert workout_id is not None
-
-    with pytest.raises(WorkoutAccessDenied):
-        await cached_use_case(uuid4(), workout_id)
-
-    workout_from_cache = await workout_cache.get(workout_id)
-
-    assert workout_from_cache is None
-
-
-async def test_access_denied_cache_hit(
-    workout_factory: WorkoutFactory,
-    workout_cache_factory: WorkoutCacheFactory,
-    cached_use_case: CachedGetWorkoutUseCase,
-    workout_cache: FakeWorkoutCache,
-) -> None:
-    workout = await workout_factory.create_workout()
-    workout_id = workout.id
-
-    assert workout_id is not None
-
-    await workout_cache_factory.seed_workout(workout)
-
-    with pytest.raises(WorkoutAccessDenied):
-        await cached_use_case(uuid4(), workout_id)

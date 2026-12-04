@@ -15,7 +15,7 @@ class DeleteDayExerciseUseCase:
         self._uow = unit_of_work
 
     async def __call__(
-        self, user_id: UUID, workout_id: int, day_id: int, exercise_id: int
+        self, workout_id: int, day_id: int, exercise_id: int
     ) -> TrainingDay:
         async with self._uow:
             training_day = await self._uow.tr_day_repo.get(day_id)

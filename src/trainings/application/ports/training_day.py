@@ -23,6 +23,10 @@ class ICreateTrainingDayUseCase(Protocol):
     async def __call__(self, command: CreateTrainingDayCommand) -> TrainingDay: ...
 
 
+class IGetTrainingDayUseCase(Protocol):
+    async def __call__(self, day_id: int) -> TrainingDayReadDTO: ...
+
+
 class IUpdateTrainingDayUseCase(Protocol):
     async def __call__(self, command: UpdateTrainingDayCommand) -> TrainingDay: ...
 
