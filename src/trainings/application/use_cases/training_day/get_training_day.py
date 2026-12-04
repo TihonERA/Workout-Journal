@@ -18,7 +18,7 @@ class GetTrainingDayUseCase:
         self._tr_day_reader = tr_day_reader
 
     async def __call__(self, day_id: int) -> TrainingDayReadDTO:
-        training_day = await self._tr_day_reader.get(day_id)
+        training_day = await self._tr_day_reader.get(id=day_id)
 
         if training_day is None:
             raise TrainingDayNotFound
