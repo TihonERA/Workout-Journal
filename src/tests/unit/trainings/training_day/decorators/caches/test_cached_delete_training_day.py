@@ -1,3 +1,5 @@
+from unittest.mock import AsyncMock
+
 import pytest
 
 from src.tests.unit.trainings.factories.training_day_factories import TrainingDayFactory
@@ -19,38 +21,62 @@ from src.trainings.application.ports.workout import IWorkoutCache
 
 
 @pytest.fixture
+def mock_use_case() -> AsyncMock:
+    return AsyncMock(spec=IDeleteTrainingDayUseCase)
+
+
+@pytest.fixture
+def mock_workout_cache() -> AsyncMock:
+    return AsyncMock(spec=IWorkoutCache)
+
+
+@pytest.fixture
+def mock_training_day_cache() -> AsyncMock:
+    return AsyncMock(spec=ITrainingDayCache)
+
+
+@pytest.fixture
 def cached_use_case(
-    delete_training_day_use_case: IDeleteTrainingDayUseCase,
-    workout_cache: IWorkoutCache,
-    training_day_cache: ITrainingDayCache,
+    mock_use_case: AsyncMock,
+    mock_workout_cache: AsyncMock,
+    mock_training_day_cache: AsyncMock,
 ) -> CachedDeleteTrainingDay:
     return CachedDeleteTrainingDay(
-        delete_training_day_use_case, workout_cache, training_day_cache
+        mock_use_case, mock_workout_cache, mock_training_day_cache
     )
 
 
 async def test_success(
-    workout_factory: WorkoutFactory,
-    workout_cache_factory: WorkoutCacheFactory,
-    tr_day_factory: TrainingDayFactory,
-    tr_day_cache_factory: TrainingDayCacheFactory,
-    cached_use_case: IDeleteTrainingDayUseCase,
-    workout_cache: IWorkoutCache,
-    training_day_cache: ITrainingDayCache,
+    cached_use_case: CachedDeleteTrainingDay,
+    mock_use_case: AsyncMock,
+    mock_workout_cache: AsyncMock,
+    mock_training_day_cache: AsyncMock,
 ) -> None:
-    workout = await workout_factory.create_workout()
-    assert workout.id is not None
+    workout_id = 1
+    day_id = 10
 
-    await workout_cache_factory.seed_workout(workout)
-    assert (await workout_cache.get(workout.id)) is not None
+    result = await cached_use_case(workout_id=workout_id, day_id=day_id)
 
-    training_day = await tr_day_factory.create_tr_day(workout.id)
-    assert training_day.id is not None
+    assert result is None
+    mock_use_case.assert_awaited_once_with(workout_id=workout_id, day_id=day_id)
+    mock_workout_cache.delete.assert_awaited_once_with(id=workout_id)
+    mock_training_day_cache.delete.assert_awaited_once_with(id=day_id)
 
-    await tr_day_cache_factory.seed_training_day(training_day)
-    assert (await training_day_cache.get(training_day.id)) is not None
 
-    await cached_use_case(workout_id=workout.id, day_id=training_day.id)
+async def test_does_invalidate_cache_on_error(
+    cached_use_case: CachedDeleteTrainingDay,
+    mock_use_case: AsyncMock,
+    mock_workout_cache: AsyncMock,
+    mock_training_day_cache: AsyncMock,
+) -> None:
+    workout_id = 1
+    day_id = 10
 
-    assert (await workout_cache.get(workout.id)) is None
-    assert (await training_day_cache.get(training_day.id)) is None
+    mock_use_case.side_effect = RuntimeError("Something went wrong")
+
+    with pytest.raises(RuntimeError, match="Something went wrong"):
+        await cached_use_case(workout_id=workout_id, day_id=day_id)
+
+    mock_use_case.assert_awaited_once_with(workout_id=workout_id, day_id=day_id)
+    mock_workout_cache.delete.assert_not_awaited()
+    mock_training_day_cache.delete.assert_not_awaited()

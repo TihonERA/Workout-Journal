@@ -54,11 +54,11 @@ async def test_success(
     )
     mock_use_case.return_value = expected_training_day
 
-    result = await cached_use_case(command)
+    result = await cached_use_case(command=command)
 
     assert result == expected_training_day
-    mock_use_case.assert_awaited_once_with(command)
-    mock_workout_cache.delete.assert_awaited_once_with(workout_id)
+    mock_use_case.assert_awaited_once_with(command=command)
+    mock_workout_cache.delete.assert_awaited_once_with(id=workout_id)
 
 
 async def test_does_not_invalidate_cache_on_error(
@@ -71,7 +71,7 @@ async def test_does_not_invalidate_cache_on_error(
     mock_use_case.side_effect = RuntimeError("Something went wrong")
 
     with pytest.raises(RuntimeError, match="Something went wrong"):
-        await cached_use_case(command)
+        await cached_use_case(command=command)
 
-    mock_use_case.assert_awaited_once_with(command)
+    mock_use_case.assert_awaited_once_with(command=command)
     mock_workout_cache.delete.assert_not_awaited()

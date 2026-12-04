@@ -22,7 +22,7 @@ class CachedDeleteTrainingDay:
         self._training_day_cache = training_day_cache
 
     async def __call__(self, workout_id: int, day_id: int) -> None:
-        await self._use_case(workout_id, day_id)
+        await self._use_case(workout_id=workout_id, day_id=day_id)
 
-        await self._workout_cache.delete(workout_id)
-        await self._training_day_cache.delete(day_id)
+        await self._workout_cache.delete(id=workout_id)
+        await self._training_day_cache.delete(id=day_id)

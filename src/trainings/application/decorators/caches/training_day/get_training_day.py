@@ -17,11 +17,11 @@ class CachedGetTrainingDay:
         self._cache = cache
 
     async def __call__(self, day_id: int) -> TrainingDayReadDTO:
-        if day := await self._cache.get(day_id):
+        if day := await self._cache.get(id=day_id):
             return day
 
-        day = await self._use_case(day_id)
+        day = await self._use_case(day_id=day_id)
 
-        await self._cache.set(day)
+        await self._cache.set(training_day=day)
 
         return day

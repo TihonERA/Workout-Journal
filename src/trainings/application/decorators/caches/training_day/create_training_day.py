@@ -12,8 +12,8 @@ class CachedCreateTrainingDay:
         self._workout_cache = workout_cache
 
     async def __call__(self, command: CreateTrainingDayCommand) -> TrainingDay:
-        training_day = await self._use_case(command)
+        training_day = await self._use_case(command=command)
 
-        await self._workout_cache.delete(command.workout_id)
+        await self._workout_cache.delete(id=command.workout_id)
 
         return training_day
