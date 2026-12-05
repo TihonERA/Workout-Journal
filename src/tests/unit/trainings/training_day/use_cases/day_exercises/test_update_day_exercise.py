@@ -10,6 +10,10 @@ from src.trainings.application.dto.training_day import UpdateDayExerciseCommand
 from src.trainings.application.use_cases.training_day.day_exercise.update_day_exercise import (
     UpdateDayExerciseUseCase,
 )
+from src.trainings.domain.exceptions.training_day_exceptions import (
+    TrainingDayAccessDenied,
+    TrainingDayNotFound,
+)
 
 
 @pytest.fixture
@@ -47,3 +51,44 @@ async def test_success(
     assert get_exercise_id_order(saved_day) == [3, 1, 2]
 
     assert fake_uow.committed
+
+
+async def test_not_found(use_case: UpdateDayExerciseUseCase) -> None:
+    command = UpdateDayExerciseCommand(
+        workout_id=-1, day_id=-1, exercise_id=1, exercise_order=1
+    )
+
+    with pytest.raises(TrainingDayNotFound):
+        await use_case(command=command)
+
+
+async def test_access_denied(
+    tr_day_factory: TrainingDayFactory,
+    use_case: UpdateDayExerciseUseCase,
+    tr_day_repo: FakeTrainingDayRepository,
+    fake_uow: FakeUnitOfWork,
+) -> None:
+    workout_id = 1
+    unknown_workout_id = -1
+
+    training_day = await tr_day_factory.create_tr_day(workout_id=workout_id)
+    await tr_day_factory.create_day_exercises_in_training_day(training_day=training_day)
+
+    assert training_day.id is not None
+    assert get_exercise_id_order(training_day) == [1, 2, 3]
+
+    command = UpdateDayExerciseCommand(
+        workout_id=unknown_workout_id,
+        day_id=training_day.id,
+        exercise_id=1,
+        exercise_order=3,
+    )
+
+    with pytest.raises(TrainingDayAccessDenied):
+        await use_case(command=command)
+
+    saved_day = await tr_day_repo.get(id=training_day.id)
+    assert saved_day is not None
+
+    assert training_day == saved_day
+    assert not fake_uow.committed

@@ -64,7 +64,7 @@ async def test_partial_update(
     expected_values: dict,
     fake_uow: FakeUnitOfWork,
 ) -> None:
-    training_day = await tr_day_factory.create_tr_day()
+    training_day = await tr_day_factory.create_tr_day(name="initial name", day_order=1)
     assert training_day.id is not None
 
     command = tr_day_dto_factory.make_update_tr_day_command(
@@ -76,8 +76,8 @@ async def test_partial_update(
     updated_training_day = await tr_day_repo.get(training_day.id)
     assert updated_training_day is not None
 
-    assert training_day.name.value == expected_values["name"]
-    assert training_day.day_order.value == expected_values["day_order"]
+    assert updated_training_day.name.value == expected_values["name"]
+    assert updated_training_day.day_order.value == expected_values["day_order"]
 
     assert fake_uow.committed
 
