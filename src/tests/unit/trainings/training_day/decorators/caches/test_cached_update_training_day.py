@@ -3,6 +3,9 @@ from unittest.mock import AsyncMock
 import pytest
 
 from src.shared.domain.value_objects.entity_title import EntityTitle
+from src.trainings.application.decorators.caches.training_day.update_training_day import (
+    CachedUpdateTrainingDayUseCase,
+)
 from src.trainings.application.dto.training_day import UpdateTrainingDayCommand
 from src.trainings.application.ports.training_day import (
     ITrainingDayCache,
@@ -28,8 +31,21 @@ def mock_workout_cache() -> AsyncMock:
     return AsyncMock(spec=IWorkoutCache)
 
 
+@pytest.fixture
+def cached_use_case(
+    mock_use_case: AsyncMock,
+    mock_training_day_cache: AsyncMock,
+    mock_workout_cache: AsyncMock,
+) -> CachedUpdateTrainingDayUseCase:
+    return CachedUpdateTrainingDayUseCase(
+        use_case=mock_use_case,
+        workout_cache=mock_workout_cache,
+        training_day_cache=mock_training_day_cache,
+    )
+
+
 async def test_success(
-    cached_use_case,
+    cached_use_case: CachedUpdateTrainingDayUseCase,
     mock_use_case: AsyncMock,
     mock_training_day_cache: AsyncMock,
     mock_workout_cache: AsyncMock,
@@ -62,7 +78,7 @@ async def test_success(
 
 
 async def test_does_not_invalidate_cache_on_error(
-    cached_use_case,
+    cached_use_case: CachedUpdateTrainingDayUseCase,
     mock_use_case: AsyncMock,
     mock_training_day_cache: AsyncMock,
     mock_workout_cache: AsyncMock,

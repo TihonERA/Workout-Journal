@@ -1,13 +1,8 @@
-from typing import Protocol
-
 from src.trainings.application.ports.training_day import (
     IDeleteTrainingDayUseCase,
+    ITrainingDayCacheDeleter,
 )
 from src.trainings.application.ports.workout import IWorkoutCacheDeleter
-
-
-class ITrainingDayCacheDeleter(Protocol):
-    async def delete(self, id: int) -> None: ...
 
 
 class CachedDeleteTrainingDay:

@@ -30,7 +30,9 @@ def cached_use_case(
 
 
 async def test_cache_miss(
-    cached_use_case, mock_use_case: AsyncMock, mock_training_day_cache: AsyncMock
+    cached_use_case: CachedGetTrainingDay,
+    mock_use_case: AsyncMock,
+    mock_training_day_cache: AsyncMock,
 ) -> None:
     expected_training_day = TrainingDayReadDTO(
         id=1, workout_id=10, name="Legs", day_order=1, day_exercises=[]
@@ -50,7 +52,9 @@ async def test_cache_miss(
 
 
 async def test_cache_hit(
-    cached_use_case, mock_use_case: AsyncMock, mock_training_day_cache: AsyncMock
+    cached_use_case: CachedGetTrainingDay,
+    mock_use_case: AsyncMock,
+    mock_training_day_cache: AsyncMock,
 ) -> None:
     expected_training_day = TrainingDayReadDTO(
         id=1, workout_id=10, name="Legs", day_order=1, day_exercises=[]
@@ -67,7 +71,9 @@ async def test_cache_hit(
 
 
 async def test_propagates_error_without_caching(
-    cached_use_case, mock_use_case: AsyncMock, mock_training_day_cache: AsyncMock
+    cached_use_case: CachedGetTrainingDay,
+    mock_use_case: AsyncMock,
+    mock_training_day_cache: AsyncMock,
 ) -> None:
     day_id = 1
 
