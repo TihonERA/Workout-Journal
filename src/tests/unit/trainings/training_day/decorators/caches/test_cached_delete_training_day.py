@@ -2,14 +2,6 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from src.tests.unit.trainings.factories.training_day_factories import TrainingDayFactory
-from src.tests.unit.trainings.factories.workout_factories import WorkoutFactory
-from src.tests.unit.trainings.training_day.decorators.factories.training_day_cache_factory import (
-    TrainingDayCacheFactory,
-)
-from src.tests.unit.trainings.workout.decorators.factories.workout_cache_factories import (
-    WorkoutCacheFactory,
-)
 from src.trainings.application.decorators.caches.training_day.delete_training_day import (
     CachedDeleteTrainingDay,
 )

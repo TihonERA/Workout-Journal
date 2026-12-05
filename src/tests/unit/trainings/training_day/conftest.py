@@ -15,9 +15,6 @@ from src.trainings.application.use_cases.training_day.create_training_day import
 from src.trainings.application.use_cases.training_day.delete_training_day import (
     DeleteTrainingDayUseCase,
 )
-from src.trainings.application.use_cases.training_day.get_training_day import (
-    GetTrainingDayUseCase,
-)
 from src.trainings.application.use_cases.training_day.update_training_day import (
     UpdateTrainingDay,
 )

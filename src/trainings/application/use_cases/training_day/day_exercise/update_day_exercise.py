@@ -15,15 +15,17 @@ class UpdateDayExerciseUseCase:
 
     async def __call__(self, command: UpdateDayExerciseCommand) -> TrainingDay:
         async with self._uow:
-            training_day = await self._uow.tr_day_repo.get(command.day_id)
+            training_day = await self._uow.tr_day_repo.get(id=command.day_id)
 
             if training_day is None:
-                raise TrainingDayNotFound(command.day_id)
+                raise TrainingDayNotFound(day_id=command.day_id)
 
-            training_day.ensure_belongs_to_workout(command.workout_id)
-            training_day.update_exercise(command.exercise_id, command.exercise_order)
+            training_day.ensure_belongs_to_workout(workout_id=command.workout_id)
+            training_day.update_exercise(
+                exercise_id=command.exercise_id, exercise_order=command.exercise_order
+            )
 
-            training_day = await self._uow.tr_day_repo.save(training_day)
+            training_day = await self._uow.tr_day_repo.save(training_day=training_day)
 
             await self._uow.commit()
 

@@ -3,6 +3,7 @@ import pytest
 from src.tests.unit.fake_objects.fake_training_day_repository import (
     FakeTrainingDayRepository,
 )
+from src.tests.unit.fake_objects.fake_unit_of_work import FakeUnitOfWork
 from src.tests.unit.trainings.factories.training_day_factories import (
     TrainingDayFactory,
 )
@@ -19,6 +20,7 @@ async def test_success(
     tr_day_factory: TrainingDayFactory,
     delete_training_day_use_case: DeleteTrainingDayUseCase,
     tr_day_repo: FakeTrainingDayRepository,
+    fake_uow: FakeUnitOfWork,
 ) -> None:
     training_day = await tr_day_factory.create_tr_day()
 
@@ -31,12 +33,14 @@ async def test_success(
     deleted_training_day = await tr_day_repo.get(training_day.id)
 
     assert deleted_training_day is None
+    assert fake_uow.commited
 
 
 async def test_access_denied(
     tr_day_factory: TrainingDayFactory,
     delete_training_day_use_case: DeleteTrainingDayUseCase,
     tr_day_repo: FakeTrainingDayRepository,
+    fake_uow: FakeUnitOfWork,
 ) -> None:
     workout_id = 1
     different_workout_id = -1
@@ -56,3 +60,5 @@ async def test_access_denied(
     assert fetched_training_day is not None
 
     assert_same_tr_days(training_day, fetched_training_day)
+
+    assert not fake_uow.commited

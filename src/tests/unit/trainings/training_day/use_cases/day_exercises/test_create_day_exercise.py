@@ -27,6 +27,7 @@ async def test_success(
     day_exercises_dto_factory: DayExerciseDTOFactory,
     use_case: CreateDayExerciseUseCase,
     tr_day_repo: FakeTrainingDayRepository,
+    fake_uow: FakeUnitOfWork,
 ) -> None:
     training_day = await tr_day_factory.create_tr_day()
 
@@ -52,12 +53,15 @@ async def test_success(
     assert day_exercise.exercise_id == command.exercise_id
     assert day_exercise.exercise_order.value == command.exercise_order
 
+    assert fake_uow.commited
 
-async def test_atomicity(
+
+async def test_access_denied(
     tr_day_factory: TrainingDayFactory,
     day_exercises_dto_factory: DayExerciseDTOFactory,
     use_case: CreateDayExerciseUseCase,
     tr_day_repo: FakeTrainingDayRepository,
+    fake_uow: FakeUnitOfWork,
 ) -> None:
     workout_id = 1
     different_workout_id = -1
@@ -80,3 +84,5 @@ async def test_atomicity(
 
     assert_same_tr_days(training_day, training_day_after_update)
     assert training_day.day_exercises == training_day_after_update.day_exercises
+
+    assert not fake_uow.commited

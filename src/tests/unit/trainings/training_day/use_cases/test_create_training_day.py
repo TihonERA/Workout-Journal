@@ -1,6 +1,7 @@
 from src.tests.unit.fake_objects.fake_training_day_repository import (
     FakeTrainingDayRepository,
 )
+from src.tests.unit.fake_objects.fake_unit_of_work import FakeUnitOfWork
 from src.tests.unit.trainings.factories.training_day_factories import (
     TrainingDayDTOFactory,
 )
@@ -13,6 +14,7 @@ async def test_success(
     tr_day_dto_factory: TrainingDayDTOFactory,
     create_training_day_use_case: CreateTrainingDayUseCase,
     tr_day_repo: FakeTrainingDayRepository,
+    fake_uow: FakeUnitOfWork,
 ) -> None:
     command = tr_day_dto_factory.make_create_tr_day_command(
         workout_id=1, name="cool_name", day_order=1
@@ -29,3 +31,5 @@ async def test_success(
     assert command.workout_id == training_day.workout_id
     assert command.name == training_day.name.value
     assert command.day_order == training_day.day_order.value
+
+    assert fake_uow.commited

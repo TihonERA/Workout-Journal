@@ -28,6 +28,7 @@ async def test_success(
     tr_day_factory: TrainingDayFactory,
     use_case: DeleteDayExerciseUseCase,
     tr_day_repo: FakeTrainingDayRepository,
+    fake_uow: FakeUnitOfWork,
 ) -> None:
     training_day = await tr_day_factory.create_tr_day()
     await tr_day_factory.create_day_exercises_in_training_day(training_day)
@@ -48,11 +49,14 @@ async def test_success(
     assert_same_tr_days(training_day, training_day_after_update)
     assert get_exercise_id_order(training_day_after_update) == [1, 2]
 
+    assert fake_uow.commited
+
 
 async def test_access_denied(
     tr_day_factory: TrainingDayFactory,
     use_case: DeleteDayExerciseUseCase,
     tr_day_repo: FakeTrainingDayRepository,
+    fake_uow: FakeUnitOfWork,
 ) -> None:
     workout_id = 1
     different_workout_id = -1
@@ -76,3 +80,5 @@ async def test_access_denied(
 
     assert_same_tr_days(training_day, training_day_after_update)
     assert get_exercise_id_order(training_day_after_update) == [1, 2, 3]
+
+    assert fake_uow.commited

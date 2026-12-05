@@ -1,6 +1,6 @@
-import pytest
-
 from unittest.mock import AsyncMock
+
+import pytest
 
 from src.trainings.application.dto.training_day import TrainingDayReadDTO
 from src.trainings.application.use_cases.training_day.get_training_day import (
