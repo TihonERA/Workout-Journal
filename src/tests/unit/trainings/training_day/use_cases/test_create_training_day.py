@@ -32,4 +32,4 @@ async def test_success(
     assert command.name == training_day.name.value
     assert command.day_order == training_day.day_order.value
 
-    assert fake_uow.commited
+    assert fake_uow.committed

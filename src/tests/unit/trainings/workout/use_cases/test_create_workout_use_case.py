@@ -30,4 +30,4 @@ async def test_create_success(
     assert command.description == workout.description
     assert command.public == workout.public
 
-    assert fake_uow.commited
+    assert fake_uow.committed

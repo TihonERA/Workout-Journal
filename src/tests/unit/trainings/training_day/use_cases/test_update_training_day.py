@@ -79,7 +79,7 @@ async def test_partial_update(
     assert training_day.name.value == expected_values["name"]
     assert training_day.day_order.value == expected_values["day_order"]
 
-    assert fake_uow.commited
+    assert fake_uow.committed
 
 
 async def test_not_found(
@@ -126,4 +126,4 @@ async def test_access_denied(
     assert training_day.name.value == updated_training_day.name.value
     assert training_day.day_order.value == updated_training_day.day_order.value
 
-    assert not fake_uow.commited
+    assert not fake_uow.committed

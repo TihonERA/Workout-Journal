@@ -51,7 +51,7 @@ async def test_success(
     assert command.description == workout.description
     assert command.public == workout.public
 
-    assert fake_uow.commited
+    assert fake_uow.committed
 
 
 @pytest.mark.parametrize(
@@ -107,7 +107,7 @@ async def test_partial_update(
     assert updated_workout.description == expected_values["description"]
     assert updated_workout.public == expected_values["public"]
 
-    assert fake_uow.commited
+    assert fake_uow.committed
 
 
 async def test_not_found(
@@ -155,4 +155,4 @@ async def test_access_denied(
     assert workout.description == workout_after_update.description
     assert workout.public == workout_after_update.public
 
-    assert not fake_uow.commited
+    assert not fake_uow.committed

@@ -33,7 +33,7 @@ async def test_success(
     deleted_training_day = await tr_day_repo.get(training_day.id)
 
     assert deleted_training_day is None
-    assert fake_uow.commited
+    assert fake_uow.committed
 
 
 async def test_access_denied(
@@ -61,4 +61,4 @@ async def test_access_denied(
 
     assert_same_tr_days(training_day, fetched_training_day)
 
-    assert not fake_uow.commited
+    assert not fake_uow.committed

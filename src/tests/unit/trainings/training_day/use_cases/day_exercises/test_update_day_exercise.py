@@ -46,4 +46,4 @@ async def test_success(
     assert result == saved_day
     assert get_exercise_id_order(saved_day) == [3, 1, 2]
 
-    assert fake_uow.commited
+    assert fake_uow.committed

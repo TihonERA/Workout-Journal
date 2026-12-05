@@ -53,7 +53,7 @@ async def test_success(
     assert day_exercise.exercise_id == command.exercise_id
     assert day_exercise.exercise_order.value == command.exercise_order
 
-    assert fake_uow.commited
+    assert fake_uow.committed
 
 
 async def test_access_denied(
@@ -85,4 +85,4 @@ async def test_access_denied(
     assert_same_tr_days(training_day, training_day_after_update)
     assert training_day.day_exercises == training_day_after_update.day_exercises
 
-    assert not fake_uow.commited
+    assert not fake_uow.committed

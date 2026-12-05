@@ -31,7 +31,7 @@ async def test_success(
 
     assert await workout_repo.get(workout_id) is None
 
-    assert fake_uow.commited
+    assert fake_uow.committed
 
 
 async def test_not_found(delete_workout_use_case: DeleteWorkoutUseCase) -> None:
@@ -55,4 +55,4 @@ async def test_access_denied(
 
     assert await workout_repo.get(workout_id) is not None
 
-    assert not fake_uow.commited
+    assert not fake_uow.committed
