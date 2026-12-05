@@ -14,6 +14,7 @@ class FakeUnitOfWork:
     ) -> None:
         self.workout_repo = workout_repo
         self.tr_day_repo = tr_day_repo
+        self.commited = False
 
     async def __aenter__(self) -> Self:
         return self
@@ -22,7 +23,7 @@ class FakeUnitOfWork:
         pass
 
     async def commit(self) -> None:
-        pass
+        self.commited = True
 
     async def rollback(self) -> None:
         pass

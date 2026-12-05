@@ -1,3 +1,4 @@
+from src.tests.unit.fake_objects.fake_unit_of_work import FakeUnitOfWork
 from src.tests.unit.fake_objects.fake_workout_repository import (
     FakeWorkoutRepository,
 )
@@ -13,6 +14,7 @@ async def test_create_success(
     create_workout_use_case: CreateWorkoutUseCase,
     workout_dto_factory: WorkoutDTOFactory,
     workout_repo: FakeWorkoutRepository,
+    fake_uow: FakeUnitOfWork,
 ) -> None:
     command = workout_dto_factory.make_create_workout_command()
 
@@ -27,3 +29,5 @@ async def test_create_success(
     assert command.name == workout.name.value
     assert command.description == workout.description
     assert command.public == workout.public
+
+    assert fake_uow.commited

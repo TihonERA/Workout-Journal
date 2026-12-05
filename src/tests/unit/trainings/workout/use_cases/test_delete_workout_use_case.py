@@ -2,6 +2,7 @@ from uuid import uuid4
 
 import pytest
 
+from src.tests.unit.fake_objects.fake_unit_of_work import FakeUnitOfWork
 from src.tests.unit.fake_objects.fake_workout_repository import (
     FakeWorkoutRepository,
 )
@@ -19,6 +20,7 @@ async def test_success(
     workout_factory: WorkoutFactory,
     delete_workout_use_case: DeleteWorkoutUseCase,
     workout_repo: FakeWorkoutRepository,
+    fake_uow: FakeUnitOfWork,
 ) -> None:
     workout = await workout_factory.create_workout()
     workout_id = workout.id
@@ -28,6 +30,8 @@ async def test_success(
     await delete_workout_use_case(workout.user_id, workout_id)
 
     assert await workout_repo.get(workout_id) is None
+
+    assert fake_uow.commited
 
 
 async def test_not_found(delete_workout_use_case: DeleteWorkoutUseCase) -> None:
@@ -39,6 +43,7 @@ async def test_access_denied(
     workout_factory: WorkoutFactory,
     delete_workout_use_case: DeleteWorkoutUseCase,
     workout_repo: FakeWorkoutRepository,
+    fake_uow: FakeUnitOfWork,
 ) -> None:
     workout = await workout_factory.create_workout()
     workout_id = workout.id
@@ -49,3 +54,5 @@ async def test_access_denied(
         await delete_workout_use_case(user_id=uuid4(), workout_id=workout_id)
 
     assert await workout_repo.get(workout_id) is not None
+
+    assert not fake_uow.commited
