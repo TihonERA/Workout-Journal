@@ -55,7 +55,7 @@ async def test_success(
     mock_training_day_cache.delete.assert_awaited_once_with(id=day_id)
 
 
-async def test_does_invalidate_cache_on_error(
+async def test_does_not_invalidate_cache_on_error(
     cached_use_case: CachedDeleteTrainingDay,
     mock_use_case: AsyncMock,
     mock_workout_cache: AsyncMock,

@@ -32,6 +32,14 @@ class UpdateWorkoutUseCase:
                 raise WorkoutNotFound(command.workout_id)
 
             workout.ensure_ownership(command.user_id)
+
+            if (
+                command.name is None
+                and command.description is None
+                and command.public is None
+            ):
+                return workout
+
             workout.update(
                 name=EntityTitle(command.name) if command.name else None,
                 description=command.description,
