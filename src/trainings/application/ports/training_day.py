@@ -14,6 +14,10 @@ class TrainingDayRepositoryPort(Protocol):
     async def save(self, training_day: TrainingDay) -> TrainingDay: ...
 
 
+class ITrainingDayReader(Protocol):
+    async def get(self, id: int) -> TrainingDayReadDTO | None: ...
+
+
 class IUnitOfWorkTrainingDay(IUnitOfWork, Protocol):
     @property
     def tr_day_repo(self) -> TrainingDayRepositoryPort: ...
