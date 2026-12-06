@@ -9,7 +9,7 @@ class ITrainingDayCache(Protocol):
     async def set(self, training_day: TrainingDayReadDTO) -> None: ...
 
 
-class CachedGetTrainingDay:
+class CachedGetTrainingDayUseCase:
     def __init__(
         self, use_case: IGetTrainingDayUseCase, cache: ITrainingDayCache
     ) -> None:

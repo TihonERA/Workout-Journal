@@ -1,4 +1,3 @@
-
 from src.trainings.application.ports.training_day import (
     IUnitOfWorkTrainingDay,
 )
@@ -17,15 +16,15 @@ class DeleteDayExerciseUseCase:
         self, workout_id: int, day_id: int, exercise_id: int
     ) -> TrainingDay:
         async with self._uow:
-            training_day = await self._uow.tr_day_repo.get(day_id)
+            training_day = await self._uow.tr_day_repo.get(id=day_id)
 
             if training_day is None:
-                raise TrainingDayNotFound(day_id)
+                raise TrainingDayNotFound(day_id=day_id)
 
-            training_day.ensure_belongs_to_workout(workout_id)
-            training_day.delete_exercise(exercise_id)
+            training_day.ensure_belongs_to_workout(workout_id=workout_id)
+            training_day.delete_exercise(exercise_id=exercise_id)
 
-            training_day = await self._uow.tr_day_repo.save(training_day)
+            training_day = await self._uow.tr_day_repo.save(training_day=training_day)
 
             await self._uow.commit()
 

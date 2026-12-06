@@ -4,7 +4,7 @@ from src.trainings.application.ports.workout import IWorkoutCacheDeleter
 from src.trainings.domain.training_day_model import TrainingDay
 
 
-class CachedCreateTrainingDay:
+class CachedCreateTrainingDayUseCase:
     def __init__(
         self, use_case: ICreateTrainingDayUseCase, workout_cache: IWorkoutCacheDeleter
     ) -> None:
