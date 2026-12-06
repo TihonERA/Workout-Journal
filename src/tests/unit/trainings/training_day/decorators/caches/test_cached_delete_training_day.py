@@ -3,7 +3,7 @@ from unittest.mock import AsyncMock
 import pytest
 
 from src.trainings.application.decorators.caches.training_day.delete_training_day import (
-    CachedDeleteTrainingDay,
+    CachedDeleteTrainingDayUseCase,
 )
 from src.trainings.application.ports.training_day import (
     IDeleteTrainingDayUseCase,
@@ -32,14 +32,14 @@ def cached_use_case(
     mock_use_case: AsyncMock,
     mock_workout_cache: AsyncMock,
     mock_training_day_cache: AsyncMock,
-) -> CachedDeleteTrainingDay:
-    return CachedDeleteTrainingDay(
+) -> CachedDeleteTrainingDayUseCase:
+    return CachedDeleteTrainingDayUseCase(
         mock_use_case, mock_workout_cache, mock_training_day_cache
     )
 
 
 async def test_success(
-    cached_use_case: CachedDeleteTrainingDay,
+    cached_use_case: CachedDeleteTrainingDayUseCase,
     mock_use_case: AsyncMock,
     mock_workout_cache: AsyncMock,
     mock_training_day_cache: AsyncMock,
@@ -56,7 +56,7 @@ async def test_success(
 
 
 async def test_does_not_invalidate_cache_on_error(
-    cached_use_case: CachedDeleteTrainingDay,
+    cached_use_case: CachedDeleteTrainingDayUseCase,
     mock_use_case: AsyncMock,
     mock_workout_cache: AsyncMock,
     mock_training_day_cache: AsyncMock,

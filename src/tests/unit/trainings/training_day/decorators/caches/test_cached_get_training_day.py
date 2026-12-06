@@ -3,7 +3,7 @@ from unittest.mock import AsyncMock
 import pytest
 
 from src.trainings.application.decorators.caches.training_day.get_training_day import (
-    CachedGetTrainingDay,
+    CachedGetTrainingDayUseCase,
 )
 from src.trainings.application.dto.training_day import TrainingDayReadDTO
 from src.trainings.application.ports.training_day import (
@@ -25,12 +25,12 @@ def mock_training_day_cache() -> AsyncMock:
 @pytest.fixture
 def cached_use_case(
     mock_use_case: AsyncMock, mock_training_day_cache: AsyncMock
-) -> CachedGetTrainingDay:
-    return CachedGetTrainingDay(mock_use_case, mock_training_day_cache)
+) -> CachedGetTrainingDayUseCase:
+    return CachedGetTrainingDayUseCase(mock_use_case, mock_training_day_cache)
 
 
 async def test_cache_miss(
-    cached_use_case: CachedGetTrainingDay,
+    cached_use_case: CachedGetTrainingDayUseCase,
     mock_use_case: AsyncMock,
     mock_training_day_cache: AsyncMock,
 ) -> None:
@@ -52,7 +52,7 @@ async def test_cache_miss(
 
 
 async def test_cache_hit(
-    cached_use_case: CachedGetTrainingDay,
+    cached_use_case: CachedGetTrainingDayUseCase,
     mock_use_case: AsyncMock,
     mock_training_day_cache: AsyncMock,
 ) -> None:
@@ -71,7 +71,7 @@ async def test_cache_hit(
 
 
 async def test_propagates_error_without_caching(
-    cached_use_case: CachedGetTrainingDay,
+    cached_use_case: CachedGetTrainingDayUseCase,
     mock_use_case: AsyncMock,
     mock_training_day_cache: AsyncMock,
 ) -> None:

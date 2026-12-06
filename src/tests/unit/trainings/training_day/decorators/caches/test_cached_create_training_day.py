@@ -4,7 +4,7 @@ import pytest
 
 from src.shared.domain.value_objects.entity_title import EntityTitle
 from src.trainings.application.decorators.caches.training_day.create_training_day import (
-    CachedCreateTrainingDay,
+    CachedCreateTrainingDayUseCase,
 )
 from src.trainings.application.dto.training_day import CreateTrainingDayCommand
 from src.trainings.application.ports.training_day import (
@@ -29,12 +29,12 @@ def mock_workout_cache() -> AsyncMock:
 def cached_use_case(
     mock_use_case: ICreateTrainingDayUseCase,
     mock_workout_cache: IWorkoutCache,
-) -> CachedCreateTrainingDay:
-    return CachedCreateTrainingDay(mock_use_case, mock_workout_cache)
+) -> CachedCreateTrainingDayUseCase:
+    return CachedCreateTrainingDayUseCase(mock_use_case, mock_workout_cache)
 
 
 async def test_success(
-    cached_use_case: CachedCreateTrainingDay,
+    cached_use_case: CachedCreateTrainingDayUseCase,
     mock_use_case: AsyncMock,
     mock_workout_cache: AsyncMock,
 ) -> None:
@@ -62,7 +62,7 @@ async def test_success(
 
 
 async def test_does_not_invalidate_cache_on_error(
-    cached_use_case: CachedCreateTrainingDay,
+    cached_use_case: CachedCreateTrainingDayUseCase,
     mock_use_case: AsyncMock,
     mock_workout_cache: AsyncMock,
 ) -> None:
