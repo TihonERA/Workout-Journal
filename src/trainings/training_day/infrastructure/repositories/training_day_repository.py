@@ -1,10 +1,13 @@
 from sqlalchemy import delete
+from sqlalchemy.dialects.postgresql.asyncpg import AsyncAdapt_asyncpg_dbapi
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from src.trainings.training_day.application.exceptions import (
     TrainingDayConcurrencyError,
     TrainingDayNotCreatedError,
+    TrainingDayUniqueConstraintError,
 )
 from src.trainings.training_day.domain.day_exercise_model import DayExercise
 from src.trainings.training_day.domain.training_day_model import TrainingDay
@@ -41,7 +44,13 @@ class TrainingDayRepository:
         training_day_model = TrainingDayMapper.to_orm(training_day)
 
         self.session.add(training_day_model)
-        await self.session.flush()
+
+        try:
+            await self.session.flush()
+        except IntegrityError as err:
+            if isinstance(err.orig, AsyncAdapt_asyncpg_dbapi.UniqueViolationError):
+                raise TrainingDayUniqueConstraintError() from err
+            raise
 
         return TrainingDayMapper.to_domain(training_day_model)
 
@@ -86,7 +95,12 @@ class TrainingDayRepository:
             training_day_model.day_exercises, training_day.day_exercises
         )
 
-        await self.session.flush()
+        try:
+            await self.session.flush()
+        except IntegrityError as err:
+            if isinstance(err.orig, AsyncAdapt_asyncpg_dbapi.UniqueViolationError):
+                raise TrainingDayUniqueConstraintError() from err
+            raise
 
         return TrainingDayMapper.to_domain(training_day_model)
 
