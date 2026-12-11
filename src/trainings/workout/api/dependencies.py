@@ -5,14 +5,26 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.core.cache import redis_client
 from src.shared.api.dependencies import get_db_session, get_uow
-from src.trainings.workout.application.decorators.caches.delete_workout import (
+from src.trainings.workout.application.caching.commands.delete_workout import (
     CachedDeleteWorkoutUseCase,
 )
-from src.trainings.workout.application.decorators.caches.get_workout import (
+from src.trainings.workout.application.caching.commands.update_workout import (
+    CachedUpdateWorkoutUseCase,
+)
+from src.trainings.workout.application.caching.queries.get_workout import (
     CachedGetWorkoutUseCase,
 )
-from src.trainings.workout.application.decorators.caches.update_workout import (
-    CachedUpdateWorkoutUseCase,
+from src.trainings.workout.application.commands.create_workout import (
+    CreateWorkoutUseCase,
+    IUnitOfWorkWorkoutCreator,
+)
+from src.trainings.workout.application.commands.delete_workout import (
+    DeleteWorkoutUseCase,
+    IUnitOfWorkWorkoutDeleter,
+)
+from src.trainings.workout.application.commands.update_workout import (
+    IUnitOfWorkWorkoutUpdater,
+    UpdateWorkoutUseCase,
 )
 from src.trainings.workout.application.ports import (
     ICreateWorkoutUseCase,
@@ -22,19 +34,7 @@ from src.trainings.workout.application.ports import (
     IWorkoutCache,
     IWorkoutReader,
 )
-from src.trainings.workout.application.use_cases.create_workout import (
-    CreateWorkoutUseCase,
-    IUnitOfWorkWorkoutCreator,
-)
-from src.trainings.workout.application.use_cases.delete_workout import (
-    DeleteWorkoutUseCase,
-    IUnitOfWorkWorkoutDeleter,
-)
-from src.trainings.workout.application.use_cases.get_workout import GetWorkoutUseCase
-from src.trainings.workout.application.use_cases.update_workout import (
-    IUnitOfWorkWorkoutUpdater,
-    UpdateWorkoutUseCase,
-)
+from src.trainings.workout.application.queries.get_workout import GetWorkoutUseCase
 from src.trainings.workout.infrastructure.caches.workout_cache import WorkoutCache
 from src.trainings.workout.infrastructure.readers.workout_reader import WorkoutReader
 

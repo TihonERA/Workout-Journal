@@ -18,16 +18,16 @@ from src.tests.unit.trainings.workout.fake_objects.fake_workout_reader import (
 from src.tests.unit.trainings.workout.fake_objects.fake_workout_repository import (
     FakeWorkoutRepository,
 )
-from src.trainings.workout.application.use_cases.create_workout import (
+from src.trainings.workout.application.commands.create_workout import (
     CreateWorkoutUseCase,
 )
-from src.trainings.workout.application.use_cases.delete_workout import (
+from src.trainings.workout.application.commands.delete_workout import (
     DeleteWorkoutUseCase,
 )
-from src.trainings.workout.application.use_cases.get_workout import GetWorkoutUseCase
-from src.trainings.workout.application.use_cases.update_workout import (
+from src.trainings.workout.application.commands.update_workout import (
     UpdateWorkoutUseCase,
 )
+from src.trainings.workout.application.queries.get_workout import GetWorkoutUseCase
 
 
 @pytest.fixture
