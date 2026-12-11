@@ -2,12 +2,14 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from src.trainings.application.dto.training_day import TrainingDayReadDTO
-from src.trainings.application.use_cases.training_day.get_training_day import (
+from src.trainings.training_day.application.dto import TrainingDayReadDTO
+from src.trainings.training_day.application.use_cases.get_training_day import (
     GetTrainingDayUseCase,
     TrainingDayReaderPort,
 )
-from src.trainings.domain.exceptions.training_day_exceptions import TrainingDayNotFound
+from src.trainings.training_day.domain.exceptions.training_day_exceptions import (
+    TrainingDayNotFound,
+)
 
 
 @pytest.fixture

@@ -1,15 +1,15 @@
 import pytest
 
-from src.tests.unit.fake_objects.fake_training_day_repository import (
-    FakeTrainingDayRepository,
-)
 from src.tests.unit.fake_objects.fake_unit_of_work import FakeUnitOfWork
-from src.tests.unit.trainings.factories.training_day_factories import (
+from src.tests.unit.trainings.training_day.factories.training_day_factories import (
     TrainingDayDTOFactory,
     TrainingDayFactory,
 )
-from src.trainings.application.ports.training_day import IUpdateTrainingDayUseCase
-from src.trainings.domain.exceptions.training_day_exceptions import (
+from src.tests.unit.trainings.training_day.fake_objects.fake_training_day_repository import (
+    FakeTrainingDayRepository,
+)
+from src.trainings.training_day.application.ports import IUpdateTrainingDayUseCase
+from src.trainings.training_day.domain.exceptions.training_day_exceptions import (
     TrainingDayAccessDenied,
     TrainingDayNotFound,
 )

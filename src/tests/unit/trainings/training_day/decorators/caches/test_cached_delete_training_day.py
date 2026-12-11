@@ -2,14 +2,14 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from src.trainings.application.decorators.caches.training_day.delete_training_day import (
+from src.trainings.training_day.application.decorators.caches.delete_training_day import (
     CachedDeleteTrainingDayUseCase,
 )
-from src.trainings.application.ports.training_day import (
+from src.trainings.training_day.application.ports import (
     IDeleteTrainingDayUseCase,
     ITrainingDayCache,
 )
-from src.trainings.application.ports.workout import IWorkoutCache
+from src.trainings.workout.application.ports import IWorkoutCache
 
 
 @pytest.fixture

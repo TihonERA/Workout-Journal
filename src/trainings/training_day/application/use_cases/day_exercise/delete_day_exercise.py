@@ -1,0 +1,33 @@
+from src.trainings.training_day.application.ports import (
+    IUnitOfWorkTrainingDay,
+)
+from src.trainings.training_day.domain.exceptions.training_day_exceptions import (
+    TrainingDayNotFound,
+)
+from src.trainings.training_day.domain.training_day_model import TrainingDay
+
+
+class DeleteDayExerciseUseCase:
+    def __init__(
+        self,
+        unit_of_work: IUnitOfWorkTrainingDay,
+    ) -> None:
+        self._uow = unit_of_work
+
+    async def __call__(
+        self, workout_id: int, day_id: int, exercise_id: int
+    ) -> TrainingDay:
+        async with self._uow:
+            training_day = await self._uow.tr_day_repo.get(id=day_id)
+
+            if training_day is None:
+                raise TrainingDayNotFound(day_id=day_id)
+
+            training_day.ensure_belongs_to_workout(workout_id=workout_id)
+            training_day.delete_exercise(exercise_id=exercise_id)
+
+            training_day = await self._uow.tr_day_repo.save(training_day=training_day)
+
+            await self._uow.commit()
+
+            return training_day

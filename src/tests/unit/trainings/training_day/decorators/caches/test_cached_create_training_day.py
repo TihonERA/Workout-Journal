@@ -3,16 +3,16 @@ from unittest.mock import AsyncMock
 import pytest
 
 from src.shared.domain.value_objects.entity_title import EntityTitle
-from src.trainings.application.decorators.caches.training_day.create_training_day import (
+from src.trainings.training_day.application.decorators.caches.create_training_day import (
     CachedCreateTrainingDayUseCase,
 )
-from src.trainings.application.dto.training_day import CreateTrainingDayCommand
-from src.trainings.application.ports.training_day import (
+from src.trainings.training_day.application.dto import CreateTrainingDayCommand
+from src.trainings.training_day.application.ports import (
     ICreateTrainingDayUseCase,
 )
-from src.trainings.application.ports.workout import IWorkoutCache
-from src.trainings.domain.training_day_model import TrainingDay
-from src.trainings.domain.value_objects.day_order import DayOrder
+from src.trainings.training_day.domain.training_day_model import TrainingDay
+from src.trainings.training_day.domain.value_objects.day_order import DayOrder
+from src.trainings.workout.application.ports import IWorkoutCache
 
 
 @pytest.fixture

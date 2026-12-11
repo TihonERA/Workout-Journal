@@ -1,11 +1,11 @@
-from src.tests.unit.fake_objects.fake_training_day_repository import (
-    FakeTrainingDayRepository,
-)
 from src.tests.unit.fake_objects.fake_unit_of_work import FakeUnitOfWork
-from src.tests.unit.trainings.factories.training_day_factories import (
+from src.tests.unit.trainings.training_day.factories.training_day_factories import (
     TrainingDayDTOFactory,
 )
-from src.trainings.application.use_cases.training_day.create_training_day import (
+from src.tests.unit.trainings.training_day.fake_objects.fake_training_day_repository import (
+    FakeTrainingDayRepository,
+)
+from src.trainings.training_day.application.use_cases.create_training_day import (
     CreateTrainingDayUseCase,
 )
 

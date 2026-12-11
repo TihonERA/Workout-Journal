@@ -1,15 +1,14 @@
-
 import pytest
 
-from src.tests.unit.trainings.factories.workout_factories import WorkoutFactory
-from src.tests.unit.trainings.workout.decorators.fake_objects.fake_workout_cache import (
+from src.tests.unit.trainings.workout.factories.workout_factories import WorkoutFactory
+from src.tests.unit.trainings.workout.fake_objects.fake_workout_cache import (
     FakeWorkoutCache,
 )
 from src.tests.unit.trainings.workout.helpers import assert_same_workouts
-from src.trainings.application.decorators.caches.workout.get_workout import (
+from src.trainings.workout.application.decorators.caches.get_workout import (
     CachedGetWorkoutUseCase,
 )
-from src.trainings.application.use_cases.workout.get_workout import GetWorkoutUseCase
+from src.trainings.workout.application.use_cases.get_workout import GetWorkoutUseCase
 
 
 @pytest.fixture

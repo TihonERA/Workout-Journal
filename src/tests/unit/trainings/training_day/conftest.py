@@ -1,21 +1,21 @@
 import pytest
 from faker import Faker
 
-from src.tests.unit.fake_objects.fake_training_day_repository import (
-    FakeTrainingDayRepository,
-)
 from src.tests.unit.fake_objects.fake_unit_of_work import FakeUnitOfWork
-from src.tests.unit.trainings.factories.training_day_factories import (
+from src.tests.unit.trainings.training_day.factories.training_day_factories import (
     TrainingDayDTOFactory,
     TrainingDayFactory,
 )
-from src.trainings.application.use_cases.training_day.create_training_day import (
+from src.tests.unit.trainings.training_day.fake_objects.fake_training_day_repository import (
+    FakeTrainingDayRepository,
+)
+from src.trainings.training_day.application.use_cases.create_training_day import (
     CreateTrainingDayUseCase,
 )
-from src.trainings.application.use_cases.training_day.delete_training_day import (
+from src.trainings.training_day.application.use_cases.delete_training_day import (
     DeleteTrainingDayUseCase,
 )
-from src.trainings.application.use_cases.training_day.update_training_day import (
+from src.trainings.training_day.application.use_cases.update_training_day import (
     UpdateTrainingDay,
 )
 

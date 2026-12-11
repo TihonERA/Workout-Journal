@@ -3,17 +3,17 @@ from uuid import uuid4
 import pytest
 
 from src.tests.unit.fake_objects.fake_unit_of_work import FakeUnitOfWork
-from src.tests.unit.fake_objects.fake_workout_repository import (
-    FakeWorkoutRepository,
-)
-from src.tests.unit.trainings.factories.workout_factories import (
+from src.tests.unit.trainings.workout.factories.workout_factories import (
     WorkoutDTOFactory,
     WorkoutFactory,
 )
-from src.trainings.application.use_cases.workout.update_workout import (
+from src.tests.unit.trainings.workout.fake_objects.fake_workout_repository import (
+    FakeWorkoutRepository,
+)
+from src.trainings.workout.application.use_cases.update_workout import (
     UpdateWorkoutUseCase,
 )
-from src.trainings.domain.exceptions.workout_exceptions import (
+from src.trainings.workout.domain.exceptions.workout_exceptions import (
     WorkoutAccessDenied,
     WorkoutNotFound,
 )

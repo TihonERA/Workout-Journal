@@ -1,20 +1,20 @@
 import pytest
 
-from src.tests.unit.fake_objects.fake_training_day_repository import (
-    FakeTrainingDayRepository,
-)
 from src.tests.unit.fake_objects.fake_unit_of_work import FakeUnitOfWork
-from src.tests.unit.trainings.factories.training_day_factories import (
+from src.tests.unit.trainings.training_day.factories.training_day_factories import (
     TrainingDayFactory,
+)
+from src.tests.unit.trainings.training_day.fake_objects.fake_training_day_repository import (
+    FakeTrainingDayRepository,
 )
 from src.tests.unit.trainings.training_day.helpers import (
     assert_same_tr_days,
     get_exercise_id_order,
 )
-from src.trainings.application.use_cases.training_day.day_exercise.delete_day_exercise import (
+from src.trainings.training_day.application.use_cases.day_exercise.delete_day_exercise import (
     DeleteDayExerciseUseCase,
 )
-from src.trainings.domain.exceptions.training_day_exceptions import (
+from src.trainings.training_day.domain.exceptions.training_day_exceptions import (
     TrainingDayAccessDenied,
 )
 

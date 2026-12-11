@@ -1,10 +1,12 @@
 import pytest
 
-from src.tests.unit.fake_objects.fake_training_day_repository import (
+from src.tests.unit.fake_objects.fake_unit_of_work import FakeUnitOfWork
+from src.tests.unit.trainings.training_day.fake_objects.fake_training_day_repository import (
     FakeTrainingDayRepository,
 )
-from src.tests.unit.fake_objects.fake_unit_of_work import FakeUnitOfWork
-from src.tests.unit.fake_objects.fake_workout_repository import FakeWorkoutRepository
+from src.tests.unit.trainings.workout.fake_objects.fake_workout_repository import (
+    FakeWorkoutRepository,
+)
 
 
 @pytest.fixture

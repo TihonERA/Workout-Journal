@@ -1,11 +1,11 @@
 from src.tests.unit.fake_objects.fake_unit_of_work import FakeUnitOfWork
-from src.tests.unit.fake_objects.fake_workout_repository import (
-    FakeWorkoutRepository,
-)
-from src.tests.unit.trainings.factories.workout_factories import (
+from src.tests.unit.trainings.workout.factories.workout_factories import (
     WorkoutDTOFactory,
 )
-from src.trainings.application.use_cases.workout.create_workout import (
+from src.tests.unit.trainings.workout.fake_objects.fake_workout_repository import (
+    FakeWorkoutRepository,
+)
+from src.trainings.workout.application.use_cases.create_workout import (
     CreateWorkoutUseCase,
 )
 

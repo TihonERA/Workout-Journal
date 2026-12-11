@@ -6,7 +6,7 @@ from src.tests.unit.trainings.training_day.day_exercises.helpers import (
     get_exercise_order,
 )
 from src.tests.unit.trainings.training_day.helpers import get_exercise_id_order
-from src.trainings.domain.exceptions.training_day_exceptions import (
+from src.trainings.training_day.domain.exceptions.training_day_exceptions import (
     DayExerciseOrderIntegrityError,
 )
 

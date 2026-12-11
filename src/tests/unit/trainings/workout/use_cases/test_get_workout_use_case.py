@@ -1,12 +1,11 @@
-
 import pytest
 
-from src.tests.unit.trainings.factories.workout_factories import WorkoutFactory
+from src.tests.unit.trainings.workout.factories.workout_factories import WorkoutFactory
 from src.tests.unit.trainings.workout.helpers import assert_same_workouts
-from src.trainings.application.use_cases.workout.get_workout import (
+from src.trainings.workout.application.use_cases.get_workout import (
     GetWorkoutUseCase,
 )
-from src.trainings.domain.exceptions.workout_exceptions import (
+from src.trainings.workout.domain.exceptions.workout_exceptions import (
     WorkoutNotFound,
 )
 

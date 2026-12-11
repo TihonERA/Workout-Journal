@@ -2,18 +2,20 @@ from uuid import uuid4
 
 import pytest
 
-from src.tests.unit.trainings.factories.workout_factories import WorkoutFactory
-from src.tests.unit.trainings.workout.decorators.factories.workout_cache_factories import (
+from src.tests.unit.trainings.workout.factories.workout_cache_factories import (
     WorkoutCacheFactory,
 )
-from src.tests.unit.trainings.workout.decorators.fake_objects.fake_workout_cache import (
+from src.tests.unit.trainings.workout.factories.workout_factories import WorkoutFactory
+from src.tests.unit.trainings.workout.fake_objects.fake_workout_cache import (
     FakeWorkoutCache,
 )
-from src.trainings.application.decorators.caches.workout.delete_workout import (
+from src.trainings.workout.application.decorators.caches.delete_workout import (
     CachedDeleteWorkoutUseCase,
 )
-from src.trainings.application.ports.workout import IDeleteWorkoutUseCase
-from src.trainings.domain.exceptions.workout_exceptions import WorkoutAccessDenied
+from src.trainings.workout.application.ports import IDeleteWorkoutUseCase
+from src.trainings.workout.domain.exceptions.workout_exceptions import (
+    WorkoutAccessDenied,
+)
 
 
 @pytest.fixture
