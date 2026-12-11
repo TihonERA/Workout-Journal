@@ -3,6 +3,10 @@ from typing import Protocol
 from src.shared.application.ports import IUnitOfWork
 from src.shared.domain.value_objects.entity_title import EntityTitle
 from src.trainings.training_day.application.dto import CreateTrainingDayCommand
+from src.trainings.training_day.application.exceptions import (
+    TrainingDayOrderConflictError,
+    TrainingDayUniqueConstraintError,
+)
 from src.trainings.training_day.domain.training_day_model import TrainingDay
 from src.trainings.training_day.domain.value_objects.day_order import DayOrder
 
@@ -31,7 +35,12 @@ class CreateTrainingDayUseCase:
         )
 
         async with self._uow:
-            training_day = await self._uow.tr_day_repo.create(training_day)
+            try:
+                training_day = await self._uow.tr_day_repo.create(training_day)
+            except TrainingDayUniqueConstraintError as err:
+                raise TrainingDayOrderConflictError(
+                    day_order=command.day_order
+                ) from err
 
             await self._uow.commit()
 

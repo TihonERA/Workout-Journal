@@ -1,5 +1,9 @@
 from src.shared.domain.value_objects.entity_title import EntityTitle
 from src.trainings.training_day.application.dto import UpdateTrainingDayCommand
+from src.trainings.training_day.application.exceptions import (
+    TrainingDayOrderConflictError,
+    TrainingDayUniqueConstraintError,
+)
 from src.trainings.training_day.application.ports import IUnitOfWorkTrainingDay
 from src.trainings.training_day.domain.exceptions.training_day_exceptions import (
     TrainingDayNotFound,
@@ -29,7 +33,12 @@ class UpdateTrainingDay:
                 DayOrder(command.day_order) if command.day_order else None,
             )
 
-            training_day = await self._uow.tr_day_repo.save(training_day)
+            try:
+                training_day = await self._uow.tr_day_repo.save(training_day)
+            except TrainingDayUniqueConstraintError as err:
+                raise TrainingDayOrderConflictError(
+                    day_order=training_day.day_order.value
+                ) from err
 
             await self._uow.commit()
 

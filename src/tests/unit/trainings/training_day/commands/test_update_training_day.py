@@ -1,3 +1,5 @@
+from unittest.mock import AsyncMock
+
 import pytest
 
 from src.tests.unit.fake_objects.fake_unit_of_work import FakeUnitOfWork
@@ -7,6 +9,15 @@ from src.tests.unit.trainings.training_day.factories.training_day_factories impo
 )
 from src.tests.unit.trainings.training_day.fake_objects.fake_training_day_repository import (
     FakeTrainingDayRepository,
+)
+from src.trainings.training_day.application.commands.create_training_day import (
+    CreateTrainingDayUseCase,
+    IUnitOfWorkTrainingDayCreator,
+)
+from src.trainings.training_day.application.dto import CreateTrainingDayCommand
+from src.trainings.training_day.application.exceptions import (
+    TrainingDayOrderConflictError,
+    TrainingDayUniqueConstraintError,
 )
 from src.trainings.training_day.application.ports import IUpdateTrainingDayUseCase
 from src.trainings.training_day.domain.exceptions.training_day_exceptions import (
@@ -127,3 +138,15 @@ async def test_access_denied(
     assert training_day.day_order.value == updated_training_day.day_order.value
 
     assert not fake_uow.committed
+
+
+async def test_order_conflict() -> None:
+    unit_of_work = AsyncMock(spec=IUnitOfWorkTrainingDayCreator)
+    use_case = CreateTrainingDayUseCase(unit_of_work=unit_of_work)
+    unit_of_work.tr_day_repo.create.side_effect = TrainingDayUniqueConstraintError()
+    command = CreateTrainingDayCommand(workout_id=10, name="day", day_order=1)
+
+    with pytest.raises(TrainingDayOrderConflictError):
+        await use_case(command=command)
+
+    unit_of_work.commit.assert_not_awaited()
