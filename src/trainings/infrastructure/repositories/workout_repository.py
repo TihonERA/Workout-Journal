@@ -5,8 +5,14 @@ from src.trainings.application.exceptions.workout import (
     WorkoutConcurrencyError,
     WorkoutNotCreatedError,
 )
-from src.trainings.domain.workout_model import Workout
+from src.trainings.domain.models.day_exercise import DayExercise
+from src.trainings.domain.models.training_day import TrainingDay
+from src.trainings.domain.models.workout import Workout
+from src.trainings.infrastructure.mappers.day_exercisse_mapper import DayExerciseMapper
+from src.trainings.infrastructure.mappers.training_day_mapper import TrainingDayMapper
 from src.trainings.infrastructure.mappers.workout_mapper import WorkoutMapper
+from src.trainings.infrastructure.models.dayexercise import DayExerciseModel
+from src.trainings.infrastructure.models.trainingday import TrainingDayModel
 from src.trainings.infrastructure.models.workout import WorkoutModel
 
 
@@ -32,6 +38,57 @@ class WorkoutRepository:
 
         return WorkoutMapper.to_domain(workout_model)
 
+    def _sync_exercises(
+        self,
+        day_exercises_model: list[DayExerciseModel],
+        day_exercises: list[DayExercise],
+    ) -> None:
+        existing_day_exercises = {
+            (e.exercise_id, e.exercise_order): e for e in day_exercises_model
+        }
+        day_exercises_to_keep = {
+            (e.exercise_id, e.exercise_order.value): e for e in day_exercises
+        }
+
+        for d_ex in day_exercises:
+            day_exercise_key = (d_ex.exercise_id, d_ex.exercise_order.value)
+
+            if day_exercise_key in existing_day_exercises:
+                day_exercise_model = existing_day_exercises[day_exercise_key]
+                day_exercise_model.exercise_order = d_ex.exercise_order.value
+            else:
+                day_exercise_model = DayExerciseMapper.to_orm(day_exercise=d_ex)
+                day_exercises_model.append(day_exercise_model)
+
+        for day_exercise_key, d_ex in existing_day_exercises.items():
+            if day_exercise_key not in day_exercises_to_keep:
+                day_exercises_model.remove(d_ex)
+
+    def _sync_days(
+        self,
+        training_days_model: list[TrainingDayModel],
+        training_days: list[TrainingDay],
+    ) -> None:
+        existing_days = {d.id: d for d in training_days_model}
+        ids_to_keep = {d.id for d in training_days}
+
+        for day in training_days:
+            if day.id in existing_days:
+                day_model = existing_days[day.id]
+                day_model.name = day.name.value
+                day_model.day_order = day.day_order.value
+                self._sync_exercises(
+                    day_exercises_model=day_model.day_exercises,
+                    day_exercises=day.day_exercises,
+                )
+            else:
+                day_model = TrainingDayMapper.to_orm(training_day=day)
+                training_days_model.append(day_model)
+
+        for day_id, day in existing_days.items():
+            if day_id not in ids_to_keep:
+                training_days_model.remove(day)
+
     async def save(self, workout: Workout) -> Workout:
         if workout.id is None:
             raise WorkoutNotCreatedError()
@@ -44,6 +101,10 @@ class WorkoutRepository:
         workout_model.name = workout.name.value
         workout_model.description = workout.description
         workout_model.public = workout.public
+        self._sync_days(
+            training_days_model=workout_model.training_days,
+            training_days=workout.training_days,
+        )
 
         await self.session.flush()
 
