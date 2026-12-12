@@ -1,7 +1,7 @@
 from src.shared.domain.value_objects.entity_title import EntityTitle
 from src.tests.unit.trainings.training_day.helpers import create_day_exercises
-from src.trainings.training_day.domain.training_day_model import TrainingDay
-from src.trainings.training_day.domain.value_objects.day_order import DayOrder
+from src.trainings.domain.training_day_model import TrainingDay
+from src.trainings.domain.value_objects.day_order import DayOrder
 
 NOT_BINDED_TO_WORKOUT = -1
 

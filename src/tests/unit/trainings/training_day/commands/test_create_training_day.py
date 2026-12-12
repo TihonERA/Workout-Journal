@@ -9,12 +9,12 @@ from src.tests.unit.trainings.training_day.factories.training_day_factories impo
 from src.tests.unit.trainings.training_day.fake_objects.fake_training_day_repository import (
     FakeTrainingDayRepository,
 )
-from src.trainings.training_day.application.commands.create_training_day import (
+from src.trainings.application.commands.create_training_day import (
     CreateTrainingDayUseCase,
     IUnitOfWorkTrainingDayCreator,
 )
-from src.trainings.training_day.application.dto import CreateTrainingDayCommand
-from src.trainings.training_day.application.exceptions import (
+from src.trainings.application.dto.training_day import CreateTrainingDayCommand
+from src.trainings.application.exceptions.training_day import (
     TrainingDayOrderConflictError,
     TrainingDayUniqueConstraintError,
 )

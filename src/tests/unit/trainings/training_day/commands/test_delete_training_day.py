@@ -8,10 +8,10 @@ from src.tests.unit.trainings.training_day.fake_objects.fake_training_day_reposi
     FakeTrainingDayRepository,
 )
 from src.tests.unit.trainings.training_day.helpers import assert_same_tr_days
-from src.trainings.training_day.application.commands.delete_training_day import (
+from src.trainings.application.commands.delete_training_day import (
     DeleteTrainingDayUseCase,
 )
-from src.trainings.training_day.domain.exceptions.training_day_exceptions import (
+from src.trainings.domain.exceptions.training_day_exceptions import (
     TrainingDayAccessDenied,
 )
 

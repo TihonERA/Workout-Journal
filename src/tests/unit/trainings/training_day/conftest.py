@@ -9,13 +9,13 @@ from src.tests.unit.trainings.training_day.factories.training_day_factories impo
 from src.tests.unit.trainings.training_day.fake_objects.fake_training_day_repository import (
     FakeTrainingDayRepository,
 )
-from src.trainings.training_day.application.commands.create_training_day import (
+from src.trainings.application.commands.create_training_day import (
     CreateTrainingDayUseCase,
 )
-from src.trainings.training_day.application.commands.delete_training_day import (
+from src.trainings.application.commands.delete_training_day import (
     DeleteTrainingDayUseCase,
 )
-from src.trainings.training_day.application.commands.update_training_day import (
+from src.trainings.application.commands.update_training_day import (
     UpdateTrainingDay,
 )
 

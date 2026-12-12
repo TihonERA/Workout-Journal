@@ -7,10 +7,10 @@ from src.tests.unit.trainings.workout.factories.workout_factories import Workout
 from src.tests.unit.trainings.workout.fake_objects.fake_workout_repository import (
     FakeWorkoutRepository,
 )
-from src.trainings.workout.application.commands.delete_workout import (
+from src.trainings.application.commands.delete_workout import (
     DeleteWorkoutUseCase,
 )
-from src.trainings.workout.domain.exceptions.workout_exceptions import (
+from src.trainings.domain.exceptions.workout_exceptions import (
     WorkoutAccessDenied,
     WorkoutNotFound,
 )

@@ -1,7 +1,7 @@
 from typing import Final
 
-from src.trainings.workout.application.dto import WorkoutReadDTO
-from src.trainings.workout.infrastructure.caches.serializers.workout_cache_serializer import (
+from src.trainings.application.dto.workout import WorkoutReadDTO
+from src.trainings.infrastructure.caches.serializers.workout_cache_serializer import (
     WorkoutCacheSerializer,
 )
 

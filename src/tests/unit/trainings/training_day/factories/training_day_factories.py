@@ -7,13 +7,13 @@ from src.tests.unit.trainings.training_day.fake_objects.fake_training_day_reposi
     FakeTrainingDayRepository,
 )
 from src.tests.unit.trainings.training_day.helpers import create_day_exercises
-from src.trainings.training_day.application.dto import (
+from src.trainings.application.dto.training_day import (
     CreateDayExerciseCommand,
     CreateTrainingDayCommand,
     UpdateTrainingDayCommand,
 )
-from src.trainings.training_day.domain.training_day_model import TrainingDay
-from src.trainings.training_day.domain.value_objects.day_order import DayOrder
+from src.trainings.domain.training_day_model import TrainingDay
+from src.trainings.domain.value_objects.day_order import DayOrder
 
 
 class TrainingDayDTOFactory:

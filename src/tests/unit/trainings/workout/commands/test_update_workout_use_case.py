@@ -10,10 +10,10 @@ from src.tests.unit.trainings.workout.factories.workout_factories import (
 from src.tests.unit.trainings.workout.fake_objects.fake_workout_repository import (
     FakeWorkoutRepository,
 )
-from src.trainings.workout.application.commands.update_workout import (
+from src.trainings.application.commands.update_workout import (
     UpdateWorkoutUseCase,
 )
-from src.trainings.workout.domain.exceptions.workout_exceptions import (
+from src.trainings.domain.exceptions.workout_exceptions import (
     WorkoutAccessDenied,
     WorkoutNotFound,
 )

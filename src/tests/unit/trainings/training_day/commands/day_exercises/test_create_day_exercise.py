@@ -9,10 +9,10 @@ from src.tests.unit.trainings.training_day.fake_objects.fake_training_day_reposi
     FakeTrainingDayRepository,
 )
 from src.tests.unit.trainings.training_day.helpers import assert_same_tr_days
-from src.trainings.training_day.application.commands.day_exercises.create_day_exercise import (
+from src.trainings.application.commands.day_exercises.create_day_exercise import (
     CreateDayExerciseUseCase,
 )
-from src.trainings.training_day.domain.exceptions.training_day_exceptions import (
+from src.trainings.domain.exceptions.training_day_exceptions import (
     TrainingDayAccessDenied,
 )
 

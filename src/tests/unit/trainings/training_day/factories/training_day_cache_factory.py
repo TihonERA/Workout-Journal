@@ -1,10 +1,10 @@
-from src.trainings.training_day.application.dto import (
+from src.trainings.application.dto.training_day import (
     DayExerciseReadDTO,
     TrainingDayReadDTO,
 )
-from src.trainings.training_day.application.ports import ITrainingDayCache
-from src.trainings.training_day.domain.day_exercise_model import DayExercise
-from src.trainings.training_day.domain.training_day_model import TrainingDay
+from src.trainings.application.ports.training_day import ITrainingDayCache
+from src.trainings.domain.day_exercise_model import DayExercise
+from src.trainings.domain.training_day_model import TrainingDay
 
 
 class TrainingDayCacheFactory:

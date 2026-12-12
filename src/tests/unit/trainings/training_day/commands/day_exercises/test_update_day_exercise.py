@@ -8,11 +8,11 @@ from src.tests.unit.trainings.training_day.fake_objects.fake_training_day_reposi
     FakeTrainingDayRepository,
 )
 from src.tests.unit.trainings.training_day.helpers import get_exercise_id_order
-from src.trainings.training_day.application.commands.day_exercises.update_day_exercise import (
+from src.trainings.application.commands.day_exercises.update_day_exercise import (
     UpdateDayExerciseUseCase,
 )
-from src.trainings.training_day.application.dto import UpdateDayExerciseCommand
-from src.trainings.training_day.domain.exceptions.training_day_exceptions import (
+from src.trainings.application.dto.training_day import UpdateDayExerciseCommand
+from src.trainings.domain.exceptions.training_day_exceptions import (
     TrainingDayAccessDenied,
     TrainingDayNotFound,
 )

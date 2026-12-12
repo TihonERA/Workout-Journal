@@ -6,11 +6,11 @@ from src.shared.domain.value_objects.entity_title import EntityTitle
 from src.tests.unit.trainings.workout.fake_objects.fake_workout_repository import (
     FakeWorkoutRepository,
 )
-from src.trainings.workout.application.dto import (
+from src.trainings.application.dto.workout import (
     CreateWorkoutCommand,
     UpdateWorkoutCommand,
 )
-from src.trainings.workout.domain.workout_model import Workout
+from src.trainings.domain.workout_model import Workout
 
 
 class WorkoutDTOFactory:

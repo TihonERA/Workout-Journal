@@ -1,6 +1,6 @@
 from copy import copy
 
-from src.trainings.workout.domain.workout_model import Workout
+from src.trainings.domain.workout_model import Workout
 
 
 class FakeWorkoutRepository:

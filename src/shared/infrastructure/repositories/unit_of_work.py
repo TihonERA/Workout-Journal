@@ -3,10 +3,10 @@ from typing import Self, Type
 
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
-from src.trainings.training_day.infrastructure.repositories.training_day_repository import (
+from src.trainings.infrastructure.repositories.training_day_repository import (
     TrainingDayRepository,
 )
-from src.trainings.workout.infrastructure.repositories.workout_repository import (
+from src.trainings.infrastructure.repositories.workout_repository import (
     WorkoutRepository,
 )
 

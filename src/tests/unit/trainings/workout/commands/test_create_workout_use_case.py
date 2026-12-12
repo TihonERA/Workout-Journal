@@ -5,7 +5,7 @@ from src.tests.unit.trainings.workout.factories.workout_factories import (
 from src.tests.unit.trainings.workout.fake_objects.fake_workout_repository import (
     FakeWorkoutRepository,
 )
-from src.trainings.workout.application.commands.create_workout import (
+from src.trainings.application.commands.create_workout import (
     CreateWorkoutUseCase,
 )
 

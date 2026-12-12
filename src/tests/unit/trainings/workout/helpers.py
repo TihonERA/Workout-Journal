@@ -1,5 +1,5 @@
-from src.trainings.workout.application.dto import WorkoutReadDTO
-from src.trainings.workout.domain.workout_model import Workout
+from src.trainings.application.dto.workout import WorkoutReadDTO
+from src.trainings.domain.workout_model import Workout
 
 
 def assert_same_workouts(

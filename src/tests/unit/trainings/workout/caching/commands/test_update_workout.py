@@ -12,11 +12,11 @@ from src.tests.unit.trainings.workout.factories.workout_factories import (
 from src.tests.unit.trainings.workout.fake_objects.fake_workout_cache import (
     FakeWorkoutCache,
 )
-from src.trainings.workout.application.caching.commands.update_workout import (
+from src.trainings.application.caching.commands.update_workout import (
     CachedUpdateWorkoutUseCase,
 )
-from src.trainings.workout.application.ports import IUpdateWorkoutUseCase
-from src.trainings.workout.domain.exceptions.workout_exceptions import (
+from src.trainings.application.ports.workout import IUpdateWorkoutUseCase
+from src.trainings.domain.exceptions.workout_exceptions import (
     WorkoutAccessDenied,
 )
 

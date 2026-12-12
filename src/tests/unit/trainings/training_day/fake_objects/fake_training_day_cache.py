@@ -1,7 +1,7 @@
 from copy import deepcopy
 from typing import Final
 
-from src.trainings.training_day.application.dto import TrainingDayReadDTO
+from src.trainings.application.dto.training_day import TrainingDayReadDTO
 
 
 class FakeTrainingDayCache:

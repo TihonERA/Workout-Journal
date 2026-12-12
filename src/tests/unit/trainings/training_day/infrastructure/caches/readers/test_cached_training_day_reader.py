@@ -2,12 +2,12 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from src.trainings.training_day.application.dto import TrainingDayReadDTO
-from src.trainings.training_day.application.ports import (
+from src.trainings.application.dto.training_day import TrainingDayReadDTO
+from src.trainings.application.ports.training_day import (
     ITrainingDayCache,
     ITrainingDayReader,
 )
-from src.trainings.training_day.infrastructure.caches.readers.cached_training_day_reader import (
+from src.trainings.infrastructure.caches.readers.cached_training_day_reader import (
     CachedTrainingDayReader,
 )
 

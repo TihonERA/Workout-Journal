@@ -11,10 +11,10 @@ from src.tests.unit.trainings.training_day.helpers import (
     assert_same_tr_days,
     get_exercise_id_order,
 )
-from src.trainings.training_day.application.commands.day_exercises.delete_day_exercise import (
+from src.trainings.application.commands.day_exercises.delete_day_exercise import (
     DeleteDayExerciseUseCase,
 )
-from src.trainings.training_day.domain.exceptions.training_day_exceptions import (
+from src.trainings.domain.exceptions.training_day_exceptions import (
     TrainingDayAccessDenied,
 )
 

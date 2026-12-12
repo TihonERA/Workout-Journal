@@ -1,10 +1,10 @@
 from copy import copy, deepcopy
 
-from src.trainings.training_day.application.exceptions import (
+from src.trainings.application.exceptions.training_day import (
     TrainingDayConcurrencyError,
     TrainingDayNotCreatedError,
 )
-from src.trainings.training_day.domain.training_day_model import TrainingDay
+from src.trainings.domain.training_day_model import TrainingDay
 
 
 class FakeTrainingDayRepository:
