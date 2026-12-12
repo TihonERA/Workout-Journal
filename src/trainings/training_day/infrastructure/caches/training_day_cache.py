@@ -21,23 +21,27 @@ class TrainingDayCache:
 
     @handle_redis_error
     async def get(self, id: int) -> TrainingDayReadDTO | None:
-        key = self._generate_key(id)
+        key = self._generate_key(id=id)
 
-        if training_day_json := await self._redis.get(key):
-            return TrainingDayCacheSerializer.from_json(training_day_json)
+        if training_day_json := await self._redis.get(name=key):
+            return TrainingDayCacheSerializer.from_json(
+                training_day_json=training_day_json
+            )
 
         return None
 
     @handle_redis_error
     async def set(self, training_day: TrainingDayReadDTO) -> None:
-        key = self._generate_key(training_day.id)
+        key = self._generate_key(id=training_day.id)
 
-        training_day_json = TrainingDayCacheSerializer.to_json(training_day)
+        training_day_json = TrainingDayCacheSerializer.to_json(
+            training_day=training_day
+        )
 
         await self._redis.set(name=key, value=training_day_json, ex=self.TTL)
 
     @handle_redis_error
     async def delete(self, id: int) -> None:
-        key = self._generate_key(id)
+        key = self._generate_key(id=id)
 
         await self._redis.delete(key)
