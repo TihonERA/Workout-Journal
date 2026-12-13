@@ -1,27 +1,12 @@
-from typing import Protocol
-
-from src.shared.application.ports import IUnitOfWork
 from src.shared.domain.value_objects.entity_title import EntityTitle
 from src.trainings.application.dto.workout import UpdateWorkoutCommand
-from src.trainings.domain.exceptions.workout_exceptions import (
-    WorkoutNotFound,
-)
-from src.trainings.domain.workout_model import Workout
-
-
-class WorkoutUpdater(Protocol):
-    async def get(self, id: int) -> Workout | None: ...
-
-    async def save(self, workout: Workout) -> Workout: ...
-
-
-class IUnitOfWorkWorkoutUpdater(IUnitOfWork, Protocol):
-    @property
-    def workout_repo(self) -> WorkoutUpdater: ...
+from src.trainings.application.exceptions.workout import WorkoutNotFoundError
+from src.trainings.application.ports.workout_uow import IUnitOfWorkWorkoutEditor
+from src.trainings.domain.models.workout import Workout
 
 
 class UpdateWorkoutUseCase:
-    def __init__(self, unit_of_work: IUnitOfWorkWorkoutUpdater) -> None:
+    def __init__(self, unit_of_work: IUnitOfWorkWorkoutEditor) -> None:
         self._uow = unit_of_work
 
     async def __call__(self, command: UpdateWorkoutCommand) -> Workout:
@@ -29,8 +14,7 @@ class UpdateWorkoutUseCase:
             workout = await self._uow.workout_repo.get(command.workout_id)
 
             if workout is None:
-                raise WorkoutNotFound(command.workout_id)
-
+                raise WorkoutNotFoundError(command.workout_id)
             workout.ensure_ownership(command.user_id)
 
             if (
@@ -47,7 +31,6 @@ class UpdateWorkoutUseCase:
             )
 
             workout = await self._uow.workout_repo.save(workout)
-
             await self._uow.commit()
 
             return workout

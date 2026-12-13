@@ -1,4 +1,4 @@
-from src.trainings.application.dto.training_day import DayExerciseReadDTO
+from src.trainings.application.dto.day_exercise import DayExerciseReadDTO
 from src.trainings.domain.models.day_exercise import DayExercise
 from src.trainings.domain.value_objects.exercise_order import ExerciseOrder
 from src.trainings.infrastructure.models.dayexercise import DayExerciseModel

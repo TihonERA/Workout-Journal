@@ -3,7 +3,7 @@ from typing import Protocol
 from src.shared.application.ports import IUnitOfWork
 from src.shared.domain.value_objects.entity_title import EntityTitle
 from src.trainings.application.dto.workout import CreateWorkoutCommand
-from src.trainings.domain.workout_model import Workout
+from src.trainings.domain.models.workout import Workout
 
 
 class WorkoutCreator(Protocol):
@@ -29,7 +29,6 @@ class CreateWorkoutUseCase:
 
         async with self._uow:
             workout = await self._uow.workout_repo.create(workout)
-
             await self._uow.commit()
 
             return workout

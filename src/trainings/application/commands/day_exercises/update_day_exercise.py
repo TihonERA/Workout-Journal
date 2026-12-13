@@ -1,34 +1,30 @@
-from src.trainings.application.dto.training_day import UpdateDayExerciseCommand
-from src.trainings.application.ports.training_day import (
-    IUnitOfWorkTrainingDay,
-)
-from src.trainings.domain.exceptions.training_day_exceptions import (
-    TrainingDayNotFound,
-)
-from src.trainings.domain.training_day_model import TrainingDay
+from src.trainings.application.dto.day_exercise import UpdateDayExerciseCommand
+from src.trainings.application.exceptions.workout import WorkoutNotFoundError
+from src.trainings.application.ports.workout_uow import IUnitOfWorkWorkoutEditor
+from src.trainings.domain.models.workout import Workout
 
 
 class UpdateDayExerciseUseCase:
     def __init__(
         self,
-        unit_of_work: IUnitOfWorkTrainingDay,
+        unit_of_work: IUnitOfWorkWorkoutEditor,
     ):
         self._uow = unit_of_work
 
-    async def __call__(self, command: UpdateDayExerciseCommand) -> TrainingDay:
+    async def __call__(self, command: UpdateDayExerciseCommand) -> Workout:
         async with self._uow:
-            training_day = await self._uow.tr_day_repo.get(id=command.day_id)
+            workout = await self._uow.workout_repo.get(id=command.workout_id)
 
-            if training_day is None:
-                raise TrainingDayNotFound(day_id=command.day_id)
+            if workout is None:
+                raise WorkoutNotFoundError(workout_id=command.workout_id)
+            workout.ensure_ownership(user_id=command.user_id)
 
-            training_day.ensure_belongs_to_workout(workout_id=command.workout_id)
-            training_day.update_exercise(
+            day = workout.find_day(day_id=command.day_id)
+            day.update_exercise(
                 exercise_id=command.exercise_id, exercise_order=command.exercise_order
             )
 
-            training_day = await self._uow.tr_day_repo.save(training_day=training_day)
-
+            workout = await self._uow.workout_repo.save(workout=workout)
             await self._uow.commit()
 
-            return training_day
+            return workout

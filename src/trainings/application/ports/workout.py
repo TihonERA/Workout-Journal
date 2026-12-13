@@ -6,11 +6,17 @@ from src.trainings.application.dto.workout import (
     UpdateWorkoutCommand,
     WorkoutReadDTO,
 )
-from src.trainings.domain.workout_model import Workout
+from src.trainings.domain.models.workout import Workout
 
 
 class IWorkoutReader(Protocol):
     async def get(self, id: int) -> WorkoutReadDTO | None: ...
+
+
+class IWorkoutEditor(Protocol):
+    async def get(self, id: int) -> Workout | None: ...
+
+    async def save(self, workout: Workout) -> Workout: ...
 
 
 class ICreateWorkoutUseCase(Protocol):

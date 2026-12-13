@@ -2,15 +2,12 @@ from typing import Protocol
 from uuid import UUID
 
 from src.shared.application.ports import IUnitOfWork
-from src.trainings.domain.exceptions.workout_exceptions import (
-    WorkoutNotFound,
-)
-from src.trainings.domain.workout_model import Workout
+from src.trainings.application.exceptions.workout import WorkoutNotFoundError
+from src.trainings.domain.models.workout import Workout
 
 
 class WorkoutDeleter(Protocol):
     async def get(self, id: int) -> Workout | None: ...
-
     async def delete(self, id: int) -> None: ...
 
 
@@ -28,10 +25,8 @@ class DeleteWorkoutUseCase:
             workout = await self._uow.workout_repo.get(workout_id)
 
             if workout is None:
-                raise WorkoutNotFound(workout_id)
-
+                raise WorkoutNotFoundError(workout_id)
             workout.ensure_ownership(user_id)
 
             await self._uow.workout_repo.delete(workout_id)
-
             await self._uow.commit()
