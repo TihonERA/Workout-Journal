@@ -5,6 +5,7 @@ from src.trainings.domain.exceptions.day_exercise import (
     DayExerciseNotFound,
     DayExerciseOrderIntegrityError,
 )
+from src.trainings.domain.exceptions.training_day import TrainingDayIdentityMissingError
 from src.trainings.domain.models.day_exercise import DayExercise
 from src.trainings.domain.value_objects.day_order import DayOrder
 from src.trainings.domain.value_objects.exercise_order import ExerciseOrder
@@ -46,6 +47,9 @@ class TrainingDay:
         return exercise_order - 1
 
     def add_exercise(self, exercise_id: int, exercise_order: int) -> None:
+        if self.id is None:
+            raise TrainingDayIdentityMissingError()
+
         self._sort_day_exercises_by_order()
         self._validate_exercise_order_for_add(exercise_order)
 

@@ -44,14 +44,12 @@ class WorkoutRepository:
         day_exercises: list[DayExercise],
     ) -> None:
         existing_day_exercises = {
-            (e.exercise_id, e.exercise_order): e for e in day_exercises_model
+            (e.day_id, e.exercise_id): e for e in day_exercises_model
         }
-        day_exercises_to_keep = {
-            (e.exercise_id, e.exercise_order.value): e for e in day_exercises
-        }
+        day_exercises_to_keep = {(e.day_id, e.exercise_id): e for e in day_exercises}
 
         for d_ex in day_exercises:
-            day_exercise_key = (d_ex.exercise_id, d_ex.exercise_order.value)
+            day_exercise_key = (d_ex.day_id, d_ex.exercise_id)
 
             if day_exercise_key in existing_day_exercises:
                 day_exercise_model = existing_day_exercises[day_exercise_key]

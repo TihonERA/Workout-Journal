@@ -1,6 +1,6 @@
 from src.trainings.application.dto.workout import WorkoutReadDTO
 from src.trainings.application.ports.workout import IWorkoutReader
-from src.trainings.domain.exceptions.workout_exceptions import (
+from src.trainings.domain.exceptions.workout import (
     WorkoutNotFound,
 )
 

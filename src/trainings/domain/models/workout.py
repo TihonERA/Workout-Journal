@@ -96,6 +96,9 @@ class Workout:
             day.name = name
 
         if day_order is not None:
+            if day.day_order == day_order:
+                return
+
             self._validate_day_order_uniqueness(day_order=day_order.value)
 
             day.day_order = day_order

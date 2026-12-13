@@ -23,3 +23,10 @@ class TrainingDayOrderConflictError(DomainError):
 class TrainingDayAccessDenied(DomainError):
     def __init__(self) -> None:
         super().__init__("Access to this training_day was denied")
+
+
+class TrainingDayIdentityMissingError(DomainError):
+    def __init__(self) -> None:
+        super().__init__(
+            "Cannot add or update day exercise in a training day without identity"
+        )
