@@ -1,5 +1,6 @@
 from sqlalchemy import delete
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import selectinload
 
 from src.trainings.application.exceptions.workout import (
     WorkoutConcurrencyError,
@@ -21,7 +22,16 @@ class WorkoutRepository:
         self.session = session
 
     async def _get_model(self, id: int) -> WorkoutModel | None:
-        return await self.session.get(WorkoutModel, id, with_for_update=True)
+        return await self.session.get(
+            WorkoutModel,
+            id,
+            with_for_update=True,
+            options=[
+                selectinload(WorkoutModel.training_days).selectinload(
+                    TrainingDayModel.day_exercises
+                )
+            ],
+        )
 
     async def get(self, id: int) -> Workout | None:
         workout_model = await self._get_model(id)
