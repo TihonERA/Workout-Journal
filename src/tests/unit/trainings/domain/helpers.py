@@ -5,6 +5,7 @@ from src.trainings.domain.models.day_exercise import DayExercise
 from src.trainings.domain.models.training_day import TrainingDay
 from src.trainings.domain.models.workout import Workout
 from src.trainings.domain.value_objects.day_order import DayOrder
+from src.trainings.domain.value_objects.exercise_order import ExerciseOrder
 
 
 def make_workout(
@@ -44,4 +45,14 @@ def make_training_day(
         name=EntityTitle(value=name),
         day_order=DayOrder(value=day_order),
         day_exercises=day_exercises or [],
+    )
+
+
+def make_day_exercise(
+    day_id: int, exercise_id: int = 1, exercise_order: int = 1
+) -> DayExercise:
+    return DayExercise(
+        day_id=day_id,
+        exercise_id=exercise_id,
+        exercise_order=ExerciseOrder(value=exercise_order),
     )
