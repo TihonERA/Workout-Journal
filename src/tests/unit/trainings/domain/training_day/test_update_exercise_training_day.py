@@ -40,7 +40,7 @@ def test_success() -> None:
         pytest.param(3, 1, [3, 1, 2, 4, 5], id="middle_to_first"),
     ],
 )
-def test_last_to_beggining(
+def test_shifts_order(
     exercise_id: int, new_order: int, expected_id_order: list[int]
 ) -> None:
     day_id = 1
