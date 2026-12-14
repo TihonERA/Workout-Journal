@@ -76,10 +76,11 @@ class TrainingDay:
         return exercise
 
     def update_exercise(self, exercise_id: int, exercise_order: int) -> None:
+        exercise = self._find_exercise(exercise_id)
+
         self._sort_day_exercises_by_order()
         self._validate_exercise_order_for_update(exercise_order)
 
-        exercise = self._find_exercise(exercise_id)
         exercise.exercise_order = ExerciseOrder(exercise_order)
 
         self.day_exercises.remove(exercise)

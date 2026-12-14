@@ -8,7 +8,7 @@ from src.trainings.domain.exceptions.training_day import TrainingDayIdentityMiss
 def test_success() -> None:
     training_day = make_training_day()
 
-    training_day.add_exercise(exercise_id=4, exercise_order=4)
+    training_day.add_exercise(exercise_id=1, exercise_order=1)
 
     assert len(training_day.day_exercises) == 1
 
@@ -49,7 +49,7 @@ def test_shifts_orders(new_order: int, expected_ids: list[int]) -> None:
     training_day.add_exercise(exercise_id=6, exercise_order=new_order)
 
     current_ids = [ex.exercise_id for ex in training_day.day_exercises]
-    current_orders = [ex.exercise_order for ex in training_day.day_exercises]
+    current_orders = [ex.exercise_order.value for ex in training_day.day_exercises]
     expected_orders = [1, 2, 3, 4, 5, 6]
     assert current_ids == expected_ids
     assert current_orders == expected_orders
