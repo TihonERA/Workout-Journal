@@ -88,7 +88,10 @@ class Workout:
         raise TrainingDayNotFound(day_id=day_id)
 
     def update_day(
-        self, day_id: int, name: EntityTitle | None, day_order: DayOrder | None
+        self,
+        day_id: int,
+        name: EntityTitle | None = None,
+        day_order: DayOrder | None = None,
     ) -> None:
         day = self.find_day(day_id=day_id)
 

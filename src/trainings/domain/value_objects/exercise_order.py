@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from src.trainings.domain.exceptions.training_day_exceptions import (
+from src.trainings.domain.exceptions.day_exercise import (
     DayExerciseOrderIntegrityError,
 )
 
@@ -11,4 +11,4 @@ class ExerciseOrder:
 
     def __post_init__(self) -> None:
         if self.value < 1:
-            raise DayExerciseOrderIntegrityError("Exercise order must be at least 1")
+            raise DayExerciseOrderIntegrityError(exercise_order=self.value)
