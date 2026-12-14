@@ -8,8 +8,7 @@ from src.trainings.application.exceptions.workout import (
 )
 from src.trainings.domain.models.day_exercise import DayExercise
 from src.trainings.domain.models.training_day import TrainingDay
-from src.trainings.domain.models.workout import Workout
-from src.trainings.infrastructure.mappers.day_exercisse_mapper import DayExerciseMapper
+from src.trainings.domain.models.workout import Workout from src.trainings.infrastructure.mappers.day_exercisse_mapper import DayExerciseMapper
 from src.trainings.infrastructure.mappers.training_day_mapper import TrainingDayMapper
 from src.trainings.infrastructure.mappers.workout_mapper import WorkoutMapper
 from src.trainings.infrastructure.models.dayexercise import DayExerciseModel
