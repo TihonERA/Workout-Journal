@@ -24,9 +24,6 @@ from src.trainings.application.commands.create_workout import (
 from src.trainings.application.commands.delete_workout import (
     DeleteWorkoutUseCase,
 )
-from src.trainings.application.commands.update_workout import (
-    UpdateWorkoutUseCase,
-)
 from src.trainings.application.queries.get_workout import GetWorkoutUseCase
 
 

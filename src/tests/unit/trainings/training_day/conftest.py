@@ -15,9 +15,6 @@ from src.trainings.application.commands.create_training_day import (
 from src.trainings.application.commands.delete_training_day import (
     DeleteTrainingDayUseCase,
 )
-from src.trainings.application.commands.update_training_day import (
-    UpdateTrainingDay,
-)
 
 
 @pytest.fixture
