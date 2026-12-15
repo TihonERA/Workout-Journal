@@ -1,14 +1,14 @@
 from src.trainings.application.ports.training_day import (
-    IDeleteTrainingDayUseCase,
+    IDeleteTrainingDay,
     ITrainingDayCacheDeleter,
 )
 from src.trainings.application.ports.workout import IWorkoutCacheDeleter
 
 
-class CachedDeleteTrainingDayUseCase:
+class CachedDeleteTrainingDay:
     def __init__(
         self,
-        use_case: IDeleteTrainingDayUseCase,
+        use_case: IDeleteTrainingDay,
         workout_cache: IWorkoutCacheDeleter,
         training_day_cache: ITrainingDayCacheDeleter,
     ) -> None:

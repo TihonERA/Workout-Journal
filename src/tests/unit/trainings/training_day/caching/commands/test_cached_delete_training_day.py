@@ -3,10 +3,10 @@ from unittest.mock import AsyncMock
 import pytest
 
 from src.trainings.application.caching.commands.delete_training_day import (
-    CachedDeleteTrainingDayUseCase,
+    CachedDeleteTrainingDay,
 )
 from src.trainings.application.ports.training_day import (
-    IDeleteTrainingDayUseCase,
+    IDeleteTrainingDay,
     ITrainingDayCache,
 )
 from src.trainings.application.ports.workout import IWorkoutCache
@@ -14,7 +14,7 @@ from src.trainings.application.ports.workout import IWorkoutCache
 
 @pytest.fixture
 def mock_use_case() -> AsyncMock:
-    return AsyncMock(spec=IDeleteTrainingDayUseCase)
+    return AsyncMock(spec=IDeleteTrainingDay)
 
 
 @pytest.fixture
@@ -32,14 +32,14 @@ def cached_use_case(
     mock_use_case: AsyncMock,
     mock_workout_cache: AsyncMock,
     mock_training_day_cache: AsyncMock,
-) -> CachedDeleteTrainingDayUseCase:
-    return CachedDeleteTrainingDayUseCase(
+) -> CachedDeleteTrainingDay:
+    return CachedDeleteTrainingDay(
         mock_use_case, mock_workout_cache, mock_training_day_cache
     )
 
 
 async def test_success(
-    cached_use_case: CachedDeleteTrainingDayUseCase,
+    cached_use_case: CachedDeleteTrainingDay,
     mock_use_case: AsyncMock,
     mock_workout_cache: AsyncMock,
     mock_training_day_cache: AsyncMock,
@@ -56,7 +56,7 @@ async def test_success(
 
 
 async def test_does_not_invalidate_cache_on_error(
-    cached_use_case: CachedDeleteTrainingDayUseCase,
+    cached_use_case: CachedDeleteTrainingDay,
     mock_use_case: AsyncMock,
     mock_workout_cache: AsyncMock,
     mock_training_day_cache: AsyncMock,
