@@ -68,10 +68,5 @@ def get_workout_use_case(workout_reader: FakeWorkoutReader) -> GetWorkoutUseCase
 
 
 @pytest.fixture
-def update_workout_use_case(fake_uow: FakeUnitOfWork) -> UpdateWorkoutUseCase:
-    return UpdateWorkoutUseCase(fake_uow)
-
-
-@pytest.fixture
 def workout_dto_factory(faker: Faker) -> WorkoutDTOFactory:
     return WorkoutDTOFactory(faker)
