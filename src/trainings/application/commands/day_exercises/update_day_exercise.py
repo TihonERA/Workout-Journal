@@ -4,7 +4,7 @@ from src.trainings.application.ports.workout_uow import IUnitOfWorkWorkoutEditor
 from src.trainings.domain.models.workout import Workout
 
 
-class UpdateDayExerciseUseCase:
+class UpdateDayExercise:
     def __init__(
         self,
         unit_of_work: IUnitOfWorkWorkoutEditor,

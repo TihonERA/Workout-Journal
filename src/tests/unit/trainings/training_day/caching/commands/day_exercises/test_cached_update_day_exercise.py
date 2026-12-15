@@ -4,7 +4,7 @@ import pytest
 
 from src.shared.domain.value_objects.entity_title import EntityTitle
 from src.trainings.application.caching.commands.day_exercises.update_day_exercise import (
-    CachedUpdateDayExerciseUseCase,
+    CachedUpdateDayExercise,
 )
 from src.trainings.application.dto.training_day import UpdateDayExerciseCommand
 from src.trainings.application.ports.training_day import (
@@ -30,15 +30,15 @@ def mock_training_day_cache() -> AsyncMock:
 @pytest.fixture
 def cached_use_case(
     mock_use_case: AsyncMock, mock_training_day_cache: AsyncMock
-) -> CachedUpdateDayExerciseUseCase:
-    return CachedUpdateDayExerciseUseCase(
+) -> CachedUpdateDayExercise:
+    return CachedUpdateDayExercise(
         use_case=mock_use_case, training_day_cache=mock_training_day_cache
     )
 
 
 async def test_success(
     mock_use_case: AsyncMock,
-    cached_use_case: CachedUpdateDayExerciseUseCase,
+    cached_use_case: CachedUpdateDayExercise,
     mock_training_day_cache: AsyncMock,
 ) -> None:
     workout_id = 10
@@ -77,7 +77,7 @@ async def test_success(
 
 async def test_does_not_invalidate_on_error(
     mock_use_case: AsyncMock,
-    cached_use_case: CachedUpdateDayExerciseUseCase,
+    cached_use_case: CachedUpdateDayExercise,
     mock_training_day_cache: AsyncMock,
 ) -> None:
     command = UpdateDayExerciseCommand(

@@ -1,15 +1,15 @@
 from src.trainings.application.dto.training_day import UpdateDayExerciseCommand
 from src.trainings.application.ports.training_day import (
     ITrainingDayCacheDeleter,
-    IUpdateDayExerciseUseCase,
+    IUpdateDayExercise,
 )
 from src.trainings.domain.training_day_model import TrainingDay
 
 
-class CachedUpdateDayExerciseUseCase:
+class CachedUpdateDayExercise:
     def __init__(
         self,
-        use_case: IUpdateDayExerciseUseCase,
+        use_case: IUpdateDayExercise,
         training_day_cache: ITrainingDayCacheDeleter,
     ) -> None:
         self._use_case = use_case
