@@ -1,7 +1,7 @@
 import pytest
 
 from src.tests.unit.trainings.helpers import make_training_day, make_workout
-from src.trainings.domain.exceptions.training_day import TrainingDayNotFound
+from src.trainings.domain.exceptions.training_day import TrainingDayNotFoundError
 
 
 def test_delete_day_success() -> None:
@@ -17,5 +17,5 @@ def test_delete_day_success() -> None:
 def test_delete_day_not_foundd() -> None:
     workout = make_workout(id=1)
 
-    with pytest.raises(TrainingDayNotFound, match="Day with id: 1 was not found"):
+    with pytest.raises(TrainingDayNotFoundError, match="Day with id: 1 was not found"):
         workout.delete_day(day_id=1)

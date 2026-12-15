@@ -43,7 +43,7 @@ async def test_cache_hit(
     )
     mock_workout_cache.get.return_value = workout
 
-    result = await cached_workout_reader.get(id=workout.id)
+    result = await cached_workout_reader.get(user_id=workout.user_id, id=workout.id)
 
     assert result == workout
     mock_workout_reader.get.assert_not_awaited()
@@ -67,10 +67,12 @@ async def test_cache_miss_reader_returning_workout(
     mock_workout_reader.get.return_value = workout
     mock_workout_cache.get.return_value = None
 
-    result = await cached_workout_reader.get(workout.id)
+    result = await cached_workout_reader.get(user_id=workout.user_id, id=workout.id)
 
     assert result == workout
-    mock_workout_reader.get.assert_awaited_once_with(id=workout.id)
+    mock_workout_reader.get.assert_awaited_once_with(
+        user_id=workout.user_id, id=workout.id
+    )
     mock_workout_cache.get.assert_awaited_once_with(id=workout.id)
     mock_workout_cache.set.assert_awaited_once_with(workout=workout)
 
@@ -81,12 +83,17 @@ async def test_cache_miss_reader_returning_none(
     mock_workout_cache: AsyncMock,
 ) -> None:
     UNKNOWN_WORKOUT_ID = -1
+    UNKNOWN_USER_ID = uuid4()
     mock_workout_reader.get.return_value = None
     mock_workout_cache.get.return_value = None
 
-    result = await cached_workout_reader.get(id=UNKNOWN_WORKOUT_ID)
+    result = await cached_workout_reader.get(
+        user_id=UNKNOWN_USER_ID, id=UNKNOWN_WORKOUT_ID
+    )
 
     assert result is None
-    mock_workout_reader.get.assert_awaited_once_with(id=UNKNOWN_WORKOUT_ID)
+    mock_workout_reader.get.assert_awaited_once_with(
+        user_id=UNKNOWN_USER_ID, id=UNKNOWN_WORKOUT_ID
+    )
     mock_workout_cache.get.assert_awaited_once_with(id=UNKNOWN_WORKOUT_ID)
     mock_workout_cache.set.assert_not_awaited()

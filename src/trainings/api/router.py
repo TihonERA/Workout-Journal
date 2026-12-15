@@ -21,7 +21,7 @@ from src.trainings.application.dto.workout import (
 from src.trainings.application.ports.workout import (
     ICreateWorkoutUseCase,
     IDeleteWorkoutUseCase,
-    IGetWorkoutUseCase,
+    IGetWorkout,
     IUpdateWorkoutUseCase,
 )
 
@@ -32,7 +32,7 @@ router = APIRouter(prefix="/workouts")
 async def get(
     user_id,
     workout_id: Annotated[int, Path()],
-    get_workout_use_case: Annotated[IGetWorkoutUseCase, Depends(get_workout_use_case)],
+    get_workout_use_case: Annotated[IGetWorkout, Depends(get_workout_use_case)],
 ):
     return await get_workout_use_case(user_id, workout_id)
 

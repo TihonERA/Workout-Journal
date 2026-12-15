@@ -17,7 +17,7 @@ class IDeleteWorkoutUseCase(Protocol):
     async def __call__(self, user_id: UUID, workout_id: int) -> None: ...
 
 
-class IGetWorkoutUseCase(Protocol):
+class IGetWorkout(Protocol):
     async def __call__(self, workout_id: int) -> WorkoutReadDTO: ...
 
 

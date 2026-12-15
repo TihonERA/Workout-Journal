@@ -12,7 +12,7 @@ from src.trainings.application.caching.commands.update_workout import (
     CachedUpdateWorkoutUseCase,
 )
 from src.trainings.application.caching.queries.get_workout import (
-    CachedGetWorkoutUseCase,
+    CachedGetWorkout,
 )
 from src.trainings.application.commands.create_workout import (
     CreateWorkoutUseCase,
@@ -29,12 +29,12 @@ from src.trainings.application.commands.update_workout import (
 from src.trainings.application.ports.workout import (
     ICreateWorkoutUseCase,
     IDeleteWorkoutUseCase,
-    IGetWorkoutUseCase,
+    IGetWorkout,
     IUpdateWorkoutUseCase,
     IWorkoutCache,
     IWorkoutReader,
 )
-from src.trainings.application.queries.get_workout import GetWorkoutUseCase
+from src.trainings.application.queries.get_workout import GetWorkout
 from src.trainings.infrastructure.caches.workout_cache import WorkoutCache
 from src.trainings.infrastructure.readers.workout_reader import WorkoutReader
 
@@ -52,10 +52,10 @@ def get_workout_cache() -> IWorkoutCache:
 def get_workout_use_case(
     workout_reader: Annotated[IWorkoutReader, Depends(get_workout_reader)],
     workout_cache: Annotated[IWorkoutCache, Depends(get_workout_cache)],
-) -> IGetWorkoutUseCase:
-    base_use_case = GetWorkoutUseCase(workout_reader)
+) -> IGetWorkout:
+    base_use_case = GetWorkout(workout_reader)
 
-    return CachedGetWorkoutUseCase(base_use_case, workout_cache)
+    return CachedGetWorkout(base_use_case, workout_cache)
 
 
 def get_create_workout_use_case(

@@ -1,6 +1,6 @@
 import pytest
 
-from src.trainings.domain.exceptions.training_day_exceptions import (
+from src.trainings.domain.exceptions.day_exercise import (
     DayExerciseOrderIntegrityError,
 )
 from src.trainings.domain.value_objects.exercise_order import ExerciseOrder

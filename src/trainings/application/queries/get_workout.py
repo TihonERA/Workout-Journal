@@ -5,7 +5,7 @@ from src.trainings.application.exceptions.workout import WorkoutNotFoundError
 from src.trainings.application.ports.workout import IWorkoutReader
 
 
-class GetWorkoutUseCase:
+class GetWorkout:
     def __init__(self, workout_reader: IWorkoutReader) -> None:
         self._workout_reader = workout_reader
 
