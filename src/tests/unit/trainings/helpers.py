@@ -49,7 +49,7 @@ def make_training_day(
 
 
 def make_day_exercise(
-    day_id: int, exercise_id: int = 1, exercise_order: int = 1
+    day_id: int = 1, exercise_id: int = 1, exercise_order: int = 1
 ) -> DayExercise:
     return DayExercise(
         day_id=day_id,
