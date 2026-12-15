@@ -4,7 +4,8 @@ from uuid import uuid4
 import pytest
 
 from src.trainings.application.dto.workout import WorkoutReadDTO
-from src.trainings.application.ports.workout import IWorkoutCache, IWorkoutReader
+from src.trainings.application.ports.workout import IWorkoutReader
+from src.trainings.infrastructure.caches.ports import IWorkoutCache
 from src.trainings.infrastructure.caches.readers.cached_workout_reader import (
     CachedWorkoutReader,
 )

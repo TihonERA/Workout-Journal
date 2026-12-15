@@ -1,0 +1,9 @@
+from typing import Protocol
+
+from src.trainings.application.dto.workout import WorkoutReadDTO
+
+
+class IWorkoutCache(Protocol):
+    async def get(self, id: int) -> WorkoutReadDTO | None: ...
+    async def set(self, workout: WorkoutReadDTO) -> None: ...
+    async def delete(self, id: int) -> None: ...
