@@ -1,7 +1,7 @@
 import pytest
 
 from src.shared.domain.value_objects.entity_title import EntityTitle
-from src.tests.unit.trainings.domain.helpers import make_training_day, make_workout
+from src.tests.unit.trainings.helpers import make_training_day, make_workout
 from src.trainings.domain.exceptions.training_day import TrainingDayOrderConflictError
 from src.trainings.domain.value_objects.day_order import DayOrder
 

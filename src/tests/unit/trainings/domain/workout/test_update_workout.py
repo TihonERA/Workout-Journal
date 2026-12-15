@@ -3,7 +3,7 @@ from uuid import uuid4
 import pytest
 
 from src.shared.domain.value_objects.entity_title import EntityTitle
-from src.tests.unit.trainings.domain.helpers import make_workout
+from src.tests.unit.trainings.helpers import make_workout
 
 
 def test_update_success() -> None:

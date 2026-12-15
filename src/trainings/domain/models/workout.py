@@ -3,7 +3,7 @@ from uuid import UUID
 
 from src.shared.domain.value_objects.entity_title import EntityTitle
 from src.trainings.domain.exceptions.training_day import (
-    TrainingDayNotFound,
+    TrainingDayNotFoundError,
     TrainingDayOrderConflictError,
 )
 from src.trainings.domain.exceptions.workout import (
@@ -85,7 +85,7 @@ class Workout:
             if day.id == day_id:
                 return day
 
-        raise TrainingDayNotFound(day_id=day_id)
+        raise TrainingDayNotFoundError(day_id=day_id)
 
     def update_day(
         self,

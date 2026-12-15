@@ -1,6 +1,6 @@
 import pytest
 
-from src.tests.unit.trainings.domain.helpers import make_training_day, make_workout
+from src.tests.unit.trainings.helpers import make_training_day, make_workout
 from src.trainings.domain.exceptions.training_day import TrainingDayNotFound
 
 

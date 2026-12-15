@@ -2,7 +2,7 @@ from uuid import uuid4
 
 import pytest
 
-from src.tests.unit.trainings.domain.helpers import make_workout
+from src.tests.unit.trainings.helpers import make_workout
 from src.trainings.domain.exceptions.workout import WorkoutAccessDenied
 
 

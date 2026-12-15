@@ -1,6 +1,6 @@
 import pytest
 
-from src.tests.unit.trainings.domain.helpers import make_day_exercise, make_training_day
+from src.tests.unit.trainings.helpers import make_day_exercise, make_training_day
 from src.trainings.domain.exceptions.day_exercise import (
     DayExerciseNotFound,
     DayExerciseOrderIntegrityError,

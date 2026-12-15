@@ -4,6 +4,7 @@ from src.shared.domain.value_objects.entity_title import EntityTitle
 from src.tests.unit.trainings.fakes.fake_workout_repository import (
     FakeWorkoutRepository,
 )
+from src.trainings.domain.models.training_day import TrainingDay
 from src.trainings.domain.models.workout import Workout
 
 
@@ -25,3 +26,12 @@ class WorkoutFactory:
         )
 
         return await self.workout_repo.create(workout)
+
+    async def add_days_in_workout(
+        self, workout: Workout, days: list[TrainingDay]
+    ) -> None:
+        workout.training_days = days
+
+        saved_workout = await self.workout_repo.save(workout)
+
+        workout.training_days = saved_workout.training_days

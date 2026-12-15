@@ -41,8 +41,3 @@ def create_training_day_use_case(fake_uow: FakeUnitOfWork) -> CreateTrainingDayU
 @pytest.fixture
 def delete_training_day_use_case(fake_uow: FakeUnitOfWork) -> DeleteTrainingDayUseCase:
     return DeleteTrainingDayUseCase(fake_uow)
-
-
-@pytest.fixture
-def update_training_day_use_case(fake_uow: FakeUnitOfWork) -> UpdateTrainingDay:
-    return UpdateTrainingDay(fake_uow)

@@ -3,9 +3,6 @@ from typing import Self, Type
 
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
-from src.trainings.infrastructure.repositories.training_day_repository import (
-    TrainingDayRepository,
-)
 from src.trainings.infrastructure.repositories.workout_repository import (
     WorkoutRepository,
 )
@@ -19,7 +16,6 @@ class UnitOfWork:
         self.session = self.async_sessionmaker()
 
         self.workout_repo = WorkoutRepository(self.session)
-        self.tr_day_repo = TrainingDayRepository(self.session)
 
         return self
 

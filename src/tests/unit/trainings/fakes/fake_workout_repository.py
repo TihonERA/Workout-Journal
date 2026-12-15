@@ -46,6 +46,7 @@ class FakeWorkoutRepository:
         workout_db.description = workout.description
         workout_db.public = workout.public
         self._sync_days(days=workout.training_days)
+        workout_db.training_days = deepcopy(workout.training_days)
 
         return deepcopy(workout_db)
 
