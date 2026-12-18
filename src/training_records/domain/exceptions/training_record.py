@@ -1,0 +1,11 @@
+from src.shared.domain.exceptions import DomainError
+
+
+class WorkoutExerciseMismatchErrorError(DomainError):
+    def __init__(self) -> None:
+        super().__init__("Performed exercises do not match the workout exercises")
+
+
+class TrainingRecordEmptyError(DomainError):
+    def __init__(self) -> None:
+        super().__init__("Training record must contain at least one exercise")

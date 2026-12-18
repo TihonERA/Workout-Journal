@@ -3,6 +3,10 @@ from typing import Self
 from uuid import UUID
 
 from src.shared.domain.value_objects.entity_title import EntityTitle
+from src.training_records.domain.exceptions.training_record import (
+    TrainingRecordEmptyError,
+    WorkoutExerciseMismatchErrorError,
+)
 from src.training_records.domain.models.exercise_record import ExerciseRecord
 from src.training_records.domain.models.set_record import SetRecord
 from src.training_records.domain.value_objects.performed_exercise import (
@@ -49,7 +53,7 @@ class TrainingRecord:
         cls, performed_exercises: list[PerformedExercise]
     ) -> list[ExerciseRecord]:
         if not performed_exercises:
-            raise  # TO-DO добавить исключение
+            raise TrainingRecordEmptyError()
 
         return [cls._build_exercise_record(e) for e in performed_exercises]
 
@@ -78,14 +82,14 @@ class TrainingRecord:
         workout_exercises: list[WorkoutExercise],
         performed_exercises: list[PerformedExercise],
     ) -> None:
-        if len(workout_exercises) != performed_exercises:
-            raise  # TO-DO: сделать исключение
+        if len(workout_exercises) != len(performed_exercises):
+            raise WorkoutExerciseMismatchErrorError()
 
         expected_pairs = {(e.exercise_id, e.exercise_order) for e in workout_exercises}
         actual_pairs = {(e.exercise_id, e.exercise_order) for e in performed_exercises}
 
         if expected_pairs != actual_pairs:
-            raise  # TO-DO: сделать исключение
+            raise WorkoutExerciseMismatchErrorError()
 
     @classmethod
     def create_for_workout(
