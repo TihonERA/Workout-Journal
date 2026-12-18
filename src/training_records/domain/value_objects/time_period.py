@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 
+from src.training_records.domain.exceptions.time_period import InvalidTimePeriodError
 from src.training_records.domain.value_objects.time_stamp import TimeStamp
 
 
@@ -10,4 +11,4 @@ class TimePeriod:
 
     def __post_init__(self) -> None:
         if self.started_at.value > self.finished_at.value:
-            raise
+            raise InvalidTimePeriodError()
