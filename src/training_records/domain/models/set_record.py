@@ -1,3 +1,7 @@
+from dataclasses import dataclass
+
+
+@dataclass
 class SetRecord:
     id: int | None
     set_number: int

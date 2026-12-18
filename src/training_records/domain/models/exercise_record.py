@@ -9,5 +9,5 @@ class ExerciseRecord:
     id: int | None
     training_record_id: UUID
     exercise_id: int | None
-    exercise_name: str
+    exercise_order: int
     sets: list[SetRecord]
