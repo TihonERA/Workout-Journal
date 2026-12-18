@@ -8,6 +8,7 @@ from src.training_records.domain.models.set_record import SetRecord
 from src.training_records.domain.value_objects.performed_exercise import (
     PerformedExercise,
 )
+from src.training_records.domain.value_objects.performed_sets import PerformedSet
 from src.training_records.domain.value_objects.time_period import TimePeriod
 from src.training_records.domain.value_objects.workout_exercise import WorkoutExercise
 from src.training_records.domain.value_objects.workout_reference import WorkoutReference
@@ -22,6 +23,36 @@ class TrainingRecord:
     period: TimePeriod
     exercise_records: list[ExerciseRecord]
 
+    @staticmethod
+    def _build_set_record(performed_set: PerformedSet) -> SetRecord:
+        return SetRecord(
+            set_number=performed_set.set_number,
+            reps=performed_set.reps,
+            weight=performed_set.weight,
+            time_for_set_in_seconds=performed_set.time_for_set_in_seconds,
+        )
+
+    @classmethod
+    def _build_exercise_record(
+        cls, performed_exercise: PerformedExercise
+    ) -> ExerciseRecord:
+        return ExerciseRecord(
+            exercise_id=performed_exercise.exercise_id,
+            exercise_order=performed_exercise.exercise_order,
+            sets=[
+                cls._build_set_record(performed_set=s) for s in performed_exercise.sets
+            ],
+        )
+
+    @classmethod
+    def _build_exercise_records(
+        cls, performed_exercises: list[PerformedExercise]
+    ) -> list[ExerciseRecord]:
+        if not performed_exercises:
+            raise  # TO-DO добавить исключение
+
+        return [cls._build_exercise_record(e) for e in performed_exercises]
+
     @classmethod
     def create_standalone(
         cls,
@@ -31,39 +62,30 @@ class TrainingRecord:
         period: TimePeriod,
         performed_exercises: list[PerformedExercise],
     ) -> Self:
-        exercise_records = []
-
-        for exercise in performed_exercises:
-
-            sets = []
-            for set in exercise.sets:
-                set_record = SetRecord(
-                    id=None,
-                    set_number=set.set_number,
-                    reps=set.reps,
-                    weight=set.weight,
-                    time_for_set_in_seconds=set.time_for_set_in_seconds,
-                )
-                sets.append(set_record)
-
-            exercise_record = ExerciseRecord(
-                id=None,
-                training_record_id=id,
-                exercise_id=exercise.exercise_id,
-                exercise_order=exercise.exercise_order,
-                sets=sets,
-            )
-
-            exercise_records.append(exercise_record)
-
         return cls(
             id=id,
             user_id=user_id,
             name=name,
             workout_reference=None,
             period=period,
-            exercise_records=exercise_records,
+            exercise_records=cls._build_exercise_records(
+                performed_exercises=performed_exercises
+            ),
         )
+
+    @staticmethod
+    def _validate_matches_workout(
+        workout_exercises: list[WorkoutExercise],
+        performed_exercises: list[PerformedExercise],
+    ) -> None:
+        if len(workout_exercises) != performed_exercises:
+            raise  # TO-DO: сделать исключение
+
+        expected_pairs = {(e.exercise_id, e.exercise_order) for e in workout_exercises}
+        actual_pairs = {(e.exercise_id, e.exercise_order) for e in performed_exercises}
+
+        if expected_pairs != actual_pairs:
+            raise  # TO-DO: сделать исключение
 
     @classmethod
     def create_for_workout(
@@ -75,4 +97,17 @@ class TrainingRecord:
         period: TimePeriod,
         workout_exercises: list[WorkoutExercise],
         performed_exercises: list[PerformedExercise],
-    ) -> Self: ...
+    ) -> Self:
+        cls._validate_matches_workout(
+            workout_exercises=workout_exercises, performed_exercises=performed_exercises
+        )
+        return cls(
+            id=id,
+            user_id=user_id,
+            name=name,
+            workout_reference=workout_reference,
+            period=period,
+            exercise_records=cls._build_exercise_records(
+                performed_exercises=performed_exercises
+            ),
+        )
