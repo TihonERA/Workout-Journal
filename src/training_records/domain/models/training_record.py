@@ -1,9 +1,9 @@
 from dataclasses import dataclass
-from datetime import datetime
 from uuid import UUID
 
 from src.shared.domain.value_objects.entity_title import EntityTitle
 from src.training_records.domain.models.exercise_record import ExerciseRecord
+from src.training_records.domain.value_objects.time_stamp import TimeStamp
 
 
 @dataclass
@@ -13,7 +13,7 @@ class TrainingRecord:
     workout_id: int | None
     day_id: int | None
     name: EntityTitle
-    started_at: datetime
-    finished_at: datetime
-    created_at: datetime
+    started_at: TimeStamp
+    finished_at: TimeStamp
+    created_at: TimeStamp
     exercise_records: list[ExerciseRecord]
