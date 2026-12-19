@@ -1,0 +1,27 @@
+from dataclasses import dataclass
+from datetime import datetime
+from uuid import UUID
+
+
+@dataclass(frozen=True)
+class PerformedSetInput:
+    set_number: int
+    reps: int | None = None
+    weight: float | None = None
+    time_for_set_in_seconds: int | None = None
+
+
+@dataclass(frozen=True)
+class PerformedExerciseInput:
+    exercise_id: int
+    exercise_order: int
+    sets: list
+
+
+class CreateStandaloneTrainingRecordCommand:
+    id: UUID
+    user_id: UUID
+    name: str
+    started_at: datetime
+    finished_at: datetime
+    performed_exercises: list[PerformedExerciseInput]
