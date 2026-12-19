@@ -5,13 +5,10 @@ from src.tests.unit.training_records.constants import (
     DEFAULT_REPS,
     DEFAULT_SET_NUMBER,
     DEFAULT_TIME_FOR_SET_IN_SECONDS,
+    DEFAULT_TIME_PERIOD,
+    DEFAULT_TITLE,
     DEFAULT_USER_ID,
     DEFAULT_WEIGHT,
-)
-from src.tests.unit.training_records.domain.training_record.constants import (
-    DEFAULT_NAME,
-    DEFAULT_TIME_PERIOD,
-    DEFAULT_TITLE_NAME,
 )
 from src.tests.unit.training_records.factories import (
     make_performed_exercise,
@@ -48,7 +45,7 @@ def test_success() -> None:
         id=DEFAULT_ID,
         user_id=DEFAULT_USER_ID,
         workout_reference=DEFAULT_WORKOUT_REFERENCE,
-        name=DEFAULT_TITLE_NAME,
+        name=DEFAULT_TITLE,
         period=DEFAULT_TIME_PERIOD,
         workout_exercises=[workout_exercise],
         performed_exercises=[performed_exercise],
@@ -57,7 +54,7 @@ def test_success() -> None:
     assert training_record.id == DEFAULT_ID
     assert training_record.user_id == DEFAULT_USER_ID
     assert training_record.workout_reference == DEFAULT_WORKOUT_REFERENCE
-    assert training_record.name == DEFAULT_NAME
+    assert training_record.name == DEFAULT_TITLE
     assert training_record.period == DEFAULT_TIME_PERIOD
     assert len(training_record.exercise_records) == 1
     exercise_record = training_record.exercise_records[0]
@@ -97,7 +94,7 @@ def test_workout_exercise_missmatch(
             id=DEFAULT_ID,
             user_id=DEFAULT_USER_ID,
             workout_reference=DEFAULT_WORKOUT_REFERENCE,
-            name=DEFAULT_TITLE_NAME,
+            name=DEFAULT_TITLE,
             period=DEFAULT_TIME_PERIOD,
             workout_exercises=workout_exercise,
             performed_exercises=performed_exercise,

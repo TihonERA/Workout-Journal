@@ -27,7 +27,7 @@ def cached_repo(mock_repo: AsyncMock, mock_cache: AsyncMock) -> CachedWorkoutRep
     return CachedWorkoutRepository(repo=mock_repo, cache=mock_cache)
 
 
-DEFAULT_NAME = EntityTitle("name")
+DEFAULT_NAME_TEXT = EntityTitle("name")
 
 
 async def test_save_success(
@@ -36,7 +36,7 @@ async def test_save_success(
     workout = Workout(
         id=1,
         user_id=uuid4(),
-        name=DEFAULT_NAME,
+        name=DEFAULT_NAME_TEXT,
         description=None,
         public=False,
         training_days=[],
@@ -54,7 +54,7 @@ async def test_save_not_invalidate_on_error(
     mock_repo: AsyncMock, cached_repo: CachedWorkoutRepository, mock_cache: AsyncMock
 ) -> None:
     workout = Workout.create(
-        user_id=uuid4(), name=DEFAULT_NAME, description=None, public=False
+        user_id=uuid4(), name=DEFAULT_NAME_TEXT, description=None, public=False
     )
     mock_repo.save.side_effect = RuntimeError()
 

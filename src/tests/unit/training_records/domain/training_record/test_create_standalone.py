@@ -2,10 +2,9 @@ from uuid import uuid4
 
 import pytest
 
-from src.tests.unit.training_records.domain.training_record.constants import (
-    DEFAULT_NAME,
+from src.tests.unit.training_records.constants import (
     DEFAULT_TIME_PERIOD,
-    DEFAULT_TITLE_NAME,
+    DEFAULT_TITLE,
 )
 from src.tests.unit.training_records.factories import (
     make_performed_exercise,
@@ -26,14 +25,14 @@ def test_success() -> None:
     record = TrainingRecord.create_standalone(
         id=id,
         user_id=user_id,
-        name=DEFAULT_TITLE_NAME,
+        name=DEFAULT_TITLE,
         period=DEFAULT_TIME_PERIOD,
         performed_exercises=[performed_exercise],
     )
 
     assert record.id == id
     assert record.user_id == user_id
-    assert record.name == DEFAULT_NAME
+    assert record.name == DEFAULT_TITLE
     assert record.period == DEFAULT_TIME_PERIOD
     assert len(record.exercise_records) == 1
     exercise_record = record.exercise_records[0]
@@ -55,7 +54,7 @@ def test_empty_performed_exercise() -> None:
         TrainingRecord.create_standalone(
             id=id,
             user_id=user_id,
-            name=DEFAULT_TITLE_NAME,
+            name=DEFAULT_TITLE,
             period=DEFAULT_TIME_PERIOD,
             performed_exercises=[],
         )
