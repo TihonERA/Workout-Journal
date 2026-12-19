@@ -1,47 +1,19 @@
-from datetime import datetime, timedelta, timezone
 from uuid import uuid4
 
 import pytest
 
-from src.shared.domain.value_objects.entity_title import EntityTitle
+from src.tests.unit.training_records.domain.training_record.constants import (
+    DEFAULT_NAME,
+    DEFAULT_TIME_PERIOD,
+)
+from src.tests.unit.training_records.domain.training_record.factories import (
+    make_performed_exercise,
+    make_performed_set,
+)
 from src.training_records.domain.exceptions.training_record import (
     TrainingRecordEmptyError,
 )
 from src.training_records.domain.models.training_record import TrainingRecord
-from src.training_records.domain.value_objects.performed_exercise import (
-    PerformedExercise,
-)
-from src.training_records.domain.value_objects.performed_sets import PerformedSet
-from src.training_records.domain.value_objects.time_period import TimePeriod
-from src.training_records.domain.value_objects.time_stamp import TimeStamp
-
-DEFAULT_NAME = EntityTitle(value="record")
-DEFAULT_START = datetime(
-    year=2026, month=12, day=19, hour=13, minute=51, tzinfo=timezone.utc
-)
-VALID_TIME_PERIOD = TimePeriod(
-    started_at=TimeStamp(DEFAULT_START),
-    finished_at=TimeStamp(DEFAULT_START + timedelta(minutes=10)),
-)
-
-
-def make_performed_set(
-    set_number=1, reps=10, weight=30, time_for_set_in_seconds=70
-) -> PerformedSet:
-    return PerformedSet(
-        set_number=set_number,
-        reps=reps,
-        weight=weight,
-        time_for_set_in_seconds=time_for_set_in_seconds,
-    )
-
-
-def make_performed_exercise(
-    exercise_id=1, exercise_order=1, sets: list[PerformedSet] | None = None
-) -> PerformedExercise:
-    return PerformedExercise(
-        exercise_id=exercise_id, exercise_order=exercise_order, sets=sets or []
-    )
 
 
 def test_success() -> None:
@@ -54,14 +26,14 @@ def test_success() -> None:
         id=id,
         user_id=user_id,
         name=DEFAULT_NAME,
-        period=VALID_TIME_PERIOD,
+        period=DEFAULT_TIME_PERIOD,
         performed_exercises=[performed_exercise],
     )
 
     assert record.id == id
     assert record.user_id == user_id
     assert record.name == DEFAULT_NAME
-    assert record.period == VALID_TIME_PERIOD
+    assert record.period == DEFAULT_TIME_PERIOD
     assert len(record.exercise_records) == 1
     exercise_record = record.exercise_records[0]
     assert exercise_record.exercise_id == performed_exercise.exercise_id
@@ -83,6 +55,6 @@ def test_empty_performed_exercise() -> None:
             id=id,
             user_id=user_id,
             name=DEFAULT_NAME,
-            period=VALID_TIME_PERIOD,
+            period=DEFAULT_TIME_PERIOD,
             performed_exercises=[],
         )
