@@ -5,8 +5,9 @@ import pytest
 from src.tests.unit.training_records.domain.training_record.constants import (
     DEFAULT_NAME,
     DEFAULT_TIME_PERIOD,
+    DEFAULT_TITLE_NAME,
 )
-from src.tests.unit.training_records.domain.training_record.factories import (
+from src.tests.unit.training_records.factories import (
     make_performed_exercise,
     make_performed_set,
 )
@@ -46,7 +47,7 @@ def test_success() -> None:
         id=id,
         user_id=user_id,
         workout_reference=DEFAULT_WORKOUT_REFERENCE,
-        name=DEFAULT_NAME,
+        name=DEFAULT_TITLE_NAME,
         period=DEFAULT_TIME_PERIOD,
         workout_exercises=[workout_exercise],
         performed_exercises=[performed_exercise],
@@ -97,7 +98,7 @@ def test_workout_exercise_missmatch(
             id=id,
             user_id=user_id,
             workout_reference=DEFAULT_WORKOUT_REFERENCE,
-            name=DEFAULT_NAME,
+            name=DEFAULT_TITLE_NAME,
             period=DEFAULT_TIME_PERIOD,
             workout_exercises=workout_exercise,
             performed_exercises=performed_exercise,

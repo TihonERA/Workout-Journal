@@ -1,14 +1,12 @@
-from datetime import datetime, timedelta, timezone
+from datetime import timedelta
 
 from src.shared.domain.value_objects.entity_title import EntityTitle
+from src.tests.unit.training_records.constants import DEFAULT_NAME, DEFAULT_STARTED_AT
 from src.training_records.domain.value_objects.time_period import TimePeriod
 from src.training_records.domain.value_objects.time_stamp import TimeStamp
 
-DEFAULT_NAME = EntityTitle(value="record")
-DEFAULT_START = datetime(
-    year=2026, month=12, day=19, hour=13, minute=51, tzinfo=timezone.utc
-)
+DEFAULT_TITLE_NAME = EntityTitle(value=DEFAULT_NAME)
 DEFAULT_TIME_PERIOD = TimePeriod(
-    started_at=TimeStamp(DEFAULT_START),
-    finished_at=TimeStamp(DEFAULT_START + timedelta(minutes=10)),
+    started_at=TimeStamp(DEFAULT_STARTED_AT),
+    finished_at=TimeStamp(DEFAULT_STARTED_AT + timedelta(minutes=10)),
 )
