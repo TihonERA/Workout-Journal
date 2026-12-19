@@ -5,7 +5,9 @@ from src.shared.domain.value_objects.entity_title import EntityTitle
 from src.training_records.application.dto import (
     CreateStandaloneTrainingRecordCommand,
 )
-from src.training_records.application.mappers import TrainingRecordInputMapper
+from src.training_records.application.mappers.performed_exercise_mapper import (
+    PerformedExerciseMapper,
+)
 from src.training_records.domain.models.training_record import TrainingRecord
 from src.training_records.domain.value_objects.time_period import TimePeriod
 from src.training_records.domain.value_objects.time_stamp import TimeStamp
@@ -35,8 +37,8 @@ class CreateStandaloneTrainingRecord:
                 started_at=TimeStamp(value=command.started_at),
                 finished_at=TimeStamp(value=command.finished_at),
             ),
-            performed_exercises=TrainingRecordInputMapper._to_performed_exercises(
-                command.performed_exercises
+            performed_exercises=PerformedExerciseMapper.to_domain(
+                performed_exercise_inputs=command.performed_exercises
             ),
         )
 

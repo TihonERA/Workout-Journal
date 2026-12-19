@@ -15,9 +15,10 @@ class PerformedSetInput:
 class PerformedExerciseInput:
     exercise_id: int
     exercise_order: int
-    sets: list
+    sets: list[PerformedSetInput]
 
 
+@dataclass(frozen=True)
 class CreateStandaloneTrainingRecordCommand:
     id: UUID
     user_id: UUID
