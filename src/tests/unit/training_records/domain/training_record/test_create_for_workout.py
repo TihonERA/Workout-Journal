@@ -1,5 +1,7 @@
 from uuid import uuid4
 
+import pytest
+
 from src.tests.unit.training_records.domain.training_record.constants import (
     DEFAULT_NAME,
     DEFAULT_TIME_PERIOD,
@@ -8,11 +10,23 @@ from src.tests.unit.training_records.domain.training_record.factories import (
     make_performed_exercise,
     make_performed_set,
 )
+from src.training_records.domain.exceptions.training_record import (
+    WorkoutExerciseMismatchErrorError,
+)
 from src.training_records.domain.models.training_record import TrainingRecord
+from src.training_records.domain.value_objects.performed_exercise import (
+    PerformedExercise,
+)
 from src.training_records.domain.value_objects.workout_exercise import WorkoutExercise
 from src.training_records.domain.value_objects.workout_reference import WorkoutReference
 
 DEFAULT_WORKOUT_REFERENCE = WorkoutReference(workout_id=1, day_id=1)
+
+
+def make_workout_exercise(
+    exercise_id: int = 1, exercise_order: int = 1
+) -> WorkoutExercise:
+    return WorkoutExercise(exercise_id=exercise_id, exercise_order=exercise_order)
 
 
 def test_success() -> None:
@@ -21,7 +35,7 @@ def test_success() -> None:
     performed_set = make_performed_set()
     exercise_id = 1
     exercise_order = 1
-    workout_exercise = WorkoutExercise(
+    workout_exercise = make_workout_exercise(
         exercise_id=exercise_id, exercise_order=exercise_order
     )
     performed_exercise = make_performed_exercise(
@@ -53,3 +67,38 @@ def test_success() -> None:
     assert set_record.reps == performed_set.reps
     assert set_record.weight == performed_set.weight
     assert set_record.time_for_set_in_seconds == performed_set.time_for_set_in_seconds
+
+
+@pytest.mark.parametrize(
+    "workout_exercise, performed_exercise",
+    [
+        pytest.param(
+            [make_workout_exercise(), make_workout_exercise()],
+            [make_performed_exercise()],
+            id="count missmatch",
+        ),
+        pytest.param(
+            [make_workout_exercise(exercise_id=1, exercise_order=1)],
+            [make_performed_exercise(exercise_id=2, exercise_order=1)],
+            id="exercise missmatch",
+        ),
+    ],
+)
+def test_workout_exercise_missmatch(
+    workout_exercise: list[WorkoutExercise], performed_exercise: list[PerformedExercise]
+) -> None:
+    id = uuid4()
+    user_id = uuid4()
+    workout_exercise = workout_exercise
+    performed_exercise = performed_exercise
+
+    with pytest.raises(WorkoutExerciseMismatchErrorError):
+        TrainingRecord.create_for_workout(
+            id=id,
+            user_id=user_id,
+            workout_reference=DEFAULT_WORKOUT_REFERENCE,
+            name=DEFAULT_NAME,
+            period=DEFAULT_TIME_PERIOD,
+            workout_exercises=workout_exercise,
+            performed_exercises=performed_exercise,
+        )
