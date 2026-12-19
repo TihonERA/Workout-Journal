@@ -1,6 +1,9 @@
 import pytest
 
 from src.tests.unit.fakes.fake_unit_of_work import FakeUnitOfWork
+from src.tests.unit.training_records.fakes.fake_training_record_repository import (
+    FakeTrainingRecordRepository,
+)
 from src.tests.unit.trainings.fakes.fake_workout_repository import FakeWorkoutRepository
 
 
@@ -15,7 +18,14 @@ def workout_repo(storage) -> FakeWorkoutRepository:
 
 
 @pytest.fixture
+def tr_record_repo() -> FakeTrainingRecordRepository:
+    return FakeTrainingRecordRepository()
+
+
+@pytest.fixture
 def fake_uow(
-    workout_repo: FakeWorkoutRepository,
+    workout_repo: FakeWorkoutRepository, tr_record_repo: FakeTrainingRecordRepository
 ) -> FakeUnitOfWork:
-    return FakeUnitOfWork(workout_repo=workout_repo)
+    return FakeUnitOfWork(
+        workout_repo=workout_repo, training_record_repo=tr_record_repo
+    )

@@ -13,13 +13,13 @@ from src.training_records.domain.value_objects.time_period import TimePeriod
 from src.training_records.domain.value_objects.time_stamp import TimeStamp
 
 
-class ITrainingRecordCreater(Protocol):
-    async def create(self, training_record: TrainingRecord) -> TrainingRecord: ...
+class ITrainingRecordRepository(Protocol):
+    async def create(self, training_record: TrainingRecord) -> None: ...
 
 
 class IUnitOfWorkTrainingRecordCreater(IUnitOfWork, Protocol):
     @property
-    def tr_record_repo(self) -> ITrainingRecordCreater: ...
+    def tr_record_repo(self) -> ITrainingRecordRepository: ...
 
 
 class CreateStandaloneTrainingRecord:
@@ -43,10 +43,7 @@ class CreateStandaloneTrainingRecord:
         )
 
         async with self._uow:
-            training_record = await self._uow.tr_record_repo.create(
-                training_record=training_record
-            )
-
+            await self._uow.tr_record_repo.create(training_record=training_record)
             await self._uow.commit()
 
         return training_record

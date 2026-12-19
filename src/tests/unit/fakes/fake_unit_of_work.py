@@ -1,5 +1,8 @@
 from typing import Self
 
+from src.tests.unit.training_records.fakes.fake_training_record_repository import (
+    FakeTrainingRecordRepository,
+)
 from src.tests.unit.trainings.fakes.fake_workout_repository import (
     FakeWorkoutRepository,
 )
@@ -9,8 +12,10 @@ class FakeUnitOfWork:
     def __init__(
         self,
         workout_repo: FakeWorkoutRepository,
+        training_record_repo: FakeTrainingRecordRepository,
     ) -> None:
         self.workout_repo = workout_repo
+        self.tr_record_repo = training_record_repo
         self.committed = False
 
     async def __aenter__(self) -> Self:
