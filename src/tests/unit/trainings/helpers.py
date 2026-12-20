@@ -5,7 +5,7 @@ from src.trainings.domain.models.day_exercise import DayExercise
 from src.trainings.domain.models.training_day import TrainingDay
 from src.trainings.domain.models.workout import Workout
 from src.trainings.domain.value_objects.day_order import DayOrder
-from src.trainings.domain.value_objects.exercise_order import ExerciseOrder
+from src.shared.domain.value_objects.exercise_order import ExerciseOrder
 
 
 def make_workout(

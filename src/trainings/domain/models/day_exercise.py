@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from src.trainings.domain.value_objects.exercise_order import ExerciseOrder
+from src.shared.domain.value_objects.exercise_order import ExerciseOrder
 
 
 @dataclass

@@ -8,7 +8,7 @@ from src.trainings.domain.exceptions.day_exercise import (
 from src.trainings.domain.exceptions.training_day import TrainingDayIdentityMissingError
 from src.trainings.domain.models.day_exercise import DayExercise
 from src.trainings.domain.value_objects.day_order import DayOrder
-from src.trainings.domain.value_objects.exercise_order import ExerciseOrder
+from src.shared.domain.value_objects.exercise_order import ExerciseOrder
 
 
 @dataclass
