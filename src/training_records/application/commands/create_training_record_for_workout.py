@@ -1,4 +1,5 @@
 from typing import Protocol
+from uuid import UUID
 
 from src.shared.domain.value_objects.entity_title import EntityTitle
 from src.training_records.application.dto import (
@@ -18,7 +19,7 @@ from src.training_records.domain.value_objects.workout_reference import WorkoutR
 
 class IWorkoutExerciseInfoGateway(Protocol):
     async def get_exercises_from_workout(
-        self, workout_id: int, day_id: int
+        self, user_id: UUID, workout_id: int, day_id: int
     ) -> list[WorkoutExerciseInfo]: ...
 
 
@@ -35,7 +36,9 @@ class CreateTrainingRecordForWorkout:
         self, command: CreateTrainingRecordForWorkoutCommand
     ) -> TrainingRecord:
         workout_exercises_info = await self._gateway.get_exercises_from_workout(
-            workout_id=command.workout_id, day_id=command.day_id
+            user_id=command.user_id,
+            workout_id=command.workout_id,
+            day_id=command.day_id,
         )
         performed_exercises = PerformedExerciseMapper.to_domain(
             performed_exercise_inputs=command.performed_exercises

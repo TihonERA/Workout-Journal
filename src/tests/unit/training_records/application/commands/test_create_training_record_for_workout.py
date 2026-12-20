@@ -99,6 +99,6 @@ async def test_success(
 
     assert result == expected
     mock_gateway.get_exercises_from_workout.assert_awaited_once_with(
-        workout_id=DEFAULT_WORKOUT_ID, day_id=DEFAULT_DAY_ID
+        user_id=DEFAULT_USER_ID, workout_id=DEFAULT_WORKOUT_ID, day_id=DEFAULT_DAY_ID
     )
     assert fake_uow.committed
