@@ -26,3 +26,22 @@ class CreateStandaloneTrainingRecordCommand:
     started_at: datetime
     finished_at: datetime
     performed_exercises: list[PerformedExerciseInput]
+
+
+@dataclass(frozen=True)
+class WorkoutExerciseInfo:
+    exercise_id: int
+    exercise_order: int
+
+
+@dataclass(frozen=True)
+class CreateTrainingRecordForWorkoutCommand:
+    id: UUID
+    user_id: UUID
+    workout_id: int
+    day_id: int
+    name: str
+    started_at: datetime
+    finished_at: datetime
+    workout_exercises: list[WorkoutExerciseInfo]
+    performed_exercises: list[PerformedExerciseInput]

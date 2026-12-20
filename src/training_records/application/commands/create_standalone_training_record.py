@@ -1,6 +1,3 @@
-from typing import Protocol
-
-from src.shared.application.ports import IUnitOfWork
 from src.shared.domain.value_objects.entity_title import EntityTitle
 from src.training_records.application.dto import (
     CreateStandaloneTrainingRecordCommand,
@@ -8,18 +5,10 @@ from src.training_records.application.dto import (
 from src.training_records.application.mappers.performed_exercise_mapper import (
     PerformedExerciseMapper,
 )
+from src.training_records.application.ports import IUnitOfWorkTrainingRecordCreater
 from src.training_records.domain.models.training_record import TrainingRecord
 from src.training_records.domain.value_objects.time_period import TimePeriod
 from src.training_records.domain.value_objects.time_stamp import TimeStamp
-
-
-class ITrainingRecordRepository(Protocol):
-    async def create(self, training_record: TrainingRecord) -> None: ...
-
-
-class IUnitOfWorkTrainingRecordCreater(IUnitOfWork, Protocol):
-    @property
-    def tr_record_repo(self) -> ITrainingRecordRepository: ...
 
 
 class CreateStandaloneTrainingRecord:
