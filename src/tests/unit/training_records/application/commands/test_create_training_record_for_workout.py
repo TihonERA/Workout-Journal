@@ -20,6 +20,9 @@ from src.tests.unit.training_records.factories import (
     make_performed_set,
     make_performed_set_input,
 )
+from src.tests.unit.training_records.fakes.fake_training_record_repository import (
+    FakeTrainingRecordRepository,
+)
 from src.training_records.application.commands.create_training_record_for_workout import (
     CreateTrainingRecordForWorkout,
     IWorkoutExerciseInfoGateway,
@@ -28,6 +31,7 @@ from src.training_records.application.dto import (
     CreateTrainingRecordForWorkoutCommand,
     WorkoutExerciseInfo,
 )
+from src.training_records.application.exceptions import EmptyWorkoutError
 from src.training_records.domain.models.training_record import TrainingRecord
 from src.training_records.domain.value_objects.workout_exercise import WorkoutExercise
 from src.training_records.domain.value_objects.workout_reference import WorkoutReference
@@ -66,6 +70,7 @@ def make_workout_exercise(
 async def test_success(
     mock_gateway: AsyncMock,
     use_case: CreateTrainingRecordForWorkout,
+    tr_record_repo: FakeTrainingRecordRepository,
     fake_uow: FakeUnitOfWork,
 ) -> None:
     command = CreateTrainingRecordForWorkoutCommand(
@@ -95,10 +100,40 @@ async def test_success(
         performed_exercises=[make_performed_exercise(sets=[make_performed_set()])],
     )
 
-    result = await use_case(command=command)
+    await use_case(command=command)
 
-    assert result == expected
+    training_record = await tr_record_repo.get_by_id(id=DEFAULT_ID)
+    assert training_record == expected
     mock_gateway.get_exercises_from_workout.assert_awaited_once_with(
         user_id=DEFAULT_USER_ID, workout_id=DEFAULT_WORKOUT_ID, day_id=DEFAULT_DAY_ID
     )
     assert fake_uow.committed
+
+
+async def test_empty_workout(
+    mock_gateway: AsyncMock,
+    use_case: CreateTrainingRecordForWorkout,
+    tr_record_repo: FakeTrainingRecordRepository,
+    fake_uow: FakeUnitOfWork,
+) -> None:
+    command = CreateTrainingRecordForWorkoutCommand(
+        id=DEFAULT_ID,
+        user_id=DEFAULT_USER_ID,
+        workout_id=DEFAULT_WORKOUT_ID,
+        day_id=DEFAULT_DAY_ID,
+        name=DEFAULT_NAME_TEXT,
+        started_at=DEFAULT_STARTED_AT,
+        finished_at=DEFAULT_FINISHED_AT,
+        performed_exercises=[],
+    )
+    mock_gateway.get_exercises_from_workout.return_value = []
+
+    with pytest.raises(EmptyWorkoutError):
+        await use_case(command=command)
+
+    training_record = await tr_record_repo.get_by_id(id=DEFAULT_ID)
+    assert training_record is None
+    mock_gateway.get_exercises_from_workout.assert_awaited_once_with(
+        user_id=DEFAULT_USER_ID, workout_id=DEFAULT_WORKOUT_ID, day_id=DEFAULT_DAY_ID
+    )
+    assert not fake_uow.committed

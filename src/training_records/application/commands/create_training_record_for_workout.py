@@ -6,6 +6,7 @@ from src.training_records.application.dto import (
     CreateTrainingRecordForWorkoutCommand,
     WorkoutExerciseInfo,
 )
+from src.training_records.application.exceptions import EmptyWorkoutError
 from src.training_records.application.mappers.performed_exercise_mapper import (
     PerformedExerciseMapper,
 )
@@ -40,6 +41,9 @@ class CreateTrainingRecordForWorkout:
             workout_id=command.workout_id,
             day_id=command.day_id,
         )
+        if workout_exercises_info == []:
+            raise EmptyWorkoutError()
+
         performed_exercises = PerformedExerciseMapper.to_domain(
             performed_exercise_inputs=command.performed_exercises
         )
