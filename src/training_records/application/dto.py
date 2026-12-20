@@ -43,5 +43,4 @@ class CreateTrainingRecordForWorkoutCommand:
     name: str
     started_at: datetime
     finished_at: datetime
-    workout_exercises: list[WorkoutExerciseInfo]
     performed_exercises: list[PerformedExerciseInput]

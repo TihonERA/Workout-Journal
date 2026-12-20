@@ -16,7 +16,7 @@ from src.training_records.domain.value_objects.workout_exercise import WorkoutEx
 from src.training_records.domain.value_objects.workout_reference import WorkoutReference
 
 
-class WorkoutExerciseInfoGateway(Protocol):
+class IWorkoutExerciseInfoGateway(Protocol):
     async def get_exercises_from_workout(
         self, workout_id: int, day_id: int
     ) -> list[WorkoutExerciseInfo]: ...
@@ -26,7 +26,7 @@ class CreateTrainingRecordForWorkout:
     def __init__(
         self,
         unit_of_work: IUnitOfWorkTrainingRecordCreater,
-        workout_exercise_gateway: WorkoutExerciseInfoGateway,
+        workout_exercise_gateway: IWorkoutExerciseInfoGateway,
     ) -> None:
         self._uow = unit_of_work
         self._gateway = workout_exercise_gateway
