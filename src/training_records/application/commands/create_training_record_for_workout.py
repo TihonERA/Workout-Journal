@@ -4,7 +4,7 @@ from uuid import UUID
 from src.shared.domain.value_objects.entity_title import EntityTitle
 from src.training_records.application.dto import (
     CreateTrainingRecordForWorkoutCommand,
-    WorkoutExerciseInfo,
+    WorkoutInfo,
 )
 from src.training_records.application.exceptions import EmptyWorkoutError
 from src.training_records.application.mappers.performed_exercise_mapper import (
@@ -18,17 +18,17 @@ from src.training_records.domain.value_objects.workout_exercise import WorkoutEx
 from src.training_records.domain.value_objects.workout_reference import WorkoutReference
 
 
-class IWorkoutExerciseInfoGateway(Protocol):
+class IWorkoutInfoGateway(Protocol):
     async def get_exercises_from_workout(
         self, user_id: UUID, workout_id: int, day_id: int
-    ) -> list[WorkoutExerciseInfo]: ...
+    ) -> WorkoutInfo: ...
 
 
 class CreateTrainingRecordForWorkout:
     def __init__(
         self,
         unit_of_work: IUnitOfWorkTrainingRecordCreater,
-        workout_exercise_gateway: IWorkoutExerciseInfoGateway,
+        workout_exercise_gateway: IWorkoutInfoGateway,
     ) -> None:
         self._uow = unit_of_work
         self._gateway = workout_exercise_gateway
@@ -36,12 +36,12 @@ class CreateTrainingRecordForWorkout:
     async def __call__(
         self, command: CreateTrainingRecordForWorkoutCommand
     ) -> TrainingRecord:
-        workout_exercises_info = await self._gateway.get_exercises_from_workout(
+        workout_info = await self._gateway.get_exercises_from_workout(
             user_id=command.user_id,
             workout_id=command.workout_id,
             day_id=command.day_id,
         )
-        if workout_exercises_info == []:
+        if workout_info.exercises == []:
             raise EmptyWorkoutError()
 
         performed_exercises = PerformedExerciseMapper.to_domain(
@@ -49,7 +49,7 @@ class CreateTrainingRecordForWorkout:
         )
         workout_exercises = [
             WorkoutExercise(exercise_id=e.exercise_id, exercise_order=e.exercise_order)
-            for e in workout_exercises_info
+            for e in workout_info.exercises
         ]
 
         training_record = TrainingRecord.create_for_workout(
@@ -58,7 +58,7 @@ class CreateTrainingRecordForWorkout:
             workout_reference=WorkoutReference(
                 workout_id=command.workout_id, day_id=command.day_id
             ),
-            name=EntityTitle(value=command.name),
+            name=EntityTitle(value=workout_info.name),
             period=TimePeriod(
                 started_at=TimeStamp(value=command.started_at),
                 finished_at=TimeStamp(value=command.finished_at),

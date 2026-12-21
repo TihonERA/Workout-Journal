@@ -35,12 +35,17 @@ class WorkoutExerciseInfo:
 
 
 @dataclass(frozen=True)
+class WorkoutInfo:
+    name: str
+    exercises: list[WorkoutExerciseInfo]
+
+
+@dataclass(frozen=True)
 class CreateTrainingRecordForWorkoutCommand:
     id: UUID
     user_id: UUID
     workout_id: int
     day_id: int
-    name: str
     started_at: datetime
     finished_at: datetime
     performed_exercises: list[PerformedExerciseInput]

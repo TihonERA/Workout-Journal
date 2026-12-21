@@ -77,6 +77,7 @@ class TrainingRecord:
     def _validate_performed_exercises_order(
         performed_exercises: list[PerformedExercise],
     ) -> None:
+        performed_exercises.sort(key=lambda x: x.exercise_order)
         is_sequential = all(
             expected_order == e.exercise_order
             for expected_order, e in enumerate(performed_exercises, start=1)

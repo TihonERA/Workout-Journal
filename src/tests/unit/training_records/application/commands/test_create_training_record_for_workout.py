@@ -25,11 +25,12 @@ from src.tests.unit.training_records.fakes.fake_training_record_repository impor
 )
 from src.training_records.application.commands.create_training_record_for_workout import (
     CreateTrainingRecordForWorkout,
-    IWorkoutExerciseInfoGateway,
+    IWorkoutInfoGateway,
 )
 from src.training_records.application.dto import (
     CreateTrainingRecordForWorkoutCommand,
     WorkoutExerciseInfo,
+    WorkoutInfo,
 )
 from src.training_records.application.exceptions import EmptyWorkoutError
 from src.training_records.domain.models.training_record import TrainingRecord
@@ -39,7 +40,7 @@ from src.training_records.domain.value_objects.workout_reference import WorkoutR
 
 @pytest.fixture
 def mock_gateway() -> AsyncMock:
-    return AsyncMock(spec=IWorkoutExerciseInfoGateway)
+    return AsyncMock(spec=IWorkoutInfoGateway)
 
 
 @pytest.fixture
@@ -67,6 +68,12 @@ def make_workout_exercise(
     return WorkoutExercise(exercise_id=exercise_id, exercise_order=exercise_order)
 
 
+def make_workout_info(
+    name: str = DEFAULT_NAME_TEXT, exercises: list[WorkoutExerciseInfo] | None = None
+) -> WorkoutInfo:
+    return WorkoutInfo(name=name, exercises=exercises or [])
+
+
 async def test_success(
     mock_gateway: AsyncMock,
     use_case: CreateTrainingRecordForWorkout,
@@ -78,16 +85,16 @@ async def test_success(
         user_id=DEFAULT_USER_ID,
         workout_id=DEFAULT_WORKOUT_ID,
         day_id=DEFAULT_DAY_ID,
-        name=DEFAULT_NAME_TEXT,
         started_at=DEFAULT_STARTED_AT,
         finished_at=DEFAULT_FINISHED_AT,
         performed_exercises=[
             make_performed_exercise_input(sets=[make_performed_set_input()])
         ],
     )
-    mock_gateway.get_exercises_from_workout.return_value = [
-        make_workout_exercise_info()
-    ]
+    mock_gateway.get_exercises_from_workout.return_value = make_workout_info(
+        exercises=[make_workout_exercise_info()]
+    )
+
     expected = TrainingRecord.create_for_workout(
         id=DEFAULT_ID,
         user_id=DEFAULT_USER_ID,
@@ -121,12 +128,11 @@ async def test_empty_workout(
         user_id=DEFAULT_USER_ID,
         workout_id=DEFAULT_WORKOUT_ID,
         day_id=DEFAULT_DAY_ID,
-        name=DEFAULT_NAME_TEXT,
         started_at=DEFAULT_STARTED_AT,
         finished_at=DEFAULT_FINISHED_AT,
         performed_exercises=[],
     )
-    mock_gateway.get_exercises_from_workout.return_value = []
+    mock_gateway.get_exercises_from_workout.return_value = make_workout_info()
 
     with pytest.raises(EmptyWorkoutError):
         await use_case(command=command)
