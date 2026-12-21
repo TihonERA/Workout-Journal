@@ -1,4 +1,3 @@
-
 import pytest
 
 from src.tests.unit.training_records.constants import (
@@ -18,6 +17,9 @@ from src.tests.unit.training_records.domain.training_record.test_create_for_work
 from src.tests.unit.training_records.factories import (
     make_performed_exercise,
     make_performed_set,
+)
+from src.training_records.domain.exceptions.exercise_record import (
+    SetNumberUniquenessError,
 )
 from src.training_records.domain.exceptions.training_record import (
     TrainingRecordEmptyError,
@@ -65,4 +67,22 @@ def test_empty_performed_exercise() -> None:
             name=DEFAULT_TITLE,
             period=DEFAULT_TIME_PERIOD,
             performed_exercises=[],
+        )
+
+
+def test_duplicate_set_number() -> None:
+    with pytest.raises(SetNumberUniquenessError):
+        TrainingRecord.create_standalone(
+            id=DEFAULT_ID,
+            user_id=DEFAULT_USER_ID,
+            name=DEFAULT_TITLE,
+            period=DEFAULT_TIME_PERIOD,
+            performed_exercises=[
+                make_performed_exercise(
+                    sets=[
+                        make_performed_set(set_number=1),
+                        make_performed_set(set_number=1),
+                    ]
+                )
+            ],
         )

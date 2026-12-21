@@ -14,6 +14,9 @@ from src.tests.unit.training_records.factories import (
     make_performed_exercise,
     make_performed_set,
 )
+from src.training_records.domain.exceptions.exercise_record import (
+    SetNumberUniquenessError,
+)
 from src.training_records.domain.exceptions.training_record import (
     WorkoutExerciseMismatchErrorError,
 )
@@ -97,4 +100,24 @@ def test_workout_exercise_missmatch(
             period=DEFAULT_TIME_PERIOD,
             workout_exercises=workout_exercise,
             performed_exercises=performed_exercise,
+        )
+
+
+def test_duplicate_set_number() -> None:
+    with pytest.raises(SetNumberUniquenessError):
+        TrainingRecord.create_for_workout(
+            id=DEFAULT_ID,
+            user_id=DEFAULT_USER_ID,
+            workout_reference=DEFAULT_WORKOUT_REFERENCE,
+            name=DEFAULT_TITLE,
+            period=DEFAULT_TIME_PERIOD,
+            workout_exercises=[make_workout_exercise()],
+            performed_exercises=[
+                make_performed_exercise(
+                    sets=[
+                        make_performed_set(set_number=1),
+                        make_performed_set(set_number=1),
+                    ]
+                )
+            ],
         )
