@@ -9,3 +9,8 @@ class WorkoutExerciseMismatchErrorError(DomainError):
 class TrainingRecordEmptyError(DomainError):
     def __init__(self) -> None:
         super().__init__("Training record must contain at least one exercise")
+
+
+class InvalidPerformedExercisesOrderError(DomainError):
+    def __init__(self) -> None:
+        super().__init__("Performed exercises order must be sequential")

@@ -22,6 +22,7 @@ from src.training_records.domain.exceptions.exercise_record import (
     SetNumberUniquenessError,
 )
 from src.training_records.domain.exceptions.training_record import (
+    InvalidPerformedExercisesOrderError,
     TrainingRecordEmptyError,
 )
 from src.training_records.domain.models.training_record import TrainingRecord
@@ -84,5 +85,19 @@ def test_duplicate_set_number() -> None:
                         make_performed_set(set_number=1),
                     ]
                 )
+            ],
+        )
+
+
+def test_not_sequential_performed_exercise_order() -> None:
+    with pytest.raises(InvalidPerformedExercisesOrderError):
+        TrainingRecord.create_standalone(
+            id=DEFAULT_ID,
+            user_id=DEFAULT_USER_ID,
+            name=DEFAULT_TITLE,
+            period=DEFAULT_TIME_PERIOD,
+            performed_exercises=[
+                make_performed_exercise(exercise_order=1),
+                make_performed_exercise(exercise_order=3),
             ],
         )

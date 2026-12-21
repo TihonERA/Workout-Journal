@@ -5,6 +5,7 @@ from uuid import UUID
 from src.shared.domain.value_objects.entity_title import EntityTitle
 from src.shared.domain.value_objects.exercise_order import ExerciseOrder
 from src.training_records.domain.exceptions.training_record import (
+    InvalidPerformedExercisesOrderError,
     TrainingRecordEmptyError,
     WorkoutExerciseMismatchErrorError,
 )
@@ -72,6 +73,18 @@ class TrainingRecord:
 
         return [cls._build_exercise_record(e) for e in performed_exercises]
 
+    @staticmethod
+    def _validate_performed_exercises_order(
+        performed_exercises: list[PerformedExercise],
+    ) -> None:
+        is_sequential = all(
+            expected_order == e.exercise_order
+            for expected_order, e in enumerate(performed_exercises, start=1)
+        )
+
+        if not is_sequential:
+            raise InvalidPerformedExercisesOrderError()
+
     @classmethod
     def create_standalone(
         cls,
@@ -81,6 +94,8 @@ class TrainingRecord:
         period: TimePeriod,
         performed_exercises: list[PerformedExercise],
     ) -> Self:
+        cls._validate_performed_exercises_order(performed_exercises=performed_exercises)
+
         return cls(
             id=id,
             user_id=user_id,
@@ -117,6 +132,7 @@ class TrainingRecord:
         workout_exercises: list[WorkoutExercise],
         performed_exercises: list[PerformedExercise],
     ) -> Self:
+        cls._validate_performed_exercises_order(performed_exercises=performed_exercises)
         cls._validate_matches_workout(
             workout_exercises=workout_exercises, performed_exercises=performed_exercises
         )
