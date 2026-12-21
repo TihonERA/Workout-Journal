@@ -5,9 +5,9 @@ from sqlalchemy import CheckConstraint, ForeignKey, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from src.shared.infrastructure.base import Base
-from src.training_records.domain.models.set_record import SetRecord
 
 if TYPE_CHECKING:
+    from src.training_records.infrastructure.models.set_record import SetRecordModel
     from src.training_records.infrastructure.models.training_record import (
         TrainingRecordModel,
     )
@@ -27,7 +27,7 @@ class ExerciseRecordModel(Base):
     training_record: Mapped[TrainingRecordModel] = relationship(
         back_populates="exercise_records"
     )
-    set_records: Mapped[list[SetRecord]] = relationship(
+    set_records: Mapped[list[SetRecordModel]] = relationship(
         back_populates="exercise_record"
     )
 
