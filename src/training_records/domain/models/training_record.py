@@ -3,6 +3,7 @@ from typing import Self
 from uuid import UUID
 
 from src.shared.domain.value_objects.entity_title import EntityTitle
+from src.shared.domain.value_objects.exercise_order import ExerciseOrder
 from src.training_records.domain.exceptions.training_record import (
     TrainingRecordEmptyError,
     WorkoutExerciseMismatchErrorError,
@@ -13,7 +14,13 @@ from src.training_records.domain.value_objects.performed_exercise import (
     PerformedExercise,
 )
 from src.training_records.domain.value_objects.performed_sets import PerformedSet
+from src.training_records.domain.value_objects.reps import Reps
+from src.training_records.domain.value_objects.set_number import SetNumber
+from src.training_records.domain.value_objects.time_for_set_in_seconds import (
+    TimeForSetInSeconds,
+)
 from src.training_records.domain.value_objects.time_period import TimePeriod
+from src.training_records.domain.value_objects.weight import Weight
 from src.training_records.domain.value_objects.workout_exercise import WorkoutExercise
 from src.training_records.domain.value_objects.workout_reference import WorkoutReference
 
@@ -30,10 +37,18 @@ class TrainingRecord:
     @staticmethod
     def _build_set_record(performed_set: PerformedSet) -> SetRecord:
         return SetRecord(
-            set_number=performed_set.set_number,
-            reps=performed_set.reps,
-            weight=performed_set.weight,
-            time_for_set_in_seconds=performed_set.time_for_set_in_seconds,
+            set_number=SetNumber(performed_set.set_number),
+            reps=Reps(performed_set.reps) if performed_set.reps is not None else None,
+            weight=(
+                Weight(performed_set.weight)
+                if performed_set.weight is not None
+                else None
+            ),
+            time_for_set_in_seconds=(
+                TimeForSetInSeconds(performed_set.time_for_set_in_seconds)
+                if performed_set.time_for_set_in_seconds is not None
+                else None
+            ),
         )
 
     @classmethod
@@ -42,7 +57,7 @@ class TrainingRecord:
     ) -> ExerciseRecord:
         return ExerciseRecord(
             exercise_id=performed_exercise.exercise_id,
-            exercise_order=performed_exercise.exercise_order,
+            exercise_order=ExerciseOrder(value=performed_exercise.exercise_order),
             sets=[
                 cls._build_set_record(performed_set=s) for s in performed_exercise.sets
             ],

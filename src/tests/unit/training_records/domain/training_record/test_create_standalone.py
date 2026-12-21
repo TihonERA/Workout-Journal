@@ -1,10 +1,19 @@
-from uuid import uuid4
 
 import pytest
 
 from src.tests.unit.training_records.constants import (
+    DEFAULT_ID,
+    DEFAULT_REPS,
+    DEFAULT_SET_NUMBER,
+    DEFAULT_TIME_FOR_SET_IN_SECONDS,
     DEFAULT_TIME_PERIOD,
     DEFAULT_TITLE,
+    DEFAULT_USER_ID,
+    DEFAULT_WEIGHT,
+)
+from src.tests.unit.training_records.domain.training_record.test_create_for_workout import (
+    DEFAULT_WORKOUT_EXERCISE_ID,
+    DEFAULT_WORKOUT_EXERCISE_ORDER,
 )
 from src.tests.unit.training_records.factories import (
     make_performed_exercise,
@@ -17,43 +26,42 @@ from src.training_records.domain.models.training_record import TrainingRecord
 
 
 def test_success() -> None:
-    id = uuid4()
-    user_id = uuid4()
     performed_set = make_performed_set()
     performed_exercise = make_performed_exercise(sets=[performed_set])
 
-    record = TrainingRecord.create_standalone(
-        id=id,
-        user_id=user_id,
+    training_record = TrainingRecord.create_standalone(
+        id=DEFAULT_ID,
+        user_id=DEFAULT_USER_ID,
         name=DEFAULT_TITLE,
         period=DEFAULT_TIME_PERIOD,
         performed_exercises=[performed_exercise],
     )
 
-    assert record.id == id
-    assert record.user_id == user_id
-    assert record.name == DEFAULT_TITLE
-    assert record.period == DEFAULT_TIME_PERIOD
-    assert len(record.exercise_records) == 1
-    exercise_record = record.exercise_records[0]
-    assert exercise_record.exercise_id == performed_exercise.exercise_id
-    assert exercise_record.exercise_order == performed_exercise.exercise_order
+    assert training_record.id == DEFAULT_ID
+    assert training_record.user_id == DEFAULT_USER_ID
+    assert training_record.workout_reference is None
+    assert training_record.name == DEFAULT_TITLE
+    assert training_record.period == DEFAULT_TIME_PERIOD
+    assert len(training_record.exercise_records) == 1
+    exercise_record = training_record.exercise_records[0]
+    assert exercise_record.exercise_id == DEFAULT_WORKOUT_EXERCISE_ID
+    assert exercise_record.exercise_order.value == DEFAULT_WORKOUT_EXERCISE_ORDER
     assert len(exercise_record.sets) == 1
     set_record = exercise_record.sets[0]
-    assert set_record.set_number == performed_set.set_number
-    assert set_record.reps == performed_set.reps
-    assert set_record.weight == performed_set.weight
-    assert set_record.time_for_set_in_seconds == performed_set.time_for_set_in_seconds
+    assert set_record.set_number.value == DEFAULT_SET_NUMBER
+    assert set_record.reps is not None
+    assert set_record.reps.value == DEFAULT_REPS
+    assert set_record.weight is not None
+    assert set_record.weight.value == DEFAULT_WEIGHT
+    assert set_record.time_for_set_in_seconds is not None
+    assert set_record.time_for_set_in_seconds.value == DEFAULT_TIME_FOR_SET_IN_SECONDS
 
 
 def test_empty_performed_exercise() -> None:
-    id = uuid4()
-    user_id = uuid4()
-
     with pytest.raises(TrainingRecordEmptyError):
         TrainingRecord.create_standalone(
-            id=id,
-            user_id=user_id,
+            id=DEFAULT_ID,
+            user_id=DEFAULT_USER_ID,
             name=DEFAULT_TITLE,
             period=DEFAULT_TIME_PERIOD,
             performed_exercises=[],

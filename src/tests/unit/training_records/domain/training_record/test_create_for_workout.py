@@ -37,18 +37,14 @@ def make_workout_exercise(
 
 
 def test_success() -> None:
-    performed_set = make_performed_set()
-    workout_exercise = make_workout_exercise()
-    performed_exercise = make_performed_exercise(sets=[performed_set])
-
     training_record = TrainingRecord.create_for_workout(
         id=DEFAULT_ID,
         user_id=DEFAULT_USER_ID,
         workout_reference=DEFAULT_WORKOUT_REFERENCE,
         name=DEFAULT_TITLE,
         period=DEFAULT_TIME_PERIOD,
-        workout_exercises=[workout_exercise],
-        performed_exercises=[performed_exercise],
+        workout_exercises=[make_workout_exercise()],
+        performed_exercises=[make_performed_exercise(sets=[make_performed_set()])],
     )
 
     assert training_record.id == DEFAULT_ID
@@ -59,13 +55,16 @@ def test_success() -> None:
     assert len(training_record.exercise_records) == 1
     exercise_record = training_record.exercise_records[0]
     assert exercise_record.exercise_id == DEFAULT_WORKOUT_EXERCISE_ID
-    assert exercise_record.exercise_order == DEFAULT_WORKOUT_EXERCISE_ORDER
+    assert exercise_record.exercise_order.value == DEFAULT_WORKOUT_EXERCISE_ORDER
     assert len(exercise_record.sets) == 1
     set_record = exercise_record.sets[0]
-    assert set_record.set_number == DEFAULT_SET_NUMBER
-    assert set_record.reps == DEFAULT_REPS
-    assert set_record.weight == DEFAULT_WEIGHT
-    assert set_record.time_for_set_in_seconds == DEFAULT_TIME_FOR_SET_IN_SECONDS
+    assert set_record.set_number.value == DEFAULT_SET_NUMBER
+    assert set_record.reps is not None
+    assert set_record.reps.value == DEFAULT_REPS
+    assert set_record.weight is not None
+    assert set_record.weight.value == DEFAULT_WEIGHT
+    assert set_record.time_for_set_in_seconds is not None
+    assert set_record.time_for_set_in_seconds.value == DEFAULT_TIME_FOR_SET_IN_SECONDS
 
 
 @pytest.mark.parametrize(

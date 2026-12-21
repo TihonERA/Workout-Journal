@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 
 from src.shared.domain.value_objects.entity_title import EntityTitle
+from src.shared.domain.value_objects.exercise_order import ExerciseOrder
 from src.trainings.domain.exceptions.day_exercise import (
     DayExerciseNotFound,
     DayExerciseOrderIntegrityError,
@@ -8,7 +9,6 @@ from src.trainings.domain.exceptions.day_exercise import (
 from src.trainings.domain.exceptions.training_day import TrainingDayIdentityMissingError
 from src.trainings.domain.models.day_exercise import DayExercise
 from src.trainings.domain.value_objects.day_order import DayOrder
-from src.shared.domain.value_objects.exercise_order import ExerciseOrder
 
 
 @dataclass
