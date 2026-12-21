@@ -6,11 +6,11 @@ from src.training_records.application.exceptions import (
     WorkoutInfoNotFoundError,
 )
 from src.trainings.application.exceptions.workout import WorkoutNotFoundError
-from src.trainings.application.queries.get_workout import GetWorkout
+from src.trainings.application.ports.use_cases.workout import IGetWorkout
 
 
 class WorkoutInfoAdapter:
-    def __init__(self, get_workout: GetWorkout) -> None:
+    def __init__(self, get_workout: IGetWorkout) -> None:
         self._get_workout = get_workout
 
     async def get_workout_info(

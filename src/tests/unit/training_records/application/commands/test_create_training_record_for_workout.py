@@ -19,6 +19,7 @@ from src.tests.unit.training_records.factories import (
     make_performed_exercise_input,
     make_performed_set,
     make_performed_set_input,
+    make_workout_exercise_info,
 )
 from src.tests.unit.training_records.fakes.fake_training_record_repository import (
     FakeTrainingRecordRepository,
@@ -54,12 +55,6 @@ def use_case(
 
 DEFAULT_WORKOUT_ID = 1
 DEFAULT_DAY_ID = 1
-
-
-def make_workout_exercise_info(
-    exercise_id: int = DEFAULT_EXERCISE_ID, exercise_order: int = DEFAULT_EXERCISE_ORDER
-) -> WorkoutExerciseInfo:
-    return WorkoutExerciseInfo(exercise_id=exercise_id, exercise_order=exercise_order)
 
 
 def make_workout_exercise(

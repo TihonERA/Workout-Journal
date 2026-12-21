@@ -9,6 +9,7 @@ from src.tests.unit.training_records.constants import (
 from src.training_records.application.dto import (
     PerformedExerciseInput,
     PerformedSetInput,
+    WorkoutExerciseInfo,
 )
 from src.training_records.domain.value_objects.performed_exercise import (
     PerformedExercise,
@@ -62,3 +63,9 @@ def make_performed_exercise_input(
     return PerformedExerciseInput(
         exercise_id=exercise_id, exercise_order=exercise_order, sets=sets or []
     )
+
+
+def make_workout_exercise_info(
+    exercise_id: int = DEFAULT_EXERCISE_ID, exercise_order: int = DEFAULT_EXERCISE_ORDER
+) -> WorkoutExerciseInfo:
+    return WorkoutExerciseInfo(exercise_id=exercise_id, exercise_order=exercise_order)
