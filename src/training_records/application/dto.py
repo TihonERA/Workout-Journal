@@ -49,3 +49,40 @@ class CreateTrainingRecordForWorkoutCommand:
     started_at: datetime
     finished_at: datetime
     performed_exercises: list[PerformedExerciseInput]
+
+
+@dataclass(frozen=True)
+class WorkoutReferenceRead:
+    workout_id: int
+    day_id: int
+
+
+@dataclass(frozen=True)
+class PeriodRead:
+    started_at: datetime
+    finished_at: datetime
+
+
+@dataclass(frozen=True)
+class SetRecordRead:
+    set_number: int
+    reps: int | None
+    weight: float | None
+    time_for_set_in_seconds: int | None
+
+
+@dataclass(frozen=True)
+class ExerciseRecordRead:
+    exercise_id: int
+    exercise_order: int
+    sets: list[SetRecordRead]
+
+
+@dataclass(frozen=True)
+class TrainingRecordRead:
+    id: UUID
+    user_id: UUID
+    workout_reference: WorkoutReferenceRead | None
+    name: str
+    period: PeriodRead
+    exercise_records: list[ExerciseRecordRead]

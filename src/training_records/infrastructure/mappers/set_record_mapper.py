@@ -1,3 +1,4 @@
+from src.training_records.application.dto import SetRecordRead
 from src.training_records.domain.models.set_record import SetRecord
 from src.training_records.domain.value_objects.reps import Reps
 from src.training_records.domain.value_objects.set_number import SetNumber
@@ -41,4 +42,13 @@ class SetRecordMapper:
                 if set_record_model.time_for_set_in_seconds is not None
                 else None
             ),
+        )
+
+    @staticmethod
+    def to_read(set_record_model: SetRecordModel) -> SetRecordRead:
+        return SetRecordRead(
+            set_number=set_record_model.set_number,
+            reps=set_record_model.reps,
+            weight=set_record_model.weight,
+            time_for_set_in_seconds=set_record_model.time_for_set_in_seconds,
         )

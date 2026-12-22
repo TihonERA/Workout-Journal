@@ -9,7 +9,7 @@ from src.training_records.domain.models.set_record import SetRecord
 
 @dataclass
 class ExerciseRecord:
-    exercise_id: int | None
+    exercise_id: int
     exercise_order: ExerciseOrder
     sets: list[SetRecord]
 

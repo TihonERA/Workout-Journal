@@ -1,4 +1,9 @@
 from src.shared.domain.value_objects.entity_title import EntityTitle
+from src.training_records.application.dto import (
+    PeriodRead,
+    TrainingRecordRead,
+    WorkoutReferenceRead,
+)
 from src.training_records.domain.models.training_record import TrainingRecord
 from src.training_records.domain.value_objects.time_period import TimePeriod
 from src.training_records.domain.value_objects.time_stamp import TimeStamp
@@ -56,6 +61,31 @@ class TrainingRecordMapper:
             ),
             exercise_records=[
                 ExerciseRecordMapper.to_domain(exercise_record_model=e)
+                for e in training_record_model.exercise_records
+            ],
+        )
+
+    @staticmethod
+    def to_read(training_record_model: TrainingRecordModel) -> TrainingRecordRead:
+        return TrainingRecordRead(
+            id=training_record_model.id,
+            user_id=training_record_model.user_id,
+            workout_reference=(
+                WorkoutReferenceRead(
+                    workout_id=training_record_model.workout_id,
+                    day_id=training_record_model.day_id,
+                )
+                if training_record_model.workout_id is not None
+                and training_record_model.day_id is not None
+                else None
+            ),
+            name=training_record_model.name,
+            period=PeriodRead(
+                started_at=training_record_model.started_at,
+                finished_at=training_record_model.finished_at,
+            ),
+            exercise_records=[
+                ExerciseRecordMapper.to_read(e)
                 for e in training_record_model.exercise_records
             ],
         )
