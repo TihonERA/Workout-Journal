@@ -5,14 +5,14 @@ from src.training_records.application.dto import (
 from src.training_records.application.mappers.performed_exercise_mapper import (
     PerformedExerciseMapper,
 )
-from src.training_records.application.ports import IUnitOfWorkTrainingRecordCreater
+from src.training_records.application.ports import IUnitOfWorkTrainingRecordCreator
 from src.training_records.domain.models.training_record import TrainingRecord
 from src.training_records.domain.value_objects.time_period import TimePeriod
 from src.training_records.domain.value_objects.time_stamp import TimeStamp
 
 
 class CreateStandaloneTrainingRecord:
-    def __init__(self, unit_of_work: IUnitOfWorkTrainingRecordCreater) -> None:
+    def __init__(self, unit_of_work: IUnitOfWorkTrainingRecordCreator) -> None:
         self._uow = unit_of_work
 
     async def __call__(

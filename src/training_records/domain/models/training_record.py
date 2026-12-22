@@ -6,6 +6,7 @@ from src.shared.domain.value_objects.entity_title import EntityTitle
 from src.shared.domain.value_objects.exercise_order import ExerciseOrder
 from src.training_records.domain.exceptions.training_record import (
     InvalidPerformedExercisesOrderError,
+    TrainingRecordAccessDeniedError,
     TrainingRecordEmptyError,
     WorkoutExerciseMismatchErrorError,
 )
@@ -34,6 +35,10 @@ class TrainingRecord:
     name: EntityTitle
     period: TimePeriod
     exercise_records: list[ExerciseRecord]
+
+    def ensure_ownership(self, user_id: UUID) -> None:
+        if self.user_id != user_id:
+            raise TrainingRecordAccessDeniedError()
 
     @staticmethod
     def _build_set_record(performed_set: PerformedSet) -> SetRecord:

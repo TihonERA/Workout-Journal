@@ -10,7 +10,7 @@ from src.training_records.application.exceptions import EmptyWorkoutError
 from src.training_records.application.mappers.performed_exercise_mapper import (
     PerformedExerciseMapper,
 )
-from src.training_records.application.ports import IUnitOfWorkTrainingRecordCreater
+from src.training_records.application.ports import IUnitOfWorkTrainingRecordCreator
 from src.training_records.domain.models.training_record import TrainingRecord
 from src.training_records.domain.value_objects.time_period import TimePeriod
 from src.training_records.domain.value_objects.time_stamp import TimeStamp
@@ -27,7 +27,7 @@ class IWorkoutInfoGateway(Protocol):
 class CreateTrainingRecordForWorkout:
     def __init__(
         self,
-        unit_of_work: IUnitOfWorkTrainingRecordCreater,
+        unit_of_work: IUnitOfWorkTrainingRecordCreator,
         workout_exercise_gateway: IWorkoutInfoGateway,
     ) -> None:
         self._uow = unit_of_work

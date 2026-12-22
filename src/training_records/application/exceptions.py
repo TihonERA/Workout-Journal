@@ -1,3 +1,5 @@
+from uuid import UUID
+
 from src.shared.application.exceptions import ApplicationError
 
 
@@ -18,3 +20,8 @@ class WorkoutDayInfoNotFoundError(ApplicationError):
         super().__init__(
             f"Couldn't get workout information: workout with id: {workout_id} doesn't have a day with id: {day_id}"
         )
+
+
+class TrainingRecordNotFoundError(ApplicationError):
+    def __init__(self, training_record_id: UUID) -> None:
+        super().__init__(f"Training record with id: {training_record_id} was not found")
