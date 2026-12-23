@@ -1,9 +1,12 @@
+from uuid import UUID
+
 from src.tests.unit.training_records.constants import (
     DEFAULT_EXERCISE_ID,
     DEFAULT_EXERCISE_ORDER,
     DEFAULT_REPS,
     DEFAULT_SET_NUMBER,
     DEFAULT_TIME_FOR_SET_IN_SECONDS,
+    DEFAULT_USER_ID,
     DEFAULT_WEIGHT,
 )
 from src.training_records.application.dto import (
