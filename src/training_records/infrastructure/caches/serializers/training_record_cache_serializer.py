@@ -8,8 +8,14 @@ class TrainingRecordCacheSerializer:
     _TRAINING_RECORDS_LIST_ADAPTER = TypeAdapter(list[TrainingRecordRead])
 
     @classmethod
-    def to_json(cls, training_record: TrainingRecordRead) -> str:
+    def to_json_training_record(cls, training_record: TrainingRecordRead) -> str:
         return cls._TRAINING_RECORD_ADAPTER.dump_json(training_record).decode()
+
+    @classmethod
+    def to_json_training_records(
+        cls, training_records: list[TrainingRecordRead]
+    ) -> str:
+        return cls._TRAINING_RECORDS_LIST_ADAPTER.dump_json(training_records).decode()
 
     @classmethod
     def to_training_record(
