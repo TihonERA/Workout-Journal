@@ -15,11 +15,6 @@ def mock_reader() -> AsyncMock:
 
 
 @pytest.fixture
-def mock_cache() -> AsyncMock:
-    return AsyncMock(spec=ITrainingRecordCache)
-
-
-@pytest.fixture
 def cached_reader(
     mock_reader: AsyncMock, mock_cache: AsyncMock
 ) -> CachedTrainingRecordReader:
