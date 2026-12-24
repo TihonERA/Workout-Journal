@@ -3,12 +3,10 @@ from uuid import UUID
 
 from src.shared.application.ports import IUnitOfWork
 from src.training_records.application.exceptions import TrainingRecordNotFoundError
-from src.training_records.domain.models.training_record import TrainingRecord
 
 
 class ITrainingRecordRepositoryDeleter(Protocol):
-    async def get_by_id(self, id: UUID) -> TrainingRecord | None: ...
-    async def delete(self, id: UUID) -> None: ...
+    async def delete(self, user_id: UUID, id: UUID) -> bool: ...
 
 
 class IUnitOfWorKTrainingRecordRepositoryDeleter(IUnitOfWork, Protocol):
@@ -24,11 +22,9 @@ class DeleteTrainingRecord:
 
     async def __call__(self, user_id: UUID, id: UUID) -> None:
         async with self._uow:
-            training_record = await self._uow.tr_record_repo.get_by_id(id=id)
+            result = await self._uow.tr_record_repo.delete(user_id=user_id, id=id)
 
-            if training_record is None:
+            if not result:
                 raise TrainingRecordNotFoundError(training_record_id=id)
-            training_record.ensure_ownership(user_id=user_id)
 
-            await self._uow.tr_record_repo.delete(id=id)
             await self._uow.commit()

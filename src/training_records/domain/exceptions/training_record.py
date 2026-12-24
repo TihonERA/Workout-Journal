@@ -14,8 +14,3 @@ class TrainingRecordEmptyError(DomainError):
 class InvalidPerformedExercisesOrderError(DomainError):
     def __init__(self) -> None:
         super().__init__("Performed exercises order must be sequential")
-
-
-class TrainingRecordAccessDeniedError(DomainError):
-    def __init__(self) -> None:
-        super().__init__("Access to this training record is denied")

@@ -14,5 +14,6 @@ class FakeTrainingRecordRepository:
     async def create(self, training_record: TrainingRecord) -> None:
         self._storage[training_record.id] = deepcopy(training_record)
 
-    async def delete(self, id: UUID) -> None:
-        self._storage.pop(id)
+    async def delete(self, user_id: UUID, id: UUID) -> bool:
+        result = self._storage.pop(id, None)
+        return result is not None
