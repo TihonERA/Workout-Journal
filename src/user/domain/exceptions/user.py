@@ -1,11 +1,6 @@
 from src.shared.domain.exceptions import DomainError
 
 
-class InvalidPasswordError(DomainError):
-    def __init__(self) -> None:
-        super().__init__("Invalid password")
-
-
 class InvalidLoginError(DomainError):
     def __init__(self, min_length: int, max_length: int) -> None:
         super().__init__(

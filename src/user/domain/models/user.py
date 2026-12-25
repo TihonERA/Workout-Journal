@@ -3,7 +3,6 @@ from typing import Self
 from uuid import UUID
 
 from src.shared.domain.value_objects.entity_title import EntityTitle
-from src.user.domain.exceptions.user import InvalidPasswordError
 from src.user.domain.value_objects.email import Email
 from src.user.domain.value_objects.login import Login
 
@@ -27,10 +26,6 @@ class User:
             email=email,
             hashed_password=hashed_password,
         )
-
-    def ensure_can_modify(self, hashed_password: str) -> None:
-        if hashed_password != self.hashed_password:
-            raise InvalidPasswordError()
 
     def change_name(self, new_name: EntityTitle) -> None:
         if self.name == new_name:
