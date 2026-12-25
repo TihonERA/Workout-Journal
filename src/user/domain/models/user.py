@@ -32,21 +32,23 @@ class User:
         if hashed_password != self.hashed_password:
             raise InvalidPasswordError()
 
-    def update(
-        self,
-        name: EntityTitle | None = None,
-        login: Login | None = None,
-        email: Email | None = None,
-        hashed_password: str | None = None,
-    ) -> None:
-        if name is not None:
-            self.name = name
+    def change_name(self, new_name: EntityTitle) -> None:
+        if self.name == new_name:
+            return
 
-        if login is not None:
-            self.login = login
+        self.name = new_name
 
-        if email is not None:
-            self.email = email
+    def change_login(self, new_login: Login) -> None:
+        if self.login == new_login:
+            return
 
-        if hashed_password is not None:
-            self.hashed_password = hashed_password
+        self.login = new_login
+
+    def change_email(self, new_email: Email) -> None:
+        if self.email == new_email:
+            return
+
+        self.email = new_email
+
+    def change_password(self, new_hashed_password: str) -> None:
+        self.hashed_password = new_hashed_password
