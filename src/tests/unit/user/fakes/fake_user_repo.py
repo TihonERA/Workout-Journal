@@ -20,6 +20,12 @@ class FakeUserRepo:
 
         return user
 
+    async def exists_by_login(self, login: str) -> bool:
+        return any(u.login == login for u in self._storage.values())
+
+    async def exists_by_email(self, email: str) -> bool:
+        return any(u.email == email for u in self._storage.values())
+
     async def create(self, user: User) -> User:
         user.id = uuid4()
 

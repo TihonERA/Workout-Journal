@@ -9,9 +9,9 @@ from src.user.domain.value_objects.email import Email
 from src.user.domain.value_objects.login import Login
 
 
-class IUserRepoEditor(IUserRepoUpdater):
-    async def check_login_uniqueness(self, login: str) -> bool: ...
-    async def check_email_uniqueness(self, email: str) -> bool: ...
+class IUserRepoEditor(IUserRepoUpdater, Protocol):
+    async def exists_by_login(self, login: str) -> bool: ...
+    async def exists_by_email(self, email: str) -> bool: ...
 
 
 class IUowUserRepoEditor(IUnitOfWork, Protocol):
@@ -48,12 +48,12 @@ class UpdateUserCredentials:
                 return user
 
             if command.login is not None:
-                if not self._uow.user_repo.check_login_uniqueness(login=command.login):
+                if await self._uow.user_repo.exists_by_login(login=command.login):
                     raise UserAlreadyExistsError()
                 user.change_login(new_login=Login(value=command.login))
 
             if command.email is not None:
-                if not self._uow.user_repo.check_email_uniqueness(email=command.email):
+                if await self._uow.user_repo.exists_by_email(email=command.email):
                     raise UserAlreadyExistsError()
                 user.change_email(new_email=Email(value=command.email))
 
