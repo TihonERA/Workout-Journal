@@ -6,6 +6,7 @@ from src.tests.unit.training_records.fakes.fake_training_record_repository impor
 from src.tests.unit.trainings.fakes.fake_workout_repository import (
     FakeWorkoutRepository,
 )
+from src.tests.unit.user.fakes.fake_user_repo import FakeUserRepo
 
 
 class FakeUnitOfWork:
@@ -13,9 +14,11 @@ class FakeUnitOfWork:
         self,
         workout_repo: FakeWorkoutRepository,
         training_record_repo: FakeTrainingRecordRepository,
+        user_repo: FakeUserRepo,
     ) -> None:
         self.workout_repo = workout_repo
         self.tr_record_repo = training_record_repo
+        self.user_repo = user_repo
         self.committed = False
 
     async def __aenter__(self) -> Self:
