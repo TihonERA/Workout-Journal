@@ -34,10 +34,10 @@ class User:
 
     def update(
         self,
-        name: EntityTitle | None,
-        login: Login | None,
-        email: Email | None,
-        hashed_password: str | None,
+        name: EntityTitle | None = None,
+        login: Login | None = None,
+        email: Email | None = None,
+        hashed_password: str | None = None,
     ) -> None:
         if name is not None:
             self.name = name

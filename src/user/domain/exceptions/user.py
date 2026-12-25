@@ -13,6 +13,11 @@ class InvalidLoginError(DomainError):
         )
 
 
-class InvalidEmailError(DomainError):
+class InvalidEmailLengthError(DomainError):
     def __init__(self, max_length: int) -> None:
         super().__init__(f"Email address must not exceed {max_length} characters")
+
+
+class InvalidEmailFormatError(DomainError):
+    def __init__(self) -> None:
+        super().__init__("Email format is invalid")
