@@ -2,10 +2,10 @@ from unittest.mock import AsyncMock
 
 import pytest
 
+from src.tests.unit.constants import DEFAULT_NAME_TEXT
 from src.tests.unit.training_records.constants import (
     DEFAULT_EXERCISE_ID,
     DEFAULT_EXERCISE_ORDER,
-    DEFAULT_NAME_TEXT,
     DEFAULT_USER_ID,
 )
 from src.tests.unit.training_records.factories import make_workout_exercise_info

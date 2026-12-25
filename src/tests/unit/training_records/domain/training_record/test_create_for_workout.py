@@ -1,12 +1,12 @@
 import pytest
 
+from src.tests.unit.constants import DEFAULT_TITLE
 from src.tests.unit.training_records.constants import (
     DEFAULT_ID,
     DEFAULT_REPS,
     DEFAULT_SET_NUMBER,
     DEFAULT_TIME_FOR_SET_IN_SECONDS,
     DEFAULT_TIME_PERIOD,
-    DEFAULT_TITLE,
     DEFAULT_USER_ID,
     DEFAULT_WEIGHT,
 )

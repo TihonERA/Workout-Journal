@@ -2,7 +2,6 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from src.training_records.infrastructure.caches.ports import ITrainingRecordCache
 from src.training_records.infrastructure.caches.readers.cached_training_record_reader import (
     CachedTrainingRecordReader,
 )
