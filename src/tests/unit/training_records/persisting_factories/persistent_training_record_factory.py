@@ -2,12 +2,11 @@ from datetime import datetime
 from uuid import UUID
 
 from src.shared.domain.value_objects.entity_title import EntityTitle
-from src.tests.unit.constants import DEFAULT_NAME_TEXT
+from src.tests.unit.constants import DEFAULT_NAME_TEXT, DEFAULT_USER_ID
 from src.tests.unit.training_records.constants import (
     DEFAULT_FINISHED_AT,
     DEFAULT_ID,
     DEFAULT_STARTED_AT,
-    DEFAULT_USER_ID,
 )
 from src.tests.unit.training_records.factories import make_performed_exercise
 from src.tests.unit.training_records.fakes.fake_training_record_repository import (

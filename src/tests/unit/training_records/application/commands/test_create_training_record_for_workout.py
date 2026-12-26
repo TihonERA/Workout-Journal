@@ -2,7 +2,11 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from src.tests.unit.constants import DEFAULT_NAME_TEXT, DEFAULT_TITLE
+from src.tests.unit.constants import (
+    DEFAULT_NAME_TEXT,
+    DEFAULT_TITLE,
+    DEFAULT_USER_ID,
+)
 from src.tests.unit.fakes.fake_unit_of_work import FakeUnitOfWork
 from src.tests.unit.training_records.constants import (
     DEFAULT_EXERCISE_ID,
@@ -11,7 +15,6 @@ from src.tests.unit.training_records.constants import (
     DEFAULT_ID,
     DEFAULT_STARTED_AT,
     DEFAULT_TIME_PERIOD,
-    DEFAULT_USER_ID,
 )
 from src.tests.unit.training_records.factories import (
     make_performed_exercise,

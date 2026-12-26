@@ -2,11 +2,10 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from src.tests.unit.constants import DEFAULT_TITLE
+from src.tests.unit.constants import DEFAULT_TITLE, DEFAULT_USER_ID
 from src.tests.unit.training_records.constants import (
     DEFAULT_ID,
     DEFAULT_TIME_PERIOD,
-    DEFAULT_USER_ID,
 )
 from src.tests.unit.training_records.factories import make_performed_exercise
 from src.training_records.application.exceptions import TrainingRecordNotFoundError

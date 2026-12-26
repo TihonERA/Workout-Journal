@@ -1,5 +1,6 @@
 import pytest
 
+from src.tests.unit.constants import DEFAULT_USER_ID
 from src.tests.unit.fakes.fake_unit_of_work import FakeUnitOfWork
 from src.tests.unit.user.constants import DEFAULT_NEW_NAME_TEXT
 from src.tests.unit.user.factories import make_user
@@ -11,6 +12,7 @@ from src.user.application.commands.update_user_profile import UpdateUserProfile
 from src.user.application.dto import (
     UpdateUserProfileCommand,
 )
+from src.user.application.exceptions import UserConcurrentlyDeletedError
 
 
 @pytest.fixture
@@ -34,3 +36,10 @@ async def test_success(
     user = await user_repo.get_by_id(id=user.id)
     assert user == expected
     assert fake_uow.committed
+
+
+async def test_concurrently_deleted(use_case: UpdateUserProfile) -> None:
+    command = UpdateUserProfileCommand(id=DEFAULT_USER_ID, name=None)
+
+    with pytest.raises(UserConcurrentlyDeletedError):
+        await use_case(command=command)

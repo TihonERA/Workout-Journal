@@ -12,13 +12,8 @@ class FakeUserRepo:
     def __init__(self) -> None:
         self._storage: dict[UUID, User] = {}
 
-    async def get_by_id(self, id: UUID) -> User:
-        user = deepcopy(self._storage.get(id))
-
-        if user is None:
-            raise UserConcurrentlyDeletedError(id=id)
-
-        return user
+    async def get_by_id(self, id: UUID) -> User | None:
+        return deepcopy(self._storage.get(id))
 
     async def exists_by_login(self, login: str) -> bool:
         return any(u.login.value == login for u in self._storage.values())
@@ -32,7 +27,7 @@ class FakeUserRepo:
         self._storage[user.id] = user
         return deepcopy(user)
 
-    async def save(self, user: User) -> User:
+    async def save(self, user: User) -> None:
         if user.id is None:
             raise UserNotCreatedError()
 
@@ -45,5 +40,3 @@ class FakeUserRepo:
         user_db.login = user.login
         user_db.email = user.email
         user_db.hashed_password = user.hashed_password
-
-        return deepcopy(user_db)

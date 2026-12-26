@@ -6,7 +6,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 from src.shared.infrastructure.base import Base
 
 
-class User(Base):
+class UserModel(Base):
     __tablename__ = "user"
 
     id: Mapped[UUID] = mapped_column(

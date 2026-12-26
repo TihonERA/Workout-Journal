@@ -1,11 +1,10 @@
 from uuid import UUID
 
 from src.shared.domain.value_objects.entity_title import EntityTitle
-from src.tests.unit.constants import DEFAULT_TITLE
+from src.tests.unit.constants import DEFAULT_TITLE, DEFAULT_USER_ID
 from src.tests.unit.training_records.constants import (
     DEFAULT_ID,
     DEFAULT_TIME_PERIOD,
-    DEFAULT_USER_ID,
 )
 from src.training_records.domain.models.exercise_record import ExerciseRecord
 from src.training_records.domain.models.training_record import TrainingRecord

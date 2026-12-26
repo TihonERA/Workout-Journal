@@ -1,9 +1,7 @@
 from unittest.mock import AsyncMock
 
-from src.tests.unit.training_records.constants import (
-    DEFAULT_ID,
-    DEFAULT_USER_ID,
-)
+from src.tests.unit.constants import DEFAULT_USER_ID
+from src.tests.unit.training_records.constants import DEFAULT_ID
 from src.tests.unit.training_records.infrastructure.caches.readers.test_cached_training_record.factories import (
     make_training_record_read,
 )

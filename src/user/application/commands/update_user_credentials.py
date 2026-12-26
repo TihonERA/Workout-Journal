@@ -2,7 +2,11 @@ from typing import Protocol
 
 from src.shared.application.ports import IUnitOfWork
 from src.user.application.dto import UpdateUserCredentialsCommand
-from src.user.application.exceptions import InvalidPasswordError, UserAlreadyExistsError
+from src.user.application.exceptions import (
+    InvalidPasswordError,
+    UserAlreadyExistsError,
+    UserConcurrentlyDeletedError,
+)
 from src.user.application.ports import IUserRepoUpdater
 from src.user.domain.models.user import User
 from src.user.domain.value_objects.email import Email
@@ -35,6 +39,9 @@ class UpdateUserCredentials:
         async with self._uow:
             user = await self._uow.user_repo.get_by_id(id=command.id)
 
+            if user is None:
+                raise UserConcurrentlyDeletedError(id=command.id)
+
             if not self._pass_hasher.verify_password(
                 password=command.current_password, hashed_password=user.hashed_password
             ):
@@ -63,7 +70,7 @@ class UpdateUserCredentials:
                 )
                 user.change_password(new_hashed_password=hashed_password)
 
-            user = await self._uow.user_repo.save(user=user)
+            await self._uow.user_repo.save(user=user)
             await self._uow.commit()
 
             return user

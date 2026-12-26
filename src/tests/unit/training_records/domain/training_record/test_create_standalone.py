@@ -1,13 +1,12 @@
 import pytest
 
-from src.tests.unit.constants import DEFAULT_TITLE
+from src.tests.unit.constants import DEFAULT_TITLE, DEFAULT_USER_ID
 from src.tests.unit.training_records.constants import (
     DEFAULT_ID,
     DEFAULT_REPS,
     DEFAULT_SET_NUMBER,
     DEFAULT_TIME_FOR_SET_IN_SECONDS,
     DEFAULT_TIME_PERIOD,
-    DEFAULT_USER_ID,
     DEFAULT_WEIGHT,
 )
 from src.tests.unit.training_records.domain.training_record.test_create_for_workout import (

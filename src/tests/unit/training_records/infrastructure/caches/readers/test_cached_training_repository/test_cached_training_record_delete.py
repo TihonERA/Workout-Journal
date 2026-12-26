@@ -2,7 +2,8 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from src.tests.unit.training_records.constants import DEFAULT_ID, DEFAULT_USER_ID
+from src.tests.unit.constants import DEFAULT_USER_ID
+from src.tests.unit.training_records.constants import DEFAULT_ID
 from src.training_records.infrastructure.caches.repositories.cached_training_record_repository import (
     CachedTrainingRecordRepository,
 )

@@ -2,6 +2,7 @@ from unittest.mock import AsyncMock
 
 import pytest
 
+from src.tests.unit.constants import DEFAULT_USER_ID
 from src.tests.unit.fakes.fake_unit_of_work import FakeUnitOfWork
 from src.tests.unit.user.constants import (
     DEFAULT_NEW_EMAIL_TEXT,
@@ -18,7 +19,11 @@ from src.user.application.commands.update_user_credentials import (
     UpdateUserCredentials,
 )
 from src.user.application.dto import UpdateUserCredentialsCommand
-from src.user.application.exceptions import InvalidPasswordError, UserAlreadyExistsError
+from src.user.application.exceptions import (
+    InvalidPasswordError,
+    UserAlreadyExistsError,
+    UserConcurrentlyDeletedError,
+)
 
 
 @pytest.fixture
@@ -139,3 +144,11 @@ async def test_field_uniqueness(
     user = await user_repo.get_by_id(id=user_for_update.id)
     assert user == expected
     assert not fake_uow.committed
+
+
+async def test_concurrently_deleted(use_case: UpdateUserCredentials) -> None:
+    command = UpdateUserCredentialsCommand(
+        id=DEFAULT_USER_ID, current_password=DEFAULT_PASSWORD
+    )
+    with pytest.raises(UserConcurrentlyDeletedError):
+        await use_case(command=command)

@@ -2,8 +2,8 @@ from uuid import UUID
 
 import pytest
 
+from src.tests.unit.constants import DEFAULT_USER_ID
 from src.tests.unit.fakes.fake_unit_of_work import FakeUnitOfWork
-from src.tests.unit.training_records.constants import DEFAULT_USER_ID
 from src.tests.unit.training_records.fakes.fake_training_record_repository import (
     FakeTrainingRecordRepository,
 )

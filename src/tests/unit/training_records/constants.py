@@ -5,7 +5,6 @@ from src.training_records.domain.value_objects.time_period import TimePeriod
 from src.training_records.domain.value_objects.time_stamp import TimeStamp
 
 DEFAULT_ID = UUID("00000000-0000-0000-0000-000000000001")
-DEFAULT_USER_ID = UUID("00000000-0000-0000-0000-000000000002")
 DEFAULT_STARTED_AT = datetime(2026, 12, 19, 19, 22, tzinfo=timezone.utc)
 DEFAULT_FINISHED_AT = DEFAULT_STARTED_AT + timedelta(minutes=10)
 
