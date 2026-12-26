@@ -11,7 +11,7 @@ class UpdateUserProfileCommand:
 @dataclass(frozen=True)
 class UpdateUserCredentialsCommand:
     id: UUID
-    login: str | None
-    email: str | None
-    password: str | None
     current_password: str
+    login: str | None = None
+    email: str | None = None
+    password: str | None = None
