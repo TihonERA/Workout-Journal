@@ -7,7 +7,7 @@ from src.user.application.exceptions import (
     UserAlreadyExistsError,
     UserConcurrentlyDeletedError,
 )
-from src.user.application.ports import IUserRepoUpdater
+from src.user.application.ports import IPasswordVerifier, IUserRepoUpdater
 from src.user.domain.models.user import User
 from src.user.domain.value_objects.email import Email
 from src.user.domain.value_objects.login import Login
@@ -23,9 +23,8 @@ class IUowUserRepoEditor(IUnitOfWork, Protocol):
     def user_repo(self) -> IUserRepoEditor: ...
 
 
-class IPasswordHasher(Protocol):
+class IPasswordHasher(IPasswordVerifier, Protocol):
     def hash_password(self, password: str) -> str: ...
-    def verify_password(self, password: str, hashed_password: str) -> bool: ...
 
 
 class UpdateUserCredentials:

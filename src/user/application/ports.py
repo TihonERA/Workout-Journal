@@ -10,6 +10,10 @@ class IUserRepoUpdater(Protocol):
     async def save(self, user: User) -> None: ...
 
 
+class IPasswordVerifier(Protocol):
+    async def verify_password(self, password: str, hashed_password: str) -> bool: ...
+
+
 class IUowUserRepoUpdater(IUnitOfWork, Protocol):
     @property
     def user_repo(self) -> IUserRepoUpdater: ...
