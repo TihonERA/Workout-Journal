@@ -15,3 +15,11 @@ class UpdateUserCredentialsCommand:
     login: str | None = None
     email: str | None = None
     password: str | None = None
+
+
+@dataclass(frozen=True)
+class UserRead:
+    id: UUID
+    name: str
+    login: str
+    email: str
