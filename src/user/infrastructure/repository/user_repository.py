@@ -21,8 +21,8 @@ class UserRepo:
     async def get_by_id(self, id: UUID) -> User | None:
         user_model = await self._get_model(id=id)
 
-        if user_model is None:
-            return user_model
+        if user_model is None or not user_model.is_active:
+            return None
 
         return UserMapper.to_domain(user_model=user_model)
 
@@ -40,7 +40,7 @@ class UserRepo:
 
         user_model = await self._get_model(id=user.id)
 
-        if user_model is None:
+        if user_model is None or not user_model.is_active:
             raise UserConcurrentlyDeletedError(id=user.id)
 
         user_model.name = user.name.value
@@ -53,7 +53,7 @@ class UserRepo:
     async def delete(self, id: UUID) -> None:
         user_model = await self._get_model(id=id)
 
-        if user_model is None:
+        if user_model is None or not user_model.is_active:
             raise UserConcurrentlyDeletedError(id=id)
 
         user_model.is_active = False

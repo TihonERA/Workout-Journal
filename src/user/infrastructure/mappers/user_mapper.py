@@ -1,4 +1,5 @@
 from src.shared.domain.value_objects.entity_title import EntityTitle
+from src.user.application.dto import UserRead
 from src.user.domain.models.user import User
 from src.user.domain.value_objects.email import Email
 from src.user.domain.value_objects.login import Login
@@ -24,4 +25,13 @@ class UserMapper:
             login=user.name.value,
             email=user.email.value,
             hashed_password=user.hashed_password,
+        )
+
+    @staticmethod
+    def to_read(user_model: UserModel) -> UserRead:
+        return UserRead(
+            id=user_model.id,
+            name=user_model.name,
+            login=user_model.login,
+            email=user_model.email,
         )
