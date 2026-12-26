@@ -40,3 +40,6 @@ class FakeUserRepo:
         user_db.login = user.login
         user_db.email = user.email
         user_db.hashed_password = user.hashed_password
+
+    async def delete(self, id: UUID) -> None:
+        self._storage.pop(id)

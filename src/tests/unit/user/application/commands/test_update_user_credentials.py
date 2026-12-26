@@ -1,4 +1,4 @@
-from unittest.mock import AsyncMock
+from unittest.mock import Mock
 
 import pytest
 
@@ -8,6 +8,7 @@ from src.tests.unit.user.constants import (
     DEFAULT_NEW_EMAIL_TEXT,
     DEFAULT_NEW_HASHED_PASSWORD,
     DEFAULT_NEW_LOGIN_TEXT,
+    DEFAULT_PASSWORD,
 )
 from src.tests.unit.user.factories import make_user
 from src.tests.unit.user.fakes.fake_user_repo import FakeUserRepo
@@ -27,26 +28,23 @@ from src.user.application.exceptions import (
 
 
 @pytest.fixture
-def mock_pass_hasher() -> AsyncMock:
-    return AsyncMock(spec=IPasswordHasher)
+def mock_pass_hasher() -> Mock:
+    return Mock(spec=IPasswordHasher)
 
 
 @pytest.fixture
-def use_case(
-    fake_uow: FakeUnitOfWork, mock_pass_hasher: AsyncMock
-) -> UpdateUserCredentials:
+def use_case(fake_uow: FakeUnitOfWork, mock_pass_hasher: Mock) -> UpdateUserCredentials:
     return UpdateUserCredentials(
         unit_of_work=fake_uow, password_hasher=mock_pass_hasher
     )
 
 
 DEFAULT_NEW_PASSWORD = "new_password"
-DEFAULT_PASSWORD = "password"
 
 
 async def test_success(
     pers_user_factory: PersistentUserFactory,
-    mock_pass_hasher: AsyncMock,
+    mock_pass_hasher: Mock,
     use_case: UpdateUserCredentials,
     user_repo: FakeUserRepo,
     fake_uow: FakeUnitOfWork,
@@ -78,7 +76,7 @@ async def test_success(
 
 async def test_invalid_password(
     pers_user_factory: PersistentUserFactory,
-    mock_pass_hasher: AsyncMock,
+    mock_pass_hasher: Mock,
     use_case: UpdateUserCredentials,
     user_repo: FakeUserRepo,
     fake_uow: FakeUnitOfWork,
@@ -120,7 +118,7 @@ async def test_invalid_password(
 )
 async def test_field_uniqueness(
     pers_user_factory: PersistentUserFactory,
-    mock_pass_hasher: AsyncMock,
+    mock_pass_hasher: Mock,
     use_case: UpdateUserCredentials,
     user_repo: FakeUserRepo,
     fake_uow: FakeUnitOfWork,

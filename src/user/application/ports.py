@@ -11,7 +11,7 @@ class IUserRepoUpdater(Protocol):
 
 
 class IPasswordVerifier(Protocol):
-    async def verify_password(self, password: str, hashed_password: str) -> bool: ...
+    def verify_password(self, password: str, hashed_password: str) -> bool: ...
 
 
 class IUowUserRepoUpdater(IUnitOfWork, Protocol):
