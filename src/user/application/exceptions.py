@@ -21,3 +21,8 @@ class UserNotCreatedError(ApplicationError):
 class UserAlreadyExistsError(ApplicationError):
     def __init__(self) -> None:
         super().__init__("User with this login or email already exists")
+
+
+class UserNotFoundError(ApplicationError):
+    def __init__(self, id: UUID) -> None:
+        super().__init__(f"Use with id: {id} was not found")
